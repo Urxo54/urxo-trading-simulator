@@ -132,8 +132,8 @@ export default function TrainingPage() {
 
   const selectedInstrument = instrumentDetails[instrument];
   const sessionDateLabel = sessionTime === null
-    ? "Selecting random session..."
-    : new Date(sessionTime * 1000).toLocaleString("en-GB", {
+    ? "Выбираем историческую сессию…"
+    : new Date(sessionTime * 1000).toLocaleString("ru-RU", {
         timeZone: "UTC",
         day: "2-digit",
         month: "short",
@@ -145,7 +145,7 @@ export default function TrainingPage() {
 
   const currentReplayDateLabel = currentReplayTime === null
     ? "—"
-    : new Date(currentReplayTime * 1000).toLocaleString("en-GB", {
+    : new Date(currentReplayTime * 1000).toLocaleString("ru-RU", {
         timeZone: "UTC",
         day: "2-digit",
         month: "short",
@@ -1229,15 +1229,15 @@ export default function TrainingPage() {
   }, [isPlaying, hasData, playbackSpeed, revealCandlesAt]);
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white">
-      <header className="flex h-[70px] items-center justify-between border-b border-white/[0.08] px-5 md:px-8">
+    <main className="urxo-shell min-h-screen">
+      <header className="urxo-topbar flex h-[70px] items-center justify-between border-b border-white/[0.08] px-5 md:px-8">
         <div className="flex items-center gap-4">
           <Link href="/" aria-label="Back to dashboard" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition hover:bg-white/10 hover:text-white">
             <ArrowLeft size={18} />
           </Link>
           <div>
             <h1 className="text-sm font-bold tracking-[0.16em]">URXO</h1>
-            <p className="text-[9px] tracking-[0.2em] text-zinc-500">TRADING TERMINAL</p>
+            <p className="text-[9px] tracking-[0.2em] text-zinc-500">ТОРГОВЫЙ ТЕРМИНАЛ</p>
           </div>
           <div className="ml-4 hidden h-8 w-px bg-white/10 sm:block" />
           <div className="hidden sm:block">
@@ -1246,7 +1246,7 @@ export default function TrainingPage() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-lg border border-white/10 px-3 py-2 text-[10px] tracking-wider text-zinc-400">{reviewMode ? "TRADE ANALYSIS" : "HISTORICAL DATA"}</span>
+          <span className="rounded-lg border border-white/10 px-3 py-2 text-[10px] tracking-wider text-zinc-400">{reviewMode ? "АНАЛИЗ СДЕЛКИ" : "ИСТОРИЧЕСКИЕ ДАННЫЕ"}</span>
           <button type="button" aria-label="Настройки графика" title="Настройки графика" onClick={() => setSettingsOpen(true)} className="rounded-lg border border-white/10 p-2 text-zinc-400 hover:bg-white/10">
             <Settings2 size={17} />
           </button>
@@ -1256,7 +1256,7 @@ export default function TrainingPage() {
       <div className="mx-auto max-w-[1600px] p-4 md:p-7">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs text-zinc-500">Market / {reviewMode ? "Trade Analysis" : "Historical Replay"} / {selectedInstrument.shortLabel}</p>
+            <p className="text-xs text-zinc-500">Рынок / {reviewMode ? "Разбор сделки" : "Историческое воспроизведение"} / {selectedInstrument.shortLabel}</p>
             <h2 className="mt-1 text-xl font-semibold">{reviewMode ? "Разбор завершённой сделки" : selectedInstrument.label}</h2>
           </div>
 
@@ -1269,16 +1269,16 @@ export default function TrainingPage() {
           </div>
         </div>
 
-        <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c0c0c]">
+        <section className="urxo-panel overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
             <div className="flex items-center gap-3">
               <BarChart3 size={18} className="text-zinc-400" />
-              <span className="text-xs font-semibold">Price Chart</span>
+              <span className="text-xs font-semibold">График цены</span>
               <span className="text-[10px] text-zinc-600">{timeframe}</span>
-              <span className="rounded-md border border-white/10 px-2 py-1 text-[10px] text-zinc-400">REPLAY · {currentReplayDateLabel}</span>
+              <span className="rounded-md border border-white/10 px-2 py-1 text-[10px] text-zinc-400">ПОВТОР · {currentReplayDateLabel}</span>
             </div>
             <div className="flex items-center gap-4 text-zinc-500">
-              <span className="text-xs">Last <span className="text-zinc-300">{lastPrice}</span></span>
+              <span className="text-xs">Цена <span className="text-zinc-300">{lastPrice}</span></span>
               <button type="button" aria-label="Zoom out" title="Отдалить" onClick={() => {
                 const chart = chartRef.current;
                 if (!chart) return;
@@ -1332,7 +1332,7 @@ export default function TrainingPage() {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#080808]">
                 <LoaderCircle className="animate-spin text-zinc-300" size={30} />
                 <div className="text-center">
-                  <p className="text-sm font-medium text-white">Loading historical data</p>
+                  <p className="text-sm font-medium text-white">Загрузка исторических данных</p>
                   <p className="mt-1 text-xs text-zinc-500">{selectedInstrument.label} · {timeframe}</p>
                 </div>
                 <div className="h-1 w-48 overflow-hidden rounded-full bg-white/10">
@@ -1343,28 +1343,28 @@ export default function TrainingPage() {
             {!loading && !hasData && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
                 <BarChart3 size={32} className="text-zinc-600" />
-                <p className="text-sm font-medium text-white">{error ? "Chart data could not be loaded" : "No chart data available"}</p>
-                <p className="max-w-md text-xs text-zinc-500">{error || "There are no candles for this instrument and timeframe."}</p>
+                <p className="text-sm font-medium text-white">{error ? "Не удалось загрузить данные графика" : "Нет данных для графика"}</p>
+                <p className="max-w-md text-xs text-zinc-500">{error || "Для этого инструмента и таймфрейма нет свечей."}</p>
                 <button onClick={() => setRetryCount((value) => value + 1)} className="mt-2 inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/10">
-                  <RefreshCw size={14} /> Try again
+                  <RefreshCw size={14} /> Повторить
                 </button>
               </div>
             )}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-5 py-3">
-            <span className="text-[10px] text-zinc-600">{selectedInstrument.shortLabel} · {timeframe} · Candlestick · {dateRange}</span>
+            <span className="text-[10px] text-zinc-600">{selectedInstrument.shortLabel} · {timeframe} · Свечной · {dateRange}</span>
             <div className="flex items-center gap-2 text-[10px] text-zinc-500">
               <span className={`h-1.5 w-1.5 rounded-full ${error ? "bg-red-400" : loading ? "bg-zinc-500" : hasData ? "bg-white" : "bg-zinc-600"}`} />
-              {loading ? "Loading data" : error ? "Data error" : hasData ? "Data loaded" : "No data"}
+              {loading ? "Загрузка данных" : error ? "Ошибка данных" : hasData ? "Данные загружены" : "Нет данных"}
             </div>
           </div>
         </section>
 
-        {!reviewMode && <section className="mt-4 rounded-2xl border border-white/[0.08] bg-[#0c0c0c] p-4 md:p-5">
+        {!reviewMode && <section className="urxo-panel mt-4 p-4 md:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-white">HISTORICAL REPLAY</p>
+              <p className="text-xs font-semibold tracking-wide text-white">ИСТОРИЧЕСКОЕ ВОСПРОИЗВЕДЕНИЕ</p>
               <p className="mt-1 text-[11px] text-zinc-500">Свечи открываются постепенно — будущая история скрыта</p>
             </div>
             <span className="text-xs tabular-nums text-zinc-400">
@@ -1411,7 +1411,7 @@ export default function TrainingPage() {
                 }
                 setIsPlaying(true);
               }}
-              className="rounded-lg bg-white px-4 py-2 text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-30"
+              className="urxo-accent rounded-lg px-4 py-2 transition disabled:cursor-not-allowed disabled:opacity-30"
             >{isPlaying ? <Pause size={17} /> : <Play size={17} />}</button>
             <button
               type="button"
@@ -1419,7 +1419,7 @@ export default function TrainingPage() {
               onClick={skipCurrentChart}
               disabled={!hasData || loading || reviewMode}
               className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-            >Skip <SkipForward size={15} /></button>
+            >Пропустить <SkipForward size={15} /></button>
             {[1, 5, 10].map((count) => (
               <button
                 key={count}
@@ -1472,16 +1472,16 @@ export default function TrainingPage() {
             </div>
           </div>
         </section>}
-        {reviewMode && <section className="mt-4 rounded-2xl border border-white/[0.08] bg-[#0c0c0c] p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Take Profit достигнут" : "Сделка закрыта по Stop Loss"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-zinc-200">В дашборд</Link></div></section>}
+        {reviewMode && <section className="urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Take Profit достигнут" : "Сделка закрыта по Stop Loss"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
         {!reviewMode && <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
           {[
-            { label: "Instrument", value: selectedInstrument.label },
-            { label: "Timeframe", value: timeframe },
-            { label: "Data source", value: loading ? "Loading..." : hasData ? "Dukascopy CSV" : "Unavailable" },
-            { label: "Historical period", value: dateRange },
-            { label: "Replay start (UTC)", value: sessionTime === null ? "—" : sessionDateLabel },
-            { label: "Current replay (UTC)", value: currentReplayDateLabel },
-            { label: "Candles on chart", value: loading ? "—" : String(candleCount) },
+            { label: "Инструмент", value: selectedInstrument.label },
+            { label: "Таймфрейм", value: timeframe },
+            { label: "Источник данных", value: loading ? "Загрузка…" : hasData ? "Dukascopy CSV" : "Недоступен" },
+            { label: "Период истории", value: dateRange },
+            { label: "Начало сессии (UTC)", value: sessionTime === null ? "—" : sessionDateLabel },
+            { label: "Текущее время (UTC)", value: currentReplayDateLabel },
+            { label: "Свечей на графике", value: loading ? "—" : String(candleCount) },
           ].map((item) => (
             <div key={item.label} className="rounded-xl border border-white/[0.08] bg-[#111111] p-5">
               <p className="text-xs text-zinc-500">{item.label}</p>
@@ -1507,7 +1507,7 @@ export default function TrainingPage() {
       {pendingReviewId !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
           <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#111111] p-6 shadow-2xl">
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-zinc-500">LIMIT ORDER ACTIVATED</p>
+            <p className="text-[10px] font-semibold tracking-[0.2em] text-zinc-500">АКТИВАЦИЯ ЛИМИТНОГО ОРДЕРА</p>
             <h3 className="mt-2 text-xl font-semibold">Лимитный ордер исполнен</h3>
             <p className="mt-2 text-sm text-zinc-400">Цена дошла до точки входа. Хочешь изменить тейк-профит и стоп-лосс перед продолжением?</p>
             <div className="mt-5 grid grid-cols-2 gap-3">
