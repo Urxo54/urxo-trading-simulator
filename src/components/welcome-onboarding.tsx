@@ -1,99 +1,102 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, BarChart3, Crosshair } from "lucide-react";
-
-type IntroStage = 0 | 1 | 2;
 
 export default function WelcomeOnboarding() {
-  const [ready, setReady] = useState(false);
-  const [stage, setStage] = useState<IntroStage>(0);
-  const [exitingStage, setExitingStage] = useState<IntroStage | null>(null);
-  const [entered, setEntered] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [closing, setClosing] = useState(false);
 
-  // A dismissed intro stays dismissed across full-page navigations in this tab.
   useEffect(() => {
-    if (window.sessionStorage.getItem("urxo-intro-completed") === "true") {
-      setEntered(true);
+    if (window.localStorage.getItem("urxo-clock-intro-completed") === "true") {
+      setVisible(false);
+      return;
     }
-  }, []);
 
-  // Start the first animation only after hydration and an actual browser paint.
-  // Otherwise the CSS animation can finish while Next.js is still hydrating.
-  useEffect(() => {
-    let secondFrame = 0;
-    const firstFrame = window.requestAnimationFrame(() => {
-      secondFrame = window.requestAnimationFrame(() => setReady(true));
-    });
+    const finishTimer = window.setTimeout(() => {
+      window.localStorage.setItem("urxo-clock-intro-completed", "true");
+      setClosing(true);
+    }, 4300);
+    const removeTimer = window.setTimeout(() => setVisible(false), 5050);
+
     return () => {
-      window.cancelAnimationFrame(firstFrame);
-      window.cancelAnimationFrame(secondFrame);
+      window.clearTimeout(finishTimer);
+      window.clearTimeout(removeTimer);
     };
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    const firstTimer = window.setTimeout(() => {
-      setExitingStage(0);
-      setStage(1);
-    }, 1700);
-    const secondTimer = window.setTimeout(() => {
-      setExitingStage(1);
-      setStage(2);
-    }, 3400);
-
-    return () => {
-      window.clearTimeout(firstTimer);
-      window.clearTimeout(secondTimer);
-    };
-  }, [ready]);
-
-  useEffect(() => {
-    if (!closing) return;
-    const closeTimer = window.setTimeout(() => setEntered(true), 750);
-    return () => window.clearTimeout(closeTimer);
-  }, [closing]);
-
-  if (entered) return null;
-
-  const sceneClass = (index: IntroStage) => {
-    if (!ready) return "";
-    if (stage === index) return "is-visible";
-    if (exitingStage === index) return "is-exiting";
-    return "";
-  };
+  if (!visible) return null;
 
   return (
-    <div className={"urxo-intro" + (closing ? " is-closing" : "")} role="dialog" aria-modal="true" aria-labelledby="urxo-intro-title">
-      <main className="urxo-intro-main">
-        <section className={"urxo-intro-scene " + sceneClass(0)} aria-hidden={!ready || stage !== 0}>
-          <h1 id="urxo-intro-title">Добро пожаловать</h1>
-          <div className="urxo-intro-welcome-brand">в <em>URXO.</em></div>
-        </section>
+    <div className={"urxo-clock-intro" + (closing ? " is-closing" : "")} aria-label="URXO">
+      <div className="urxo-clock-stage" aria-hidden="true">
+        <svg className="urxo-clock-svg" viewBox="0 0 520 520" fill="none">
+          <defs>
+            <linearGradient id="urxo-clock-metal" x1="90" y1="80" x2="430" y2="440" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#F4F7F1" />
+              <stop offset=".48" stopColor="#AAB8AF" />
+              <stop offset="1" stopColor="#59665F" />
+            </linearGradient>
+            <radialGradient id="urxo-clock-face">
+              <stop stopColor="#17221D" />
+              <stop offset="1" stopColor="#080D0B" />
+            </radialGradient>
+          </defs>
 
-        <section className={"urxo-intro-scene urxo-intro-info " + sceneClass(1)} aria-hidden={!ready || stage !== 1}>
-          <h2>Рынок. Опыт. <em>Твой прогресс.</em></h2>
-          <p className="urxo-intro-info-lead">
-            URXO — торговый тренажёр на исторических рыночных данных. Учись читать график
-            и оттачивай торговые решения без риска реальными деньгами.
-          </p>
-          <div className="urxo-intro-features">
-            <div><BarChart3 /><span><b>Исторические данные</b><small>Изучай реальные движения рынка</small></span></div>
-            <div><Crosshair /><span><b>Практика сделок</b><small>Открывай позиции, выставляй стоп и тейк</small></span></div>
-          </div>
-        </section>
+          {/* Outer case: separate fragments converge into the center. */}
+          <g className="clock-part part-case">
+            <circle cx="260" cy="260" r="176" stroke="url(#urxo-clock-metal)" strokeWidth="9" />
+            <circle cx="260" cy="260" r="165" stroke="#B8F28B" strokeOpacity=".22" strokeWidth="1" />
+          </g>
+          <g className="clock-part part-face">
+            <circle cx="260" cy="260" r="157" fill="url(#urxo-clock-face)" stroke="#DDE8DF" strokeOpacity=".28" strokeWidth="1.5" />
+            <circle cx="260" cy="260" r="145" stroke="#B8F28B" strokeOpacity=".16" />
+          </g>
 
-        <section className={"urxo-intro-scene urxo-intro-entry " + sceneClass(2)} aria-hidden={!ready || stage !== 2}>
-          <h2>Твоя следующая<br /><em>сделка — это опыт.</em></h2>
-          <p className="urxo-intro-info-lead">
-            Заходи в URXO. Выбирай рынок, анализируй график и тренируй собственную систему.
-          </p>
-          <button type="button" className="urxo-intro-cta" onClick={() => { window.sessionStorage.setItem("urxo-intro-completed", "true"); setClosing(true); }}>
-            Войти в приложение <ArrowRight size={17} />
-          </button>
-        </section>
-      </main>
+          <g className="clock-part part-markers" stroke="#DCE8DF" strokeLinecap="round">
+            {Array.from({ length: 60 }, (_, i) => {
+              const angle = (i * Math.PI) / 30;
+              const major = i % 5 === 0;
+              const r1 = major ? 128 : 135;
+              const r2 = 143;
+              const x1 = 260 + Math.sin(angle) * r1;
+              const y1 = 260 - Math.cos(angle) * r1;
+              const x2 = 260 + Math.sin(angle) * r2;
+              const y2 = 260 - Math.cos(angle) * r2;
+              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={major ? 3 : 1.2} opacity={major ? .95 : .42} />;
+            })}
+          </g>
+
+          <g className="clock-part part-numerals" fill="#E8F0E9" fontFamily="Arial, sans-serif" fontSize="17" textAnchor="middle">
+            <text x="260" y="115">12</text>
+            <text x="405" y="266">3</text>
+            <text x="260" y="415">6</text>
+            <text x="115" y="266">9</text>
+          </g>
+
+          <g className="clock-part part-brand" fill="#B8F28B" fontFamily="Arial, sans-serif" textAnchor="middle">
+            <text x="260" y="205" fontSize="13" letterSpacing="5">URXO</text>
+            <path d="M238 218H282" stroke="#B8F28B" strokeOpacity=".6" />
+          </g>
+
+          <g className="clock-part part-hands">
+            <path d="M260 260 L260 159" stroke="#EAF0EA" strokeWidth="5" strokeLinecap="round" />
+            <path d="M260 260 L329 286" stroke="#B8F28B" strokeWidth="4" strokeLinecap="round" />
+            <path d="M260 278 L260 145" stroke="#B8F28B" strokeWidth="1.4" strokeLinecap="round" />
+          </g>
+          <g className="clock-part part-center">
+            <circle cx="260" cy="260" r="9" fill="#B8F28B" />
+            <circle cx="260" cy="260" r="3" fill="#101712" />
+          </g>
+
+          <g className="clock-part part-screws" fill="#B8F28B">
+            <circle cx="260" cy="84" r="3" />
+            <circle cx="436" cy="260" r="3" />
+            <circle cx="260" cy="436" r="3" />
+            <circle cx="84" cy="260" r="3" />
+          </g>
+        </svg>
+        <div className="urxo-clock-wordmark">TIME TO TRADE</div>
+      </div>
     </div>
   );
 }
