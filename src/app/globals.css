@@ -693,3 +693,59 @@ html[data-theme="light"] html[data-theme="light"]
     transform:scale(1.06);
   }
 }
+
+
+/* Make the finale effects clearly visible as soon as the logo appears. */
+.urxo-assembly-finale .urxo-assembly-brand {
+  position:relative !important;
+  isolation:isolate;
+}
+.urxo-assembly-finale .urxo-assembly-brand::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:-8%;
+  bottom:-8%;
+  left:-28%;
+  width:24%;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.05) 28%,rgba(255,255,255,.72) 50%,rgba(184,242,139,.24) 62%,transparent 100%);
+  filter:blur(5px);
+  transform:skewX(-18deg);
+  animation:urxo-wordmark-sweep 4.2s ease-in-out 12.1s infinite;
+}
+.urxo-assembly-logo-shine {
+  animation:urxo-logo-glow 3.2s ease-in-out 12.1s infinite !important;
+}
+@keyframes urxo-wordmark-sweep {
+  0%,12% { left:-28%; opacity:0; }
+  20% { opacity:.9; }
+  48% { left:108%; opacity:.75; }
+  58%,100% { left:108%; opacity:0; }
+}
+@keyframes urxo-logo-glow {
+  0%,100% {
+    filter:brightness(1);
+    text-shadow:0 0 18px rgba(235,255,241,.18),0 0 36px rgba(184,242,139,.08);
+  }
+  45% {
+    filter:brightness(1.28);
+    text-shadow:0 0 8px rgba(255,255,255,.85),0 0 28px rgba(235,255,241,.5),0 0 58px rgba(184,242,139,.28);
+  }
+}
+.urxo-assembly-intro::before {
+  animation:urxo-background-breathe 5.2s ease-in-out 12.1s infinite alternate !important;
+}
+@keyframes urxo-background-breathe {
+  0% {
+    opacity:.45;
+    transform:scale(.88);
+    filter:brightness(.8);
+  }
+  100% {
+    opacity:1;
+    transform:scale(1.12);
+    filter:brightness(1.65);
+  }
+}
