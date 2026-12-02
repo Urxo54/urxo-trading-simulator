@@ -1075,3 +1075,15 @@ html[data-theme="light"] html[data-theme="light"]
     animation-fill-mode:both !important;
   }
 }
+
+
+/* Keep the click sequence identical on desktop and mobile. */
+.phase-collapsing .urxo-feature-card {
+  animation:urxo-card-pull-to-center .92s cubic-bezier(.72,0,.2,1) both !important;
+}
+.phase-collapsing .urxo-feature-card-inner { animation:none !important; }
+.phase-collapsing .urxo-feature-card::after { animation:none !important; opacity:.8; }
+.phase-collapsing .urxo-assembly-burst { opacity:1; }
+.phase-finale .urxo-feature-grid,
+.phase-finale .urxo-assembly-prompt,
+.phase-finale .urxo-assembly-burst { display:none !important; }
