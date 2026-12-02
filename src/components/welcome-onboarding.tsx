@@ -27,10 +27,6 @@ export default function WelcomeOnboarding() {
     return () => window.clearTimeout(readyTimer);
   }, []);
 
-  useEffect(() => {
-    if (window.localStorage.getItem("urxo-intro-v4-completed") === "true") setVisible(false);
-  }, []);
-
   const continueIntro = () => {
     if (phase !== "ready") return;
     setPhase("collapsing");
@@ -39,7 +35,6 @@ export default function WelcomeOnboarding() {
 
   const enterTerminal = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.stopPropagation();
-    window.localStorage.setItem("urxo-intro-v4-completed", "true");
     setClosing(true);
   };
 
