@@ -88,7 +88,7 @@ export default function TrainingPage() {
   const [chartReady, setChartReady] = useState(false);
   const [error, setError] = useState("");
   const [candleCount, setCandleCount] = useState(0);
-  const [dateRange, setDateRange] = useState("January 2025");
+  const [dateRange, setDateRange] = useState("Январь 2025");
   const [retryCount, setRetryCount] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [totalCandles, setTotalCandles] = useState(0);
@@ -1232,7 +1232,7 @@ export default function TrainingPage() {
     <main className="urxo-shell min-h-screen">
       <header className="urxo-topbar flex h-[70px] items-center justify-between border-b border-white/[0.08] px-5 md:px-8">
         <div className="flex items-center gap-4">
-          <Link href="/" aria-label="Back to dashboard" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition hover:bg-white/10 hover:text-white">
+          <Link href="/" aria-label="Вернуться к обзору" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition hover:bg-white/10 hover:text-white">
             <ArrowLeft size={18} />
           </Link>
           <div>
@@ -1472,7 +1472,7 @@ export default function TrainingPage() {
             </div>
           </div>
         </section>}
-        {reviewMode && <section className="urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Take Profit достигнут" : "Сделка закрыта по Stop Loss"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
+        {reviewMode && <section className="urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Достигнут тейк-профит" : "Сделка закрыта по стоп-лоссу"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
         {!reviewMode && <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
           {[
             { label: "Инструмент", value: selectedInstrument.label },
