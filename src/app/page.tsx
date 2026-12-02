@@ -221,8 +221,8 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white">
-      <aside className="fixed left-0 top-0 hidden h-screen w-[245px] border-r border-white/[0.08] bg-[#0c0c0c] p-6 lg:flex lg:flex-col">
+    <main className="urxo-shell min-h-screen">
+      <aside className="urxo-sidebar fixed left-0 top-0 hidden h-screen w-[252px] border-r p-6 lg:flex lg:flex-col">
         <div className="mb-12 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-black">
             <Activity size={23} />
@@ -292,8 +292,8 @@ export default function Home() {
         </div>
       </aside>
 
-      <section className="min-h-screen lg:ml-[245px]">
-        <header className="flex h-[76px] items-center justify-between border-b border-white/[0.08] px-6 md:px-10">
+      <section className="min-h-screen lg:ml-[252px]">
+        <header className="urxo-topbar sticky top-0 z-30 flex h-[76px] items-center justify-between border-b px-6 md:px-10">
           <div>
             <p className="text-xs text-zinc-600">Workspace / Overview</p>
             <h2 className="mt-1 text-lg font-semibold">Dashboard</h2>
@@ -308,7 +308,7 @@ export default function Home() {
           </div>
         </header>
 
-        <div id="dashboard" className="mx-auto max-w-[1400px] p-6 md:p-10">
+        <nav className="urxo-mobile-nav lg:hidden" aria-label="Main navigation">{menu.map((item) => { const href = item.label === "Dashboard" ? "/" : item.label === "Training" ? "/training" : item.label === "Statistics" ? "/statistics" : "/history"; return <Link key={item.label} href={href} aria-current={item.active ? "page" : undefined}>{item.label}</Link>; })}<Link href="/settings">Settings</Link><Link href="/help">Help</Link></nav>\n\n        <div id="dashboard" className="mx-auto max-w-[1400px] p-5 md:p-9 xl:p-10">
           <div className="mb-9">
             <p className="mb-2 text-sm text-zinc-400">YOUR PERSONAL TRADING ENVIRONMENT</p>
             <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
@@ -327,7 +327,7 @@ export default function Home() {
               { label: "Win Rate", value: account.trades.length ? `${winRate}%` : "—", icon: Crosshair },
               { label: "Points Balance", value: `${account.balance} pts`, icon: Wallet },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-white/[0.08] bg-[#111111] p-5">
+              <div key={stat.label} className="urxo-stat-card p-5">
                 <div className="mb-5 flex items-center justify-between">
                   <span className="text-xs text-zinc-500">{stat.label}</span>
                   <stat.icon size={18} className="text-zinc-300" />
@@ -337,19 +337,19 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
-            <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-gradient-to-br from-[#202020] via-[#141414] to-[#101010] p-7 md:p-9">
-              <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/[0.035] blur-3xl" />
+          <div className="grid items-start gap-5 xl:grid-cols-[1.35fr_1fr]">
+            <div className="urxo-hero min-h-[330px] p-7 md:p-9">
+              
               <div className="relative">
                 <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-semibold tracking-widest text-zinc-300">
                   HISTORICAL REPLAY
                 </span>
-                <h2 className="mt-7 text-2xl font-semibold md:text-3xl">Start a new training</h2>
+                <h2 className="mt-7 max-w-lg text-3xl font-semibold tracking-[-0.04em] md:text-[38px]">Оттачивай стратегию. Читай рынок увереннее.</h2>
                 <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">
                   Choose a market, load a historical period and test your trading decisions
                   in a realistic environment.
                 </p>
-                <Link href="/training" className="mt-8 flex w-fit items-center gap-3 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-zinc-200">
+                <Link href="/training" className="urxo-accent mt-8 flex w-fit items-center gap-3 rounded-xl px-6 py-3.5 text-sm font-semibold transition">
                   <Play size={17} fill="currentColor" />
                   Start Training
                   <ChevronRight size={17} />
@@ -357,9 +357,9 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111111] p-7">
+            <div className="urxo-panel p-6 md:p-7">
               <div className="mb-6 flex items-center gap-3">
-                <div className="rounded-xl border border-white/10 bg-white/[0.06] p-3 text-white">
+                <div className="urxo-accent rounded-xl p-3">
                   <Upload size={20} />
                 </div>
                 <div>
@@ -367,7 +367,7 @@ export default function Home() {
                   <p className="mt-1 text-xs text-zinc-500">Local historical market data · M1</p>
                 </div>
               </div>
-              <div className="rounded-xl border border-white/10 bg-black/30 p-5">
+              <div className="urxo-panel-soft rounded-xl p-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium">2024–2025 · M1</p>
@@ -378,13 +378,13 @@ export default function Home() {
                 <button
                   onClick={importHistoricalData}
                   disabled={importing}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="urxo-accent mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {importing ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />}
                   {importing ? "Downloading 2024–2025..." : "Download 2024–2025 candles"}
                 </button>
                 <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-white transition-all" style={{ width: `${importProgress}%` }} />
+                  <div className="h-full rounded-full bg-[#b8f28b] transition-all" style={{ width: `${importProgress}%` }} />
                 </div>
                 <p className={`mt-3 flex items-start gap-2 break-words text-xs leading-5 ${importFailed ? "text-red-300" : "text-zinc-400"}`}>{importFailed && <AlertCircle size={14} className="mt-0.5 shrink-0" />}{importStatus}</p>
                 <div className="mt-5 border-t border-white/10 pt-4">
@@ -457,7 +457,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
+          <div className="urxo-panel mt-5 p-6">
             <div className="mb-5 flex items-center justify-between">
               <h3 className="text-sm font-semibold">Trading Environment</h3>
               <span className="text-[10px] tracking-wider text-zinc-600">CONFIGURATION</span>
