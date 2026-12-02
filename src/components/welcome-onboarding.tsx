@@ -34,13 +34,15 @@ export default function WelcomeOnboarding() {
         <div className="urxo-feature-grid" aria-label="Возможности URXO">
           {features.map((feature) => (
             <article className="urxo-feature-card" key={feature.number}>
-              <div className="urxo-feature-card-top">
-                <span className="urxo-feature-icon">{feature.icon}</span>
-                <span className="urxo-feature-number">{feature.number} / 06</span>
+              <div className="urxo-feature-card-inner">
+                <div className="urxo-feature-card-top">
+                  <span className="urxo-feature-icon">{feature.icon}</span>
+                  <span className="urxo-feature-number">{feature.number} / 06</span>
+                </div>
+                <h2>{feature.title}</h2>
+                <p>{feature.description}</p>
+                <span className="urxo-feature-line" />
               </div>
-              <h2>{feature.title}</h2>
-              <p>{feature.description}</p>
-              <span className="urxo-feature-line" />
             </article>
           ))}
         </div>
