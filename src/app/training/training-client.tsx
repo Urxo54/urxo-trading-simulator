@@ -388,24 +388,26 @@ export default function TrainingPage() {
       const light = document.documentElement.dataset.theme === "light";
       return light
         ? {
-            background: "#ffffff",
-            text: "#647084",
-            grid: "rgba(24,32,45,0.07)",
-            crosshair: "rgba(24,32,45,0.38)",
-            border: "rgba(24,32,45,0.16)",
-            up: "#16a34a",
-            down: "#dc2626",
-            downWick: "#b91c1c",
+            background: "#e5e9e1",
+            text: "#687568",
+            grid: "rgba(32,42,34,0.075)",
+            crosshair: "rgba(32,42,34,0.38)",
+            border: "rgba(37,51,39,0.18)",
+            up: "#8fca62",
+            down: "#080a08",
+            downWick: "#080a08",
+            priceLine: "rgba(120,155,89,0.78)",
           }
         : {
-            background: "#080808",
-            text: "#a1a1aa",
-            grid: "rgba(255,255,255,0.045)",
-            crosshair: "rgba(255,255,255,0.3)",
-            border: "rgba(255,255,255,0.1)",
-            up: "#ffffff",
-            down: "#666666",
-            downWick: "#777777",
+            background: "#101510",
+            text: "#929d90",
+            grid: "rgba(220,240,215,0.055)",
+            crosshair: "rgba(220,240,215,0.32)",
+            border: "rgba(220,240,215,0.13)",
+            up: "#b8f28b",
+            down: "#050705",
+            downWick: "#65705f",
+            priceLine: "rgba(184,242,139,0.72)",
           };
     };
     const palette = getChartPalette();
@@ -426,11 +428,17 @@ export default function TrainingPage() {
         vertLine: { color: palette.crosshair, width: 1, style: 2 },
         horzLine: { color: palette.crosshair, width: 1, style: 2 },
       },
-      rightPriceScale: { borderColor: palette.border },
+      rightPriceScale: {
+        borderColor: palette.border,
+        scaleMargins: { top: 0.09, bottom: 0.13 },
+      },
       timeScale: {
         borderColor: palette.border,
         timeVisible: true,
         secondsVisible: false,
+        rightOffset: 7,
+        barSpacing: 8,
+        minBarSpacing: 3,
       },
       handleScroll: true,
       handleScale: true,
@@ -443,6 +451,12 @@ export default function TrainingPage() {
       borderDownColor: palette.down,
       wickUpColor: palette.up,
       wickDownColor: palette.downWick,
+      borderVisible: true,
+      wickVisible: true,
+      priceLineVisible: true,
+      priceLineColor: palette.priceLine,
+      priceLineStyle: 2,
+      lastValueVisible: true,
     });
 
     chartRef.current = chart;
@@ -603,6 +617,7 @@ export default function TrainingPage() {
         borderDownColor: next.down,
         wickUpColor: next.up,
         wickDownColor: next.downWick,
+        priceLineColor: next.priceLine,
       });
       drawingPrimitiveRequestRef.current?.();
     };
