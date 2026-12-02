@@ -878,34 +878,48 @@ html[data-theme="light"] html[data-theme="light"]
 }
 
 
-/* Force the finale accents to run independently of intro timing and reduced-motion overrides. */
-.urxo-assembly-finale .urxo-assembly-dot {
-  color:#b8f28b !important;
-  animation:urxo-dot-pulse-visible 2.4s ease-in-out 0s infinite !important;
-  text-shadow:0 0 7px rgba(184,242,139,.55);
+/* Keep the wordmark, dot and CTA glow in one synchronized pulse. */
+.urxo-assembly-finale .urxo-assembly-logo-shine {
+  animation:urxo-visible-wordmark-shine 2.4s ease-in-out 11.4s infinite !important;
 }
-@keyframes urxo-dot-pulse-visible {
-  0%,100% {
-    opacity:.82;
+.urxo-assembly-finale .urxo-assembly-dot {
+  color:#c8ffa0 !important;
+  animation:urxo-dot-synced-glow 2.4s ease-in-out 11.4s infinite !important;
+  transform-origin:50% 80%;
+  will-change:filter,text-shadow,opacity;
+}
+@keyframes urxo-dot-synced-glow {
+  0%,18%,100% {
+    opacity:.9;
     filter:brightness(1);
-    text-shadow:0 0 5px rgba(184,242,139,.35);
+    text-shadow:0 0 6px rgba(200,255,160,.35),0 0 12px rgba(184,242,139,.16);
   }
-  50% {
+  38% {
     opacity:1;
-    filter:brightness(1.8);
-    text-shadow:0 0 7px #b8f28b,0 0 18px rgba(184,242,139,.95),0 0 34px rgba(184,242,139,.6);
+    filter:brightness(1.9);
+    text-shadow:0 0 4px #efffe4,0 0 10px #c8ffa0,0 0 24px rgba(200,255,160,.95),0 0 40px rgba(184,242,139,.58);
+  }
+  52% {
+    opacity:1;
+    filter:brightness(1.35);
+    text-shadow:0 0 7px rgba(239,255,228,.8),0 0 22px rgba(200,255,160,.55);
   }
 }
 .urxo-assembly-finale .urxo-assembly-cta {
-  animation:urxo-cta-pulse-visible 3s ease-in-out 0s infinite !important;
+  animation:urxo-cta-synced-glow 2.4s ease-in-out 11.4s infinite !important;
+  will-change:box-shadow,filter;
 }
-@keyframes urxo-cta-pulse-visible {
-  0%,100% {
-    box-shadow:0 0 12px rgba(184,242,139,.12),0 0 0 1px rgba(184,242,139,.08);
+@keyframes urxo-cta-synced-glow {
+  0%,18%,100% {
+    box-shadow:0 0 14px rgba(200,255,160,.16),0 0 30px rgba(184,242,139,.07),0 0 0 1px rgba(200,255,160,.1);
     filter:brightness(1);
   }
-  50% {
-    box-shadow:0 0 28px rgba(184,242,139,.3),0 0 58px rgba(184,242,139,.16),0 0 0 1px rgba(184,242,139,.22);
-    filter:brightness(1.08);
+  38% {
+    box-shadow:0 0 24px rgba(239,255,228,.34),0 0 42px rgba(200,255,160,.34),0 0 72px rgba(184,242,139,.2),0 0 0 1px rgba(220,255,200,.3);
+    filter:brightness(1.12);
+  }
+  52% {
+    box-shadow:0 0 19px rgba(200,255,160,.24),0 0 38px rgba(184,242,139,.15),0 0 0 1px rgba(200,255,160,.18);
+    filter:brightness(1.06);
   }
 }
