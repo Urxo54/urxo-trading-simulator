@@ -52,15 +52,11 @@ export default function WelcomeOnboarding() {
         </div>
 
         <div className="urxo-assembly-finale">
-          <div className="urxo-assembly-orbit" aria-hidden="true"><i /><i /><i /></div>
           <div className="urxo-assembly-brand"><span className="urxo-assembly-logo-shine">URXO</span><span className="urxo-assembly-dot">.</span></div>
-          <div className="urxo-assembly-subtitle">TRADING TERMINAL</div>
-          <p className="urxo-assembly-tagline">Тренируйся на рынке. Расти в мастерстве.</p>
           <a className="urxo-assembly-cta" href="/" onClick={enterTerminal}>
             <span>Войти в терминал</span>
             <span className="urxo-assembly-cta-arrow" aria-hidden="true">↗</span>
           </a>
-          <div className="urxo-assembly-footnote">YOUR MARKET. YOUR SKILLS. YOUR EDGE.</div>
         </div>
       </div>
     </div>
