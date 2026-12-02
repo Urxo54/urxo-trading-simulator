@@ -502,3 +502,51 @@ html[data-theme="light"] .urxo-mobile-nav a[aria-current="page"] { color:#426b32
   .urxo-assembly-finale { animation-duration:.5s; animation-delay:2.95s; }
   .urxo-assembly-logo-shine { animation-duration:2.4s; animation-delay:3.5s; }
 }
+
+
+/* URXO intro v6 — compact desktop cards, independent sequential fade, clean central burst. */
+@media (min-width:761px) {
+  .urxo-assembly-content { min-height:100vh; }
+  .urxo-feature-grid {
+    inset:3vh 2vw;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:2vh 2vw;
+    align-items:center;
+    justify-items:center;
+  }
+  .urxo-feature-card {
+    width:min(100%,250px);
+    min-height:160px;
+    padding:16px 17px 14px;
+    opacity:1;
+    filter:none;
+    transform:translate3d(0,0,0) scale(1);
+    animation:urxo-card-pull-to-center .78s cubic-bezier(.72,0,.2,1) 6.15s both;
+  }
+  .urxo-feature-card-inner {
+    opacity:0;
+    filter:blur(8px);
+    transform:translate3d(0,14px,0);
+    animation:urxo-card-real-fade .72s cubic-bezier(.16,1,.3,1) var(--reveal-delay) both;
+  }
+  .urxo-feature-card:nth-child(1) { grid-column:1; grid-row:1; --reveal-delay:.25s; --pull-x:27vw; --pull-y:22vh; }
+  .urxo-feature-card:nth-child(2) { grid-column:2; grid-row:1; --reveal-delay:.85s; --pull-x:0vw; --pull-y:25vh; }
+  .urxo-feature-card:nth-child(3) { grid-column:3; grid-row:1; --reveal-delay:1.45s; --pull-x:-27vw; --pull-y:22vh; }
+  .urxo-feature-card:nth-child(4) { grid-column:1; grid-row:2; --reveal-delay:2.05s; --pull-x:27vw; --pull-y:-22vh; }
+  .urxo-feature-card:nth-child(5) { grid-column:2; grid-row:2; --reveal-delay:2.65s; --pull-x:0vw; --pull-y:-25vh; }
+  .urxo-feature-card:nth-child(6) { grid-column:3; grid-row:2; --reveal-delay:3.25s; --pull-x:-27vw; --pull-y:-22vh; }
+  @keyframes urxo-card-real-fade {
+    0% { opacity:0; filter:blur(8px); transform:translate3d(0,14px,0); }
+    100% { opacity:1; filter:blur(0); transform:translate3d(0,0,0); }
+  }
+  @keyframes urxo-card-pull-to-center {
+    0% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+    72% { opacity:1; transform:translate3d(var(--pull-x),var(--pull-y),0) scale(.32); filter:blur(1px); }
+    100% { opacity:0; transform:translate3d(var(--pull-x),var(--pull-y),0) scale(.015); filter:blur(8px); }
+  }
+  .urxo-assembly-burst b { animation-delay:6.98s; }
+  .urxo-assembly-burst i { animation-delay:6.98s; }
+  .urxo-assembly-finale { animation-delay:7.45s; }
+  .urxo-assembly-kicker { animation-delay:6.9s; }
+}
