@@ -807,3 +807,56 @@ html[data-theme="light"] html[data-theme="light"]
   filter:drop-shadow(0 0 6px rgba(255,255,255,.32));
   animation:urxo-text-only-sheen 4.2s ease-in-out 12.1s infinite !important;
 }
+
+
+/* Visible text-only glint: animate a masked duplicate of the letters, not a box gradient. */
+.urxo-assembly-finale .urxo-assembly-logo-shine {
+  position:relative !important;
+  display:inline-block !important;
+}
+.urxo-assembly-finale .urxo-assembly-logo-shine::after {
+  content:"URXO" !important;
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  font:inherit !important;
+  line-height:inherit !important;
+  letter-spacing:inherit !important;
+  white-space:nowrap !important;
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  background:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  text-shadow:0 0 8px rgba(255,255,255,.9),0 0 20px rgba(184,242,139,.45);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 58%,transparent 100%) !important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 58%,transparent 100%) !important;
+  -webkit-mask-repeat:no-repeat !important;
+  mask-repeat:no-repeat !important;
+  -webkit-mask-size:38% 100% !important;
+  mask-size:38% 100% !important;
+  -webkit-mask-position:-45% 0 !important;
+  mask-position:-45% 0 !important;
+  animation:urxo-letter-mask-sweep 3.8s ease-in-out 12.1s infinite !important;
+  pointer-events:none !important;
+}
+@keyframes urxo-letter-mask-sweep {
+  0%,14% {
+    -webkit-mask-position:-45% 0;
+    mask-position:-45% 0;
+    opacity:0;
+  }
+  20% { opacity:1; }
+  72% {
+    -webkit-mask-position:145% 0;
+    mask-position:145% 0;
+    opacity:1;
+  }
+  82%,100% {
+    -webkit-mask-position:145% 0;
+    mask-position:145% 0;
+    opacity:0;
+  }
+}
