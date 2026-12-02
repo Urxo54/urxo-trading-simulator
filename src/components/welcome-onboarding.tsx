@@ -23,7 +23,7 @@ export default function WelcomeOnboarding() {
   const [phase, setPhase] = useState<"cards" | "ready" | "collapsing" | "finale">("cards");
 
   useEffect(() => {
-    const readyTimer = window.setTimeout(() => setPhase("ready"), 6600);
+    const readyTimer = window.setTimeout(() => setPhase("ready"), 4800);
     return () => window.clearTimeout(readyTimer);
   }, []);
 
