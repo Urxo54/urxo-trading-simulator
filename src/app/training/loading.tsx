@@ -2,7 +2,7 @@ import { LoaderCircle } from "lucide-react";
 
 export default function TrainingLoading() {
   return (
-    <main className="min-h-screen bg-[#080808] text-white">
+    <main className="min-h-screen urxo-shell text-white">
       <div className="flex min-h-screen flex-col">
         <header className="flex h-[68px] items-center border-b border-white/[0.08] px-6">
           <div className="h-8 w-8 animate-pulse rounded-lg bg-white/[0.08]" />
@@ -28,7 +28,7 @@ export default function TrainingLoading() {
 
           <div className="flex items-center justify-center gap-2 py-6 text-sm text-zinc-500">
             <LoaderCircle size={16} className="animate-spin" />
-            Preparing trading terminal…
+            Готовим торговый терминал…
           </div>
         </div>
       </div>
