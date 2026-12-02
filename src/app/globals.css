@@ -1099,16 +1099,16 @@ html[data-theme="light"] .urxo-hero h2, html[data-theme="light"] .urxo-hero p { 
 /* URXO light theme — warm mineral surfaces with the signature lime accent. */
 html[data-theme="light"] {
   color-scheme: light;
-  --background: #f3f6f1;
-  --foreground: #17231d;
-  --urxo-bg: #f3f6f1;
-  --urxo-surface: #ffffff;
-  --urxo-surface-raised: #f8faf6;
-  --urxo-border: rgba(31, 55, 39, .12);
-  --urxo-text: #17231d;
-  --urxo-muted: #718076;
-  --urxo-accent: #789f55;
-  --urxo-accent-ink: #142011;
+  --background: #e5e9e1;
+  --foreground: #202a22;
+  --urxo-bg: #e5e9e1;
+  --urxo-surface: #edf0e9;
+  --urxo-surface-raised: #e9ede5;
+  --urxo-border: rgba(37, 51, 39, .13);
+  --urxo-text: #202a22;
+  --urxo-muted: #687568;
+  --urxo-accent: #789b59;
+  --urxo-accent-ink: #172116;
 }
 html[data-theme="light"], html[data-theme="light"] body {
   background: var(--urxo-bg);
@@ -1233,3 +1233,43 @@ html[data-theme="light"] .urxo-theme-option.is-selected {
 html[data-theme="light"] .urxo-settings-icon { color:#668d48; background:rgba(184,242,139,.28); }
 html[data-theme="light"] .urxo-theme-option .text-\[\#b8f28b\] { color:#668d48; }
 html[data-theme="light"] .urxo-theme-preview.is-light { background:#edf3e9; border-color:#dbe5d6; }
+
+
+/* Softer low-glare light surfaces: avoid pure white and harsh contrast. */
+html[data-theme="light"] body,
+html[data-theme="light"] .urxo-shell { background:#e5e9e1; }
+html[data-theme="light"] .urxo-sidebar,
+html[data-theme="light"] .urxo-topbar {
+  background:rgba(237,240,233,.96);
+  box-shadow:0 3px 18px rgba(38,49,38,.035);
+}
+html[data-theme="light"] .urxo-panel,
+html[data-theme="light"] .urxo-stat-card,
+html[data-theme="light"] .urxo-settings-panel { background:#edf0e9; }
+html[data-theme="light"] .urxo-panel-soft { background:#e9ede5; }
+html[data-theme="light"] .urxo-hero {
+  background:
+    radial-gradient(ellipse at 86% 20%,rgba(151,180,119,.14),transparent 36%),
+    linear-gradient(125deg,#dce5d5 0%,#edf0e9 62%,#e4eadf 100%);
+}
+html[data-theme="light"] .urxo-hero h2,
+html[data-theme="light"] .urxo-hero p { color:#263329; }
+html[data-theme="light"] .urxo-theme-option {
+  background:#e9ede5;
+  border-color:#d0d8cb;
+  color:#263329;
+}
+html[data-theme="light"] .urxo-theme-option.is-selected {
+  background:linear-gradient(145deg,rgba(184,242,139,.19),rgba(233,237,229,.98) 72%);
+  border-color:#9bb485;
+}
+html[data-theme="light"] .urxo-shell input,
+html[data-theme="light"] .urxo-shell select,
+html[data-theme="light"] .urxo-shell textarea {
+  background:#e9ede5;
+  border-color:#d1d9cd;
+  color:#202a22;
+}
+html[data-theme="light"] .urxo-theme-preview.is-light { background:#dfe6d9; }
+html[data-theme="light"] .urxo-theme-preview.is-light .preview-content { background:#edf0e9; }
+html[data-theme="light"] .urxo-theme-preview.is-light .preview-sidebar { background:#d4dfcb; }
