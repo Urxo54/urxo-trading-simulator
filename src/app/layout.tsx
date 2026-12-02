@@ -6,15 +6,15 @@ import RouteTransition from "@/components/route-transition";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "URXO Trading Lab",
-  description: "Historical Market Trading Simulator",
+  title: "URXO — Trading Simulator",
+  description: "Практика торговли на исторических рыночных данных. Анализируй графики, тренируй стратегии и управляй риском без реальных денег.",
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem("urxo-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="ru" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body><ThemeProvider><RouteTransition>{children}</RouteTransition><WelcomeOnboarding /></ThemeProvider></body>
     </html>
