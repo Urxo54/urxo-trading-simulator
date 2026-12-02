@@ -809,44 +809,27 @@ html[data-theme="light"] html[data-theme="light"]
 }
 
 
-/* Reliable wordmark glint: a narrow clipped duplicate of the actual letters. */
+/* Make the sheen unmistakable on the real URXO glyphs: no pseudo-element or mask. */
 .urxo-assembly-finale .urxo-assembly-logo-shine {
-  position:relative !important;
-  display:inline-block !important;
-  isolation:isolate;
+  animation:urxo-visible-wordmark-shine 2.4s ease-in-out 11.4s infinite !important;
+  will-change:filter,text-shadow;
+}
+@keyframes urxo-visible-wordmark-shine {
+  0%,18%,100% {
+    filter:brightness(1);
+    text-shadow:0 0 18px rgba(235,255,241,.18),0 0 34px rgba(184,242,139,.08);
+  }
+  38% {
+    filter:brightness(1.9);
+    text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 28px rgba(235,255,241,.95),0 0 64px rgba(184,242,139,.72);
+  }
+  52% {
+    filter:brightness(1.35);
+    text-shadow:0 0 8px rgba(255,255,255,.8),0 0 34px rgba(184,242,139,.42);
+  }
 }
 .urxo-assembly-finale .urxo-assembly-logo-shine::after {
-  content:"URXO" !important;
-  position:absolute !important;
-  inset:0 !important;
-  display:block !important;
-  width:100% !important;
-  height:100% !important;
-  font:inherit !important;
-  line-height:inherit !important;
-  letter-spacing:inherit !important;
-  white-space:nowrap !important;
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
-  background:none !important;
-  text-shadow:0 0 7px rgba(255,255,255,.95),0 0 18px rgba(184,242,139,.65),0 0 30px rgba(184,242,139,.28);
-  clip-path:polygon(0 0,0 100%,18% 100%,18% 0);
-  opacity:0;
-  animation:urxo-letter-glint 3.8s ease-in-out 12.1s infinite !important;
-  pointer-events:none !important;
-}
-@keyframes urxo-letter-glint {
-  0%,12% {
-    clip-path:polygon(0 0,0 100%,18% 100%,18% 0);
-    opacity:0;
-  }
-  20% { opacity:1; }
-  72% {
-    clip-path:polygon(82% 0,82% 100%,100% 100%,100% 0);
-    opacity:1;
-  }
-  82%,100% {
-    clip-path:polygon(82% 0,82% 100%,100% 100%,100% 0);
-    opacity:0;
-  }
+  content:none !important;
+  display:none !important;
+  animation:none !important;
 }
