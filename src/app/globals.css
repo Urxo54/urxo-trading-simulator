@@ -479,8 +479,9 @@ html[data-theme="light"] .urxo-mobile-nav a[aria-current="page"] { color:#426b32
   100% { background-position:-150% 0; }
 }
 @media (max-width:760px) {
+  .urxo-assembly-content { min-height:100svh; }
   .urxo-feature-grid {
-    inset:9% 0 8%;
+    inset:7vh 4vw;
     grid-template-columns:repeat(2,minmax(0,1fr));
     grid-template-rows:repeat(3,minmax(112px,1fr));
     gap:9px;
