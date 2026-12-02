@@ -833,3 +833,46 @@ html[data-theme="light"] html[data-theme="light"]
   display:none !important;
   animation:none !important;
 }
+
+
+
+
+/* Subtle independent accents for the final URXO lockup and entry action. */
+.urxo-assembly-finale .urxo-assembly-dot {
+  color:#b8f28b !important;
+  animation:urxo-dot-pulse 2.8s ease-in-out 11.8s infinite;
+  transform-origin:50% 80%;
+  will-change:filter,text-shadow,opacity;
+}
+@keyframes urxo-dot-pulse {
+  0%,100% {
+    filter:brightness(1);
+    text-shadow:0 0 5px rgba(184,242,139,.28);
+    opacity:.9;
+  }
+  48% {
+    filter:brightness(1.55);
+    text-shadow:0 0 5px #b8f28b,0 0 16px rgba(184,242,139,.85),0 0 28px rgba(184,242,139,.42);
+    opacity:1;
+  }
+}
+.urxo-assembly-finale .urxo-assembly-cta {
+  animation:urxo-cta-breathe 3.6s ease-in-out 12s infinite;
+  will-change:box-shadow,filter;
+}
+@keyframes urxo-cta-breathe {
+  0%,100% {
+    box-shadow:0 0 22px rgba(184,242,139,.09),0 0 0 1px rgba(184,242,139,.04);
+    filter:brightness(1);
+  }
+  50% {
+    box-shadow:0 0 30px rgba(184,242,139,.2),0 0 52px rgba(184,242,139,.09),0 0 0 1px rgba(184,242,139,.12);
+    filter:brightness(1.045);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .urxo-assembly-finale .urxo-assembly-dot,
+  .urxo-assembly-finale .urxo-assembly-cta {
+    animation:none !important;
+  }
+}
