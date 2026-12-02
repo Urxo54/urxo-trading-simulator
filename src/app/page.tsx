@@ -222,32 +222,6 @@ export default function Home() {
 
   return (
     <main className="urxo-shell min-h-screen">
-      <aside className="urxo-sidebar fixed left-0 top-0 hidden h-screen w-[252px] border-r p-6 lg:flex lg:flex-col">
-        <div className="mb-12 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-black">
-            <Activity size={23} />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold tracking-[0.18em]">URXO</h1>
-            <p className="text-[10px] tracking-[0.2em] text-zinc-500">TRADING LAB</p>
-          </div>
-        </div>
-
-        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
-          Workspace
-        </p>
-
-        <nav className="space-y-2">
-          {menu.map((item) => {
-            const href = item.label === "Dashboard"
-              ? "/"
-              : item.label === "Training"
-                ? "/training"
-                : item.label === "Statistics"
-                  ? "/statistics"
-                  : "/history";
-            return (
-    <main className="urxo-shell min-h-screen">
       <aside className="urxo-sidebar fixed inset-y-0 left-0 z-40 hidden w-[252px] border-r p-6 lg:flex lg:flex-col">
         <Link href="/" className="mb-12 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#b8f28b] text-[#172319]">
