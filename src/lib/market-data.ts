@@ -39,6 +39,7 @@ type InspectionCacheEntry = {
 
 const inspectionCache = new Map<string, InspectionCacheEntry>();
 const inspectionRefreshIntervalMs = 5000;
+const inspectionInFlight = new Map<string, Promise<CsvInspection>>();
 
 export async function inspectHistoricalCsv(
   filePath: string,
@@ -65,64 +66,82 @@ export async function inspectHistoricalCsv(
     }
   }
 
-  const lines = createInterface({
-    input: createReadStream(filePath, { encoding: "utf8" }),
-    crlfDelay: Infinity,
-  });
-
-  let count = 0;
-  let firstTimestamp: number | null = null;
-  let lastTimestamp: number | null = null;
-
-  for await (const line of lines) {
-    if (!line || line.startsWith("timestamp,")) continue;
-
-    const columns = line.split(",");
-    if (columns.length < 5) continue;
-
-    const timestamp = Number(columns[0]);
-    const open = Number(columns[1]);
-    const high = Number(columns[2]);
-    const low = Number(columns[3]);
-    const close = Number(columns[4]);
-
-    if (
-      !Number.isSafeInteger(timestamp) ||
-      timestamp <= 0 ||
-      !Number.isFinite(open) ||
-      !Number.isFinite(high) ||
-      !Number.isFinite(low) ||
-      !Number.isFinite(close) ||
-      open <= 0 ||
-      high <= 0 ||
-      low <= 0 ||
-      close <= 0 ||
-      high < low ||
-      high < Math.max(open, close) ||
-      low > Math.min(open, close)
-    ) {
-      continue;
-    }
-
-    count += 1;
-    if (firstTimestamp === null || timestamp < firstTimestamp) firstTimestamp = timestamp;
-    if (lastTimestamp === null || timestamp > lastTimestamp) lastTimestamp = timestamp;
+  // A dashboard refresh can arrive while a large CSV is still being scanned.
+  // Reuse the same promise instead of starting another full-file scan.
+  if (!options.force) {
+    const pending = inspectionInFlight.get(filePath);
+    if (pending) return pending;
   }
 
-  const result: CsvInspection = {
-    count,
-    firstTimestamp,
-    lastTimestamp,
-    sizeBytes: fileStats.size,
-    modifiedAt,
-  };
+  const task = (async (): Promise<CsvInspection> => {
+    const lines = createInterface({
+      input: createReadStream(filePath, { encoding: "utf8" }),
+      crlfDelay: Infinity,
+    });
 
-  inspectionCache.set(filePath, {
-    sizeBytes: fileStats.size,
-    modifiedAtMs: fileStats.mtimeMs,
-    checkedAt: Date.now(),
-    result,
-  });
+    let count = 0;
+    let firstTimestamp: number | null = null;
+    let lastTimestamp: number | null = null;
 
-  return result;
+    for await (const line of lines) {
+      if (!line || line.startsWith("timestamp,")) continue;
+
+      const columns = line.split(",");
+      if (columns.length < 5) continue;
+
+      const timestamp = Number(columns[0]);
+      const open = Number(columns[1]);
+      const high = Number(columns[2]);
+      const low = Number(columns[3]);
+      const close = Number(columns[4]);
+
+      if (
+        !Number.isSafeInteger(timestamp) ||
+        timestamp <= 0 ||
+        !Number.isFinite(open) ||
+        !Number.isFinite(high) ||
+        !Number.isFinite(low) ||
+        !Number.isFinite(close) ||
+        open <= 0 ||
+        high <= 0 ||
+        low <= 0 ||
+        close <= 0 ||
+        high < low ||
+        high < Math.max(open, close) ||
+        low > Math.min(open, close)
+      ) {
+        continue;
+      }
+
+      count += 1;
+      if (firstTimestamp === null || timestamp < firstTimestamp) firstTimestamp = timestamp;
+      if (lastTimestamp === null || timestamp > lastTimestamp) lastTimestamp = timestamp;
+    }
+
+    const result: CsvInspection = {
+      count,
+      firstTimestamp,
+      lastTimestamp,
+      sizeBytes: fileStats.size,
+      modifiedAt,
+    };
+
+    inspectionCache.set(filePath, {
+      sizeBytes: fileStats.size,
+      modifiedAtMs: fileStats.mtimeMs,
+      checkedAt: Date.now(),
+      result,
+    });
+
+    return result;
+  })();
+
+  if (!options.force) inspectionInFlight.set(filePath, task);
+  try {
+    return await task;
+  } finally {
+    if (!options.force && inspectionInFlight.get(filePath) === task) {
+      inspectionInFlight.delete(filePath);
+    }
+  }
 }
