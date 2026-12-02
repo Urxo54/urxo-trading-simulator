@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, CandlestickChart, TrendingUp, CircleHelp, Database, Palette, ShieldCheck, Wallet } from "lucide-react";
+import { BookOpen, CandlestickChart, TrendingUp, Database, Palette, Wallet } from "lucide-react";
 import UrxoPageShell from "@/components/urxo-page-shell";
 
 const topics=[
