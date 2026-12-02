@@ -554,3 +554,29 @@ html[data-theme="light"] html[data-theme="light"]
 .urxo-assembly-cta {
   margin-top:0;
 }
+
+/* Wordmark clipping fix: reserve real space for the final O and its glyph overhang. */
+.urxo-assembly-brand {
+  display:flex;
+  align-items:baseline;
+  width:max-content;
+  max-width:none;
+  padding:0 .28em .12em .04em;
+  overflow:visible;
+  white-space:nowrap;
+  line-height:1.08;
+  letter-spacing:-.025em !important;
+}
+.urxo-assembly-logo-shine {
+  display:inline-block;
+  flex:none;
+  width:max-content;
+  padding-right:.12em;
+  overflow:visible;
+  letter-spacing:-.025em !important;
+}
+.urxo-assembly-dot {
+  display:inline-block;
+  flex:none;
+  padding-right:.04em;
+}
