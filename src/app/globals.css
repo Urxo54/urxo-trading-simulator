@@ -876,3 +876,36 @@ html[data-theme="light"] html[data-theme="light"]
     animation:none !important;
   }
 }
+
+
+/* Force the finale accents to run independently of intro timing and reduced-motion overrides. */
+.urxo-assembly-finale .urxo-assembly-dot {
+  color:#b8f28b !important;
+  animation:urxo-dot-pulse-visible 2.4s ease-in-out 0s infinite !important;
+  text-shadow:0 0 7px rgba(184,242,139,.55);
+}
+@keyframes urxo-dot-pulse-visible {
+  0%,100% {
+    opacity:.82;
+    filter:brightness(1);
+    text-shadow:0 0 5px rgba(184,242,139,.35);
+  }
+  50% {
+    opacity:1;
+    filter:brightness(1.8);
+    text-shadow:0 0 7px #b8f28b,0 0 18px rgba(184,242,139,.95),0 0 34px rgba(184,242,139,.6);
+  }
+}
+.urxo-assembly-finale .urxo-assembly-cta {
+  animation:urxo-cta-pulse-visible 3s ease-in-out 0s infinite !important;
+}
+@keyframes urxo-cta-pulse-visible {
+  0%,100% {
+    box-shadow:0 0 12px rgba(184,242,139,.12),0 0 0 1px rgba(184,242,139,.08);
+    filter:brightness(1);
+  }
+  50% {
+    box-shadow:0 0 28px rgba(184,242,139,.3),0 0 58px rgba(184,242,139,.16),0 0 0 1px rgba(184,242,139,.22);
+    filter:brightness(1.08);
+  }
+}
