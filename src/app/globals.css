@@ -609,3 +609,28 @@ html[data-theme="light"] html[data-theme="light"]
   animation:none !important;
   letter-spacing:-.02em !important;
 }
+
+
+/* Center the complete wordmark and tighten the punctuation spacing. */
+.urxo-assembly-brand {
+  display:flex;
+  align-self:center;
+  justify-content:center;
+  align-items:baseline;
+  width:max-content;
+  max-width:none;
+  margin-inline:auto;
+  padding:0 .22em .14em .08em;
+  gap:0;
+  text-align:center;
+}
+.urxo-assembly-logo-shine {
+  flex:none;
+  min-width:0;
+  padding:0;
+}
+.urxo-assembly-dot {
+  flex:none;
+  margin-left:-.12em;
+  padding:0;
+}
