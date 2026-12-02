@@ -1,4 +1,4 @@
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { historicalMarkets, inspectHistoricalCsv } from "@/lib/market-data";
 
@@ -79,13 +79,17 @@ export async function GET() {
       const buildingName = `${market.fileName}.building`;
       if (entries.includes(buildingName)) {
         try {
-          const inspection = await inspectHistoricalCsv(path.join(directory, buildingName));
+          // The .building file grows during import. Reading and validating the
+          // entire file every few seconds would repeatedly scan a huge CSV.
+          const fileStats = await stat(path.join(directory, buildingName));
           return {
             id: market.id,
             label: market.label,
             status: "partial",
             fileName: buildingName,
-            ...inspection,
+            count: 0,
+            sizeBytes: fileStats.size,
+            modifiedAt: fileStats.mtime.toISOString(),
           };
         } catch (error) {
           console.error(`Could not inspect building dataset ${buildingName}:`, error);
@@ -99,13 +103,15 @@ export async function GET() {
       if (partialNames.length > 0) {
         const partialName = partialNames[partialNames.length - 1];
         try {
-          const inspection = await inspectHistoricalCsv(path.join(directory, partialName));
+          const fileStats = await stat(path.join(directory, partialName));
           return {
             id: market.id,
             label: market.label,
             status: "partial",
             fileName: partialName,
-            ...inspection,
+            count: 0,
+            sizeBytes: fileStats.size,
+            modifiedAt: fileStats.mtime.toISOString(),
           };
         } catch (error) {
           console.error(`Could not inspect partial ${partialName}:`, error);
