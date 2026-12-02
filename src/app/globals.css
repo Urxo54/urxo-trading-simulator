@@ -878,7 +878,7 @@ html[data-theme="light"] html[data-theme="light"]
 }
 
 
-/* One shared 4-second animation clock for the wordmark, dot and CTA. */
+/* One shared 4-second glow cycle without rectangular outlines. */
 .urxo-assembly-finale .urxo-assembly-logo-shine,
 .urxo-assembly-finale .urxo-assembly-dot,
 .urxo-assembly-finale .urxo-assembly-cta {
@@ -894,18 +894,18 @@ html[data-theme="light"] html[data-theme="light"]
     opacity:1;
     filter:brightness(1);
     text-shadow:0 0 6px rgba(200,255,160,.22),0 0 18px rgba(184,242,139,.08);
-    box-shadow:0 0 14px rgba(200,255,160,.12),0 0 30px rgba(184,242,139,.06),0 0 0 1px rgba(200,255,160,.08);
   }
   38% {
     opacity:1;
     filter:brightness(1.75);
     text-shadow:0 0 4px #efffe4,0 0 10px #fff,0 0 28px rgba(235,255,241,.8),0 0 58px rgba(200,255,160,.72);
-    box-shadow:0 0 24px rgba(239,255,228,.34),0 0 42px rgba(200,255,160,.34),0 0 72px rgba(184,242,139,.2),0 0 0 1px rgba(220,255,200,.3);
   }
   52% {
     opacity:1;
     filter:brightness(1.3);
     text-shadow:0 0 7px rgba(239,255,228,.8),0 0 22px rgba(200,255,160,.48);
-    box-shadow:0 0 19px rgba(200,255,160,.24),0 0 38px rgba(184,242,139,.15),0 0 0 1px rgba(200,255,160,.18);
   }
+}
+.urxo-assembly-finale .urxo-assembly-cta {
+  transition:transform .2s ease,background .2s ease !important;
 }
