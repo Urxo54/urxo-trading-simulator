@@ -634,3 +634,26 @@ html[data-theme="light"] html[data-theme="light"]
   margin-left:-.12em;
   padding:0;
 }
+
+
+/* Finale layout: keep the URXO wordmark directly above the entry button. */
+.urxo-assembly-finale {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:20px !important;
+  text-align:center !important;
+}
+.urxo-assembly-finale .urxo-assembly-brand {
+  order:0 !important;
+  position:relative !important;
+  margin:0 auto !important;
+  align-self:center !important;
+}
+.urxo-assembly-finale .urxo-assembly-cta {
+  order:1 !important;
+  position:relative !important;
+  margin:0 !important;
+  align-self:center !important;
+}
