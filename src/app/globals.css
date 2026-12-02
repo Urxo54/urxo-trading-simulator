@@ -525,6 +525,11 @@ html[data-theme="light"] .urxo-mobile-nav a[aria-current="page"] { color:#426b32
     animation:urxo-card-pull-to-center .78s cubic-bezier(.72,0,.2,1) 6.15s both;
   }
   .urxo-feature-card-inner {
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    justify-content:space-between;
+    width:100%;
     opacity:0;
     filter:blur(8px);
     transform:translate3d(0,14px,0);
