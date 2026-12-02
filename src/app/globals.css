@@ -749,3 +749,36 @@ html[data-theme="light"] html[data-theme="light"]
     filter:brightness(1.65);
   }
 }
+
+
+/* Confine the moving sheen to the URXO letter shapes only. */
+.urxo-assembly-finale .urxo-assembly-brand::after {
+  content:none !important;
+  display:none !important;
+}
+.urxo-assembly-finale .urxo-assembly-logo-shine {
+  position:relative;
+  isolation:isolate;
+  display:inline-block;
+}
+.urxo-assembly-finale .urxo-assembly-logo-shine::after {
+  content:"URXO";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  color:transparent;
+  background:linear-gradient(108deg,transparent 0%,rgba(255,255,255,.08) 34%,rgba(255,255,255,.95) 50%,rgba(184,242,139,.42) 58%,transparent 72%);
+  background-size:260% 100%;
+  background-position:150% 0;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 7px rgba(255,255,255,.35));
+  animation:urxo-text-only-sheen 4.2s ease-in-out 12.1s infinite;
+}
+@keyframes urxo-text-only-sheen {
+  0%,12% { background-position:150% 0; opacity:0; }
+  20% { opacity:1; }
+  48% { background-position:-150% 0; opacity:.95; }
+  58%,100% { background-position:-150% 0; opacity:0; }
+}
