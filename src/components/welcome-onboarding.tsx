@@ -7,13 +7,13 @@ export default function WelcomeOnboarding() {
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
-    if (window.localStorage.getItem("urxo-clock-intro-completed") === "true") {
+    if (window.localStorage.getItem("urxo-clock-intro-v2-completed") === "true") {
       setVisible(false);
       return;
     }
 
     const finishTimer = window.setTimeout(() => {
-      window.localStorage.setItem("urxo-clock-intro-completed", "true");
+      window.localStorage.setItem("urxo-clock-intro-v2-completed", "true");
       setClosing(true);
     }, 4300);
     const removeTimer = window.setTimeout(() => setVisible(false), 5050);
