@@ -532,3 +532,25 @@ html[data-theme="light"] html[data-theme="light"]
   .urxo-assembly-finale { animation-delay:11.4s; }
   .urxo-assembly-kicker { animation-delay:10.85s; }
 }
+
+
+/* Minimal finale: only the complete URXO wordmark and entry button. */
+.urxo-assembly-finale {
+  gap:34px;
+  overflow:visible;
+}
+.urxo-assembly-brand {
+  display:block;
+  width:max-content;
+  max-width:none;
+  padding:0 .12em .08em 0;
+  overflow:visible;
+  white-space:nowrap;
+  letter-spacing:-.065em;
+}
+.urxo-assembly-logo-shine {
+  overflow:visible;
+}
+.urxo-assembly-cta {
+  margin-top:0;
+}
