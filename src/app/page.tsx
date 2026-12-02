@@ -247,238 +247,222 @@ export default function Home() {
                   ? "/statistics"
                   : "/history";
             return (
-              <Link
-                key={item.label}
-                href={href}
-                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors ${
-                  item.active
-                    ? "urxo-nav-active font-medium"
-                    : "text-zinc-500 hover:bg-white/[0.05] hover:text-white"
-                }`}
-              >
-                <item.icon size={18} />
-                {item.label}
-                {item.active && (
-                  <div className="ml-auto h-1.5 w-1.5 rounded-full bg-[#b8f28b]" />
-                )}
+    <main className="urxo-shell min-h-screen">
+      <aside className="urxo-sidebar fixed inset-y-0 left-0 z-40 hidden w-[252px] border-r p-6 lg:flex lg:flex-col">
+        <Link href="/" className="mb-12 flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#b8f28b] text-[#172319]">
+            <CandlestickChart size={23} />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold tracking-[0.18em]">URXO</h1>
+            <p className="text-[10px] tracking-[0.2em] text-zinc-500">TRADING LAB</p>
+          </div>
+        </Link>
+
+        <p className="urxo-eyebrow mb-4">Рабочее пространство</p>
+        <nav className="space-y-2" aria-label="Основная навигация">
+          {menu.map((item) => {
+            const href = item.label === "Dashboard" ? "/" : item.label === "Training" ? "/training" : item.label === "Statistics" ? "/statistics" : "/history";
+            const label = item.label === "Dashboard" ? "Обзор" : item.label === "Training" ? "Тренировка" : item.label === "Statistics" ? "Статистика" : "История";
+            return (
+              <Link key={item.label} href={href} aria-current={item.active ? "page" : undefined}
+                className={item.active ? "urxo-nav-active flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium" : "flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-zinc-500 transition hover:bg-white/[0.05] hover:text-white"}>
+                <item.icon size={18} />{label}
+                {item.active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#b8f28b]" />}
               </Link>
             );
           })}
         </nav>
 
         <div className="mt-10">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
-            System
-          </p>
+          <p className="urxo-eyebrow mb-4">Система</p>
           <div className="space-y-4 text-sm text-zinc-500">
-            <div className="flex items-center gap-3"><Database size={18} /> Market Data</div>
-            <Link href="/settings" className="flex items-center gap-3 transition hover:text-white"><Settings size={18} /> Settings</Link>
-            <Link href="/help" className="flex items-center gap-3 transition hover:text-white"><CircleHelp size={18} /> Help Center</Link>
+            <a href="#market-data" className="flex items-center gap-3 transition hover:text-white"><Database size={18} />Рыночные данные</a>
+            <Link href="/settings" className="flex items-center gap-3 transition hover:text-white"><Settings size={18} />Настройки</Link>
+            <Link href="/help" className="flex items-center gap-3 transition hover:text-white"><CircleHelp size={18} />Помощь</Link>
           </div>
         </div>
 
         <div className="mt-auto rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <div className="mb-3 flex items-center gap-2">
-            <ShieldCheck size={17} className="text-white" />
-            <span className="text-xs font-medium">Simulation Mode</span>
+            <ShieldCheck size={17} className="text-[#b8f28b]" />
+            <span className="text-xs font-medium">Режим симуляции</span>
           </div>
-          <p className="text-[11px] leading-5 text-zinc-500">
-            Practice on historical market data without risking real money.
-          </p>
+          <p className="text-[11px] leading-5 text-zinc-500">Торговая практика на исторических данных — без риска реальными деньгами.</p>
           <div className="mt-3 flex items-center gap-2 text-[10px] text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#b8f28b]" />
-            System ready
+            <span className="h-1.5 w-1.5 rounded-full bg-[#b8f28b]" />Симулятор готов
           </div>
         </div>
       </aside>
 
       <section className="min-h-screen lg:ml-[252px]">
-        <header className="urxo-topbar sticky top-0 z-30 flex h-[76px] items-center justify-between border-b px-6 md:px-10">
+        <header className="urxo-topbar sticky top-0 z-30 flex min-h-[76px] items-center justify-between border-b px-5 md:px-10">
           <div>
-            <p className="text-xs text-zinc-600">Workspace / Overview</p>
-            <h2 className="mt-1 text-lg font-semibold">Dashboard</h2>
+            <p className="text-xs text-zinc-500">URXO <span className="mx-1 text-zinc-700">/</span> Рабочее пространство</p>
+            <h2 className="mt-1 text-lg font-semibold">Обзор</h2>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-500 sm:block">
-              FREE TRAINING
-            </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] text-sm font-semibold text-white">
-              U
-            </div>
+            <span className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-500 sm:block">БЕСПЛАТНЫЙ ДОСТУП</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#b8f28b]/25 bg-[#b8f28b]/10 text-sm font-semibold text-[#b8f28b]">UX</div>
           </div>
         </header>
 
-        <nav className="urxo-mobile-nav lg:hidden" aria-label="Main navigation">{menu.map((item) => { const href = item.label === "Dashboard" ? "/" : item.label === "Training" ? "/training" : item.label === "Statistics" ? "/statistics" : "/history"; return <Link key={item.label} href={href} aria-current={item.active ? "page" : undefined}>{item.label}</Link>; })}<Link href="/settings">Settings</Link><Link href="/help">Help</Link></nav>\n\n        <div id="dashboard" className="mx-auto max-w-[1400px] p-5 md:p-9 xl:p-10">
-          <div className="mb-9">
-            <p className="mb-2 text-sm text-zinc-400">YOUR PERSONAL TRADING ENVIRONMENT</p>
-            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-              Welcome to <span className="text-white">URXO.</span>
-            </h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-500">
-              Improve your trading skills. Study historical markets, practice your strategy
-              and develop consistency.
-            </p>
-          </div>
+        <nav className="urxo-mobile-nav lg:hidden" aria-label="Основная навигация">
+          <Link href="/" aria-current="page">Обзор</Link>
+          <Link href="/training">Тренировка</Link>
+          <Link href="/statistics">Статистика</Link>
+          <Link href="/history">История</Link>
+          <Link href="/settings">Настройки</Link>
+          <Link href="/help">Помощь</Link>
+        </nav>
 
-          <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {[
-              { label: "Total Sessions", value: String(account.trades.length), icon: Activity },
-              { label: "Total Trades", value: String(account.trades.length), icon: TrendingUp },
-              { label: "Win Rate", value: account.trades.length ? `${winRate}%` : "—", icon: Crosshair },
-              { label: "Points Balance", value: `${account.balance} pts`, icon: Wallet },
-            ].map((stat) => (
-              <div key={stat.label} className="urxo-stat-card p-5">
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-xs text-zinc-500">{stat.label}</span>
-                  <stat.icon size={18} className="text-zinc-300" />
-                </div>
-                <p className="text-2xl font-semibold">{stat.value}</p>
+        <div id="dashboard" className="mx-auto max-w-[1400px] space-y-8 p-5 md:p-9 xl:p-10">
+          <section className="grid gap-8 xl:grid-cols-[1.2fr_.8fr] xl:items-end">
+            <div>
+              <p className="urxo-eyebrow mb-3">Торговая лаборатория</p>
+              <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.055em] md:text-5xl">
+                Учись читать рынок. <span className="text-[#b8f28b]">Торгуй осознанно.</span>
+              </h1>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-zinc-400 md:text-base">
+                URXO — тренажёр торговли на исторических рыночных данных. Проверяй идеи, практикуй входы и управление риском, разбирай результаты — без риска реальными деньгами.
+              </p>
+              <Link href="/training" className="urxo-accent mt-7 inline-flex items-center gap-3 rounded-xl px-6 py-3.5 text-sm font-semibold transition">
+                <Play size={16} fill="currentColor" />Начать тренировку<ChevronRight size={17} />
+              </Link>
+            </div>
+            <div className="urxo-hero hidden min-h-[220px] items-end p-7 md:flex">
+              <div className="relative z-10 max-w-sm">
+                <p className="urxo-eyebrow mb-3">Исторический рынок</p>
+                <p className="text-2xl font-semibold leading-tight tracking-tight">Твой опыт начинается с каждого решения.</p>
+                <p className="mt-3 text-xs leading-5 text-zinc-400">Выбирай инструмент, анализируй график и оттачивай собственную стратегию.</p>
               </div>
-            ))}
-          </div>
+            </div>
+          </section>
 
-          <div className="grid items-start gap-5 xl:grid-cols-[1.35fr_1fr]">
-            <div className="urxo-hero min-h-[330px] p-7 md:p-9">
-              
-              <div className="relative">
-                <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-semibold tracking-widest text-zinc-300">
-                  HISTORICAL REPLAY
-                </span>
-                <h2 className="mt-7 max-w-lg text-3xl font-semibold tracking-[-0.04em] md:text-[38px]">Оттачивай стратегию. Читай рынок увереннее.</h2>
-                <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">
-                  Choose a market, load a historical period and test your trading decisions
-                  in a realistic environment.
-                </p>
-                <Link href="/training" className="urxo-accent mt-8 flex w-fit items-center gap-3 rounded-xl px-6 py-3.5 text-sm font-semibold transition">
-                  <Play size={17} fill="currentColor" />
-                  Start Training
-                  <ChevronRight size={17} />
+          <section aria-label="Торговая статистика">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-sm font-semibold">Твоя статистика</h2>
+              <span className="text-xs text-zinc-600">За всё время</span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                { label: "Всего сделок", value: String(account.trades.length), icon: Activity, note: "Завершённые сделки" },
+                { label: "Прибыльных сделок", value: account.trades.length ? String(wins) : "—", icon: TrendingUp, note: "Закрыты по тейк-профиту" },
+                { label: "Процент побед", value: account.trades.length ? winRate + "%" : "—", icon: Crosshair, note: "Доля прибыльных сделок" },
+                { label: "Баланс очков", value: account.balance.toLocaleString("ru-RU"), icon: Wallet, note: "Текущий счёт симулятора" },
+              ].map((stat) => (
+                <div key={stat.label} className="urxo-stat-card p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-zinc-500">{stat.label}</span>
+                    <stat.icon size={18} className="text-[#b8f28b]" />
+                  </div>
+                  <p className="mt-5 text-3xl font-semibold tracking-tight tabular-nums">{stat.value}</p>
+                  <p className="mt-2 text-[11px] text-zinc-600">{stat.note}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="grid items-start gap-5 xl:grid-cols-[1.15fr_.85fr]">
+            <div className="urxo-panel overflow-hidden p-6 md:p-8">
+              <p className="urxo-eyebrow">Практика без риска</p>
+              <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.04em]">Проверь свою стратегию на реальном движении рынка.</h2>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-zinc-400">Запускай историческую сессию, принимай торговые решения и анализируй результат. Все сделки сохраняются в твоей статистике.</p>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Link href="/training" className="urxo-accent inline-flex items-center gap-3 rounded-xl px-5 py-3 text-sm font-semibold">
+                  <Play size={16} fill="currentColor" />Перейти к графику<ChevronRight size={16} />
                 </Link>
+                <Link href="/statistics" className="text-sm text-zinc-400 transition hover:text-white">Моя статистика <span aria-hidden="true">→</span></Link>
               </div>
             </div>
 
-            <div className="urxo-panel p-6 md:p-7">
-              <div className="mb-6 flex items-center gap-3">
-                <div className="urxo-accent rounded-xl p-3">
-                  <Upload size={20} />
-                </div>
+            <div id="market-data" className="urxo-panel p-6">
+              <div className="flex items-start gap-3">
+                <div className="rounded-xl bg-[#b8f28b]/10 p-3 text-[#b8f28b]"><Database size={20} /></div>
                 <div>
-                  <h3 className="text-sm font-semibold">Market Data</h3>
-                  <p className="mt-1 text-xs text-zinc-500">Local historical market data · M1</p>
+                  <h2 className="text-sm font-semibold">Исторические данные</h2>
+                  <p className="mt-1 text-xs text-zinc-500">Локальный набор котировок · таймфрейм M1</p>
                 </div>
               </div>
-              <div className="urxo-panel-soft rounded-xl p-5">
-                <div className="flex items-center justify-between gap-3">
+              <div className="urxo-panel-soft mt-5 rounded-xl p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-medium">2024–2025 · M1</p>
-                    <p className="mt-1 text-xs text-zinc-500">EUR/USD · Gold · NAS100 · 2 years</p>
+                    <p className="text-sm font-semibold">2024–2025</p>
+                    <p className="mt-1 text-xs text-zinc-500">EUR/USD · Золото · NAS100</p>
                   </div>
-                  <span className="rounded-md bg-white/5 px-2 py-1 text-[10px] text-zinc-300">DUKASCOPY</span>
+                  <span className="rounded-md border border-white/10 px-2.5 py-1 text-[10px] tracking-wider text-zinc-400">DUKASCOPY</span>
                 </div>
-                <button
-                  onClick={importHistoricalData}
-                  disabled={importing}
-                  className="urxo-accent mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
-                >
+                <button onClick={importHistoricalData} disabled={importing} className="urxo-accent mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50">
                   {importing ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />}
-                  {importing ? "Downloading 2024–2025..." : "Download 2024–2025 candles"}
+                  {importing ? "Загрузка данных…" : "Загрузить котировки"}
                 </button>
-                <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-[#b8f28b] transition-all" style={{ width: `${importProgress}%` }} />
-                </div>
-                <p className={`mt-3 flex items-start gap-2 break-words text-xs leading-5 ${importFailed ? "text-red-300" : "text-zinc-400"}`}>{importFailed && <AlertCircle size={14} className="mt-0.5 shrink-0" />}{importStatus}</p>
+                {(importing || importProgress > 0) && (
+                  <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full rounded-full bg-[#b8f28b] transition-all" style={{ width: importProgress + "%" }} />
+                  </div>
+                )}
+                <p className={importFailed ? "mt-3 flex items-start gap-2 break-words text-xs leading-5 text-red-300" : "mt-3 flex items-start gap-2 break-words text-xs leading-5 text-zinc-500"}>
+                  {importFailed && <AlertCircle size={14} className="mt-0.5 shrink-0" />}{importStatus}
+                </p>
                 <div className="mt-5 border-t border-white/10 pt-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    <p className="text-xs font-semibold text-zinc-300">Local datasets</p>
-                    <span className="text-[10px] text-zinc-600">
-                      {marketDataLoading
-                        ? "Checking..."
-                        : `${marketData.filter((item) => item.status === "ready").length}/3 ready`}
-                    </span>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <p className="text-xs font-semibold">Состояние наборов</p>
+                    <span className="text-[10px] text-zinc-500">{marketDataLoading ? "Проверяем…" : marketData.filter((item) => item.status === "ready").length + " из 3 готовы"}</span>
                   </div>
                   <div className="space-y-3">
                     {marketData.map((item) => (
                       <div key={item.id} className="flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-xs font-medium text-zinc-300">{item.label}</p>
-                          <p className="mt-1 text-[10px] text-zinc-600">
-                            {item.count.toLocaleString()} candles · {formatBytes(item.sizeBytes)}
-                          </p>
+                          <p className="truncate text-xs font-medium text-zinc-300">{item.label}</p>
+                          <p className="mt-1 text-[10px] text-zinc-600">{item.count.toLocaleString("ru-RU")} свечей · {formatBytes(item.sizeBytes)}</p>
                         </div>
                         <div className="flex shrink-0 items-center gap-1.5 text-[10px]">
-                          {item.status === "ready" ? (
-                            <CheckCircle2 size={13} className="text-zinc-200" />
-                          ) : item.status === "partial" || item.status === "invalid" || item.status === "error" ? (
-                            <AlertCircle size={13} className={item.status === "partial" ? "text-amber-300" : "text-red-300"} />
-                          ) : (
-                            <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />
-                          )}
-                          <span
-                            className={
-                              item.status === "ready"
-                                ? "text-zinc-300"
-                                : item.status === "partial"
-                                  ? "text-amber-300"
-                                  : item.status === "error" || item.status === "invalid"
-                                    ? "text-red-300"
-                                    : "text-zinc-600"
-                            }
-                          >
-                            {item.status === "ready"
-                              ? "Verified"
-                              : item.status === "partial"
-                                ? "Partial"
-                                : item.status === "invalid"
-                                  ? "Invalid"
-                                  : item.status === "error"
-                                    ? "Read error"
-                                    : "Missing"}
+                          {item.status === "ready" ? <CheckCircle2 size={13} className="text-[#b8f28b]" /> : item.status === "partial" || item.status === "invalid" || item.status === "error" ? <AlertCircle size={13} className={item.status === "partial" ? "text-amber-300" : "text-red-300"} /> : <span className="h-1.5 w-1.5 rounded-full bg-zinc-600" />}
+                          <span className={item.status === "ready" ? "text-[#b8f28b]" : item.status === "partial" ? "text-amber-300" : item.status === "error" || item.status === "invalid" ? "text-red-300" : "text-zinc-500"}>
+                            {item.status === "ready" ? "Готово" : item.status === "partial" ? "Частично" : item.status === "invalid" ? "Повреждён" : item.status === "error" ? "Ошибка чтения" : "Не загружен"}
                           </span>
                         </div>
                       </div>
                     ))}
-                    {!marketDataLoading && marketData.length === 0 && (
-                      <p className="text-[11px] text-zinc-600">Could not read local data status.</p>
-                    )}
+                    {marketDataLoading && marketData.length === 0 && <p className="text-xs text-zinc-500">Получаем сведения о локальных данных…</p>}
+                    {!marketDataLoading && marketData.length === 0 && <p className="text-xs leading-5 text-zinc-500">Пока не удалось получить статус данных. Попробуй обновить страницу.</p>}
                   </div>
                 </div>
-                {importResults.length > 0 && (
-                  <div className="mt-3 space-y-1 border-t border-white/10 pt-3">
-                    {importResults.map((result, index) => (
-                      <p key={index} className="text-[11px] text-zinc-500">{result}</p>
-                    ))}
-                  </div>
-                )}
+                {importResults.length > 0 && <div className="mt-4 space-y-1 border-t border-white/10 pt-3">{importResults.map((result, index) => <p key={index} className="text-[11px] text-zinc-500">{result}</p>)}</div>}
               </div>
-              <div className="mt-5 flex items-center justify-between text-xs">
-                <span className="text-zinc-500">Output format</span>
-                <span className="rounded-md bg-white/5 px-2 py-1 text-zinc-300">CSV · M1</span>
+              <div className="mt-4 flex items-center justify-between text-xs">
+                <span className="text-zinc-500">Формат данных</span>
+                <span className="rounded-md bg-white/5 px-2.5 py-1 text-zinc-400">CSV · M1</span>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div className="urxo-panel mt-5 p-6">
-            <div className="mb-5 flex items-center justify-between">
-              <h3 className="text-sm font-semibold">Trading Environment</h3>
-              <span className="text-[10px] tracking-wider text-zinc-600">CONFIGURATION</span>
+          <section className="urxo-panel p-6 md:p-7">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="urxo-eyebrow">Параметры симулятора</p>
+                <h2 className="mt-2 text-base font-semibold">Торговая среда</h2>
+              </div>
+              <span className="rounded-lg border border-white/10 px-3 py-2 text-[10px] text-zinc-500">РЕЖИМ ОБУЧЕНИЯ</span>
             </div>
-            <div className="grid gap-5 sm:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-3">
               {[
-                { label: "Markets", value: "Forex · Gold · Indices" },
-                { label: "Timeframes", value: "D1 · H4 · H1" },
-                { label: "Account Type", value: "Points · 100 starting points" },
+                { label: "Рынки", value: "Forex · Золото · Индексы", detail: "Основные торговые инструменты" },
+                { label: "Таймфреймы", value: "D1 · H4 · H1", detail: "Анализ старших периодов" },
+                { label: "Счёт", value: "100 стартовых очков", detail: "Виртуальный баланс" },
               ].map((item) => (
                 <div key={item.label}>
-                  <p className="text-xs text-zinc-600">{item.label}</p>
-                  <p className="mt-2 text-sm text-zinc-300">{item.value}</p>
+                  <p className="text-xs text-zinc-500">{item.label}</p>
+                  <p className="mt-2 text-sm font-medium text-zinc-200">{item.value}</p>
+                  <p className="mt-1 text-[11px] text-zinc-600">{item.detail}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
 
-          <footer className="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/[0.08] pt-6 text-[10px] text-zinc-600">
-            <span>URXO TRADING LAB · HISTORICAL MARKET SIMULATOR</span>
-            <span>VERSION 0.1.0 · SIMULATION ONLY</span>
+          <footer className="flex flex-wrap justify-between gap-3 border-t border-white/[0.08] pt-6 text-[10px] tracking-wide text-zinc-600">
+            <span>URXO TRADING LAB · ТРЕЙДИНГ-ТРЕНАЖЁР</span>
+            <span>ВЕРСИЯ 0.1.0 · ТОЛЬКО СИМУЛЯЦИЯ</span>
           </footer>
         </div>
       </section>
