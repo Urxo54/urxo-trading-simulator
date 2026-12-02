@@ -811,7 +811,7 @@ html[data-theme="light"] html[data-theme="light"]
 
 /* Make the sheen unmistakable on the real URXO glyphs: no pseudo-element or mask. */
 .urxo-assembly-finale .urxo-assembly-logo-shine {
-  animation:urxo-visible-wordmark-shine 2.4s ease-in-out 11.4s infinite !important;
+  animation:urxo-visible-wordmark-shine 3s ease-in-out 11.4s infinite !important;
   will-change:filter,text-shadow;
 }
 @keyframes urxo-visible-wordmark-shine {
@@ -884,7 +884,7 @@ html[data-theme="light"] html[data-theme="light"]
 }
 .urxo-assembly-finale .urxo-assembly-dot {
   color:#c8ffa0 !important;
-  animation:urxo-dot-synced-glow 2.4s ease-in-out 11.4s infinite !important;
+  animation:urxo-dot-synced-glow 3s ease-in-out 11.4s infinite !important;
   transform-origin:50% 80%;
   will-change:filter,text-shadow,opacity;
 }
@@ -906,7 +906,7 @@ html[data-theme="light"] html[data-theme="light"]
   }
 }
 .urxo-assembly-finale .urxo-assembly-cta {
-  animation:urxo-cta-synced-glow 2.4s ease-in-out 11.4s infinite !important;
+  animation:urxo-cta-synced-glow 3s ease-in-out 11.4s infinite !important;
   will-change:box-shadow,filter;
 }
 @keyframes urxo-cta-synced-glow {
