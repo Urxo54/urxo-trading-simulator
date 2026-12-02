@@ -34,8 +34,11 @@ export default function WelcomeOnboarding() {
   };
 
   const enterTerminal = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
     event.stopPropagation();
+    if (closing) return;
     setClosing(true);
+    window.setTimeout(() => setVisible(false), 600);
   };
 
   if (!visible) return null;
