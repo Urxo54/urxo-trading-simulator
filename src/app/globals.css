@@ -1040,3 +1040,38 @@ html[data-theme="light"] html[data-theme="light"]
   .urxo-feature-card h2 { margin:10px 0 5px; font-size:15px; }
   .urxo-feature-card p { font-size:10px; }
 }
+
+
+/* Click-gated intro: cards stay assembled until the visitor chooses to continue. */
+.urxo-assembly-finale {
+  visibility:hidden;
+  opacity:0;
+  animation:none !important;
+}
+.urxo-assembly-burst b,
+.urxo-assembly-burst i {
+  animation:none !important;
+}
+.urxo-assembly-prompt {
+  top:33.333%;
+}
+.phase-collapsing .urxo-assembly-burst b {
+  animation:urxo-burst-core .48s ease-out 0s both !important;
+}
+.phase-collapsing .urxo-assembly-burst i {
+  animation:urxo-burst-particle .72s cubic-bezier(.12,.75,.22,1) 0s both !important;
+}
+.phase-finale .urxo-assembly-finale {
+  visibility:visible;
+  opacity:1;
+  animation:urxo-finale-in 1.15s cubic-bezier(.16,1,.3,1) 0s both !important;
+}
+@media (max-width:760px) {
+  /* Mobile used to inherit a timed implode from the first intro version. */
+  .urxo-feature-card {
+    animation-name:urxo-card-fade !important;
+    animation-duration:.85s !important;
+    animation-delay:var(--reveal-delay) !important;
+    animation-fill-mode:both !important;
+  }
+}
