@@ -252,14 +252,14 @@ export default function Home() {
                 href={href}
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors ${
                   item.active
-                    ? "bg-white/[0.09] font-medium text-white"
+                    ? "urxo-nav-active font-medium"
                     : "text-zinc-500 hover:bg-white/[0.05] hover:text-white"
                 }`}
               >
                 <item.icon size={18} />
                 {item.label}
                 {item.active && (
-                  <div className="ml-auto h-1.5 w-1.5 rounded-full bg-white" />
+                  <div className="ml-auto h-1.5 w-1.5 rounded-full bg-[#b8f28b]" />
                 )}
               </Link>
             );
@@ -286,7 +286,7 @@ export default function Home() {
             Practice on historical market data without risking real money.
           </p>
           <div className="mt-3 flex items-center gap-2 text-[10px] text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#b8f28b]" />
             System ready
           </div>
         </div>
