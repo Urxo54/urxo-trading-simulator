@@ -58,10 +58,10 @@ export default function WelcomeOnboarding() {
               const major = i % 5 === 0;
               const r1 = major ? 128 : 135;
               const r2 = 143;
-              const x1 = 260 + Math.sin(angle) * r1;
-              const y1 = 260 - Math.cos(angle) * r1;
-              const x2 = 260 + Math.sin(angle) * r2;
-              const y2 = 260 - Math.cos(angle) * r2;
+              const x1 = (260 + Math.sin(angle) * r1).toFixed(3);
+              const y1 = (260 - Math.cos(angle) * r1).toFixed(3);
+              const x2 = (260 + Math.sin(angle) * r2).toFixed(3);
+              const y2 = (260 - Math.cos(angle) * r2).toFixed(3);
               return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={major ? 3 : 1.2} opacity={major ? .95 : .42} />;
             })}
           </g>
