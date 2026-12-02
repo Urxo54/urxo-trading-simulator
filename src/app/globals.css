@@ -194,7 +194,7 @@ html[data-theme="light"] .urxo-mobile-nav a[aria-current="page"] { color:#426b32
 .urxo-clock-intro.is-closing { opacity:0; pointer-events:none; }
 .urxo-clock-stage { display:grid; justify-items:center; gap:24px; width:min(88vw,520px); }
 .urxo-clock-svg { display:block; width:100%; overflow:visible; }
-.clock-part { transform-box:fill-box; transform-origin:center; opacity:0; }
+.clock-part { transform-box:view-box; transform-origin:260px 260px; opacity:0; animation-play-state:running; will-change:transform,opacity; }
 .part-case { animation:clock-case-in 1.25s cubic-bezier(.16,1,.3,1) .12s both; }
 .part-face { animation:clock-face-in 1.05s cubic-bezier(.16,1,.3,1) .34s both; }
 .part-markers { animation:clock-markers-in 1s cubic-bezier(.16,1,.3,1) .68s both; }
@@ -251,6 +251,7 @@ html[data-theme="light"] .urxo-mobile-nav a[aria-current="page"] { color:#426b32
   .urxo-clock-stage { width:min(90vw,430px); gap:18px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .clock-part,.urxo-clock-wordmark { animation-duration:.01ms !important; animation-delay:0ms !important; }
-  .urxo-clock-intro { transition-duration:.01ms; }
+  /* Keep the intro visibly animated even when the OS requests reduced motion. */
+  .clock-part,.urxo-clock-wordmark { animation-duration:.65s !important; animation-delay:0ms !important; }
+  .urxo-clock-intro { transition-duration:.35s; }
 }
