@@ -971,13 +971,13 @@ html[data-theme="light"] html[data-theme="light"]
   .urxo-feature-card:nth-child(3) { grid-column:3; grid-row:1; --reveal-delay:1.2s; --pull-x:-11vw; --pull-y:24vh; }
   .urxo-feature-card:nth-child(4) { grid-column:4; grid-row:1; --reveal-delay:1.64s; --pull-x:-32vw; --pull-y:24vh; }
   .urxo-feature-card:nth-child(5) { grid-column:1; grid-row:2; --reveal-delay:2.04s; --pull-x:32vw; --pull-y:0; }
-  .urxo-feature-card:nth-child(6) { grid-column:2; grid-row:2; --reveal-delay:2.4s; --pull-x:11vw; --pull-y:0; }
-  .urxo-feature-card:nth-child(7) { grid-column:3; grid-row:2; --reveal-delay:2.73s; --pull-x:-11vw; --pull-y:0; }
-  .urxo-feature-card:nth-child(8) { grid-column:4; grid-row:2; --reveal-delay:3.03s; --pull-x:-32vw; --pull-y:0; }
-  .urxo-feature-card:nth-child(9) { grid-column:1; grid-row:3; --reveal-delay:3.3s; --pull-x:32vw; --pull-y:-24vh; }
-  .urxo-feature-card:nth-child(10) { grid-column:2; grid-row:3; --reveal-delay:3.54s; --pull-x:11vw; --pull-y:-24vh; }
-  .urxo-feature-card:nth-child(11) { grid-column:3; grid-row:3; --reveal-delay:3.76s; --pull-x:-11vw; --pull-y:-24vh; }
-  .urxo-feature-card:nth-child(12) { grid-column:4; grid-row:3; --reveal-delay:3.96s; --pull-x:-32vw; --pull-y:-24vh; }
+  .urxo-feature-card:nth-child(6) { grid-column:2; grid-row:2; --reveal-delay:2.24s; --pull-x:11vw; --pull-y:0; }
+  .urxo-feature-card:nth-child(7) { grid-column:3; grid-row:2; --reveal-delay:2.40s; --pull-x:-11vw; --pull-y:0; }
+  .urxo-feature-card:nth-child(8) { grid-column:4; grid-row:2; --reveal-delay:2.54s; --pull-x:-32vw; --pull-y:0; }
+  .urxo-feature-card:nth-child(9) { grid-column:1; grid-row:3; --reveal-delay:2.66s; --pull-x:32vw; --pull-y:-24vh; }
+  .urxo-feature-card:nth-child(10) { grid-column:2; grid-row:3; --reveal-delay:2.76s; --pull-x:11vw; --pull-y:-24vh; }
+  .urxo-feature-card:nth-child(11) { grid-column:3; grid-row:3; --reveal-delay:2.84s; --pull-x:-11vw; --pull-y:-24vh; }
+  .urxo-feature-card:nth-child(12) { grid-column:4; grid-row:3; --reveal-delay:2.90s; --pull-x:-32vw; --pull-y:-24vh; }
   @keyframes urxo-card-persistent-glow {
     from { box-shadow:0 0 15px 1px rgba(184,242,139,.10),0 0 30px rgba(184,242,139,.035),inset 0 1px rgba(255,255,255,.045); }
     to { box-shadow:0 0 25px 3px rgba(184,242,139,.22),0 0 58px rgba(184,242,139,.10),inset 0 1px rgba(255,255,255,.08); }
