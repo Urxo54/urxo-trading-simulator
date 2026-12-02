@@ -1,44 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { CSSProperties } from "react";
 
 const features = [
-  {
-    number: "01",
-    title: "Реальная история рынков",
-    description: "Торгуй на исторических данных настоящих активов.",
-    icon: "↗",
-    from: "translate3d(-72vw,-38vh,0) rotate(-18deg)",
-  },
-  {
-    number: "02",
-    title: "Ноль риска",
-    description: "Практикуйся без потери реальных денег.",
-    icon: "◇",
-    from: "translate3d(72vw,-42vh,0) rotate(16deg)",
-  },
-  {
-    number: "03",
-    title: "Развитие навыков",
-    description: "Проверяй стратегии и учись читать рынок.",
-    icon: "⌁",
-    from: "translate3d(-76vw,10vh,0) rotate(12deg)",
-  },
-  {
-    number: "04",
-    title: "Новая сессия каждый день",
-    description: "Возвращайся к графикам и тренируй дисциплину.",
-    icon: "◷",
-    from: "translate3d(76vw,12vh,0) rotate(-14deg)",
-  },
-  {
-    number: "05",
-    title: "Твой прогресс",
-    description: "Следи за результатами и становись сильнее.",
-    icon: "⌗",
-    from: "translate3d(0,75vh,0) rotate(8deg)",
-  },
+  { number: "01", title: "Реальная история рынков", description: "Торгуй на исторических данных настоящих активов.", icon: "↗" },
+  { number: "02", title: "Ноль риска", description: "Практикуйся без потери реальных денег.", icon: "◇" },
+  { number: "03", title: "Развитие навыков", description: "Проверяй стратегии и учись читать рынок.", icon: "⌁" },
+  { number: "04", title: "Торговля каждый день", description: "Новая рыночная сессия — когда удобно тебе.", icon: "◷" },
+  { number: "05", title: "Твой прогресс", description: "Следи за результатами и становись сильнее.", icon: "⌗" },
+  { number: "06", title: "Месяц за один день", description: "Тестируй торговую стратегию на большом отрезке истории.", icon: "⏱" },
 ];
 
 export default function WelcomeOnboarding() {
@@ -46,13 +16,11 @@ export default function WelcomeOnboarding() {
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
-    if (window.localStorage.getItem("urxo-intro-v3-completed") === "true") {
-      setVisible(false);
-    }
+    if (window.localStorage.getItem("urxo-intro-v4-completed") === "true") setVisible(false);
   }, []);
 
   const enterTerminal = () => {
-    window.localStorage.setItem("urxo-intro-v3-completed", "true");
+    window.localStorage.setItem("urxo-intro-v4-completed", "true");
     setClosing(true);
   };
 
@@ -63,17 +31,12 @@ export default function WelcomeOnboarding() {
       <div className="urxo-assembly-noise" aria-hidden="true" />
       <div className="urxo-assembly-content">
         <div className="urxo-assembly-kicker">THE MARKET IS YOUR TRAINING GROUND</div>
-
         <div className="urxo-feature-grid" aria-label="Возможности URXO">
-          {features.map((feature, index) => (
-            <article
-              className={`urxo-feature-card urxo-feature-card-${index + 1}`}
-              key={feature.number}
-              style={{ "--feature-from": feature.from } as CSSProperties}
-            >
+          {features.map((feature) => (
+            <article className="urxo-feature-card" key={feature.number}>
               <div className="urxo-feature-card-top">
                 <span className="urxo-feature-icon">{feature.icon}</span>
-                <span className="urxo-feature-number">{feature.number} / 05</span>
+                <span className="urxo-feature-number">{feature.number} / 06</span>
               </div>
               <h2>{feature.title}</h2>
               <p>{feature.description}</p>
@@ -82,9 +45,13 @@ export default function WelcomeOnboarding() {
           ))}
         </div>
 
+        <div className="urxo-assembly-burst" aria-hidden="true">
+          <i /><i /><i /><i /><i /><i /><i /><i /><b />
+        </div>
+
         <div className="urxo-assembly-finale">
           <div className="urxo-assembly-orbit" aria-hidden="true"><i /><i /><i /></div>
-          <div className="urxo-assembly-brand">URXO<span>.</span></div>
+          <div className="urxo-assembly-brand"><span className="urxo-assembly-logo-shine">URXO</span><span className="urxo-assembly-dot">.</span></div>
           <div className="urxo-assembly-subtitle">TRADING TERMINAL</div>
           <p className="urxo-assembly-tagline">Тренируйся на рынке. Расти в мастерстве.</p>
           <a className="urxo-assembly-cta" href="/" onClick={enterTerminal}>
