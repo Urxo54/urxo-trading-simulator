@@ -580,3 +580,32 @@ html[data-theme="light"] html[data-theme="light"]
   flex:none;
   padding-right:.04em;
 }
+
+
+/* Final hard fix: render the wordmark as normal text, not a clipped text gradient. */
+.urxo-assembly-brand {
+  display:block;
+  width:max-content;
+  max-width:none;
+  padding:0 .5em .14em .08em;
+  overflow:visible;
+  white-space:nowrap;
+  line-height:1.12;
+  letter-spacing:-.02em !important;
+}
+.urxo-assembly-logo-shine {
+  display:inline-block;
+  width:auto;
+  min-width:4ch;
+  padding:0 .3em 0 0;
+  overflow:visible;
+  color:#f7fff9 !important;
+  background:none !important;
+  background-image:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  -webkit-text-fill-color:#f7fff9 !important;
+  text-shadow:0 0 22px rgba(235,255,241,.18);
+  animation:none !important;
+  letter-spacing:-.02em !important;
+}
