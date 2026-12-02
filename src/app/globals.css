@@ -117,3 +117,69 @@ html[data-theme="light"] [class*="bg-gradient"] { background: #ffffff !important
 
 /* Route animation is triggered only after navigation; no entrance delay on initial load. */
 .urxo-route-transition { min-height:100vh; }
+
+
+/* URXO visual system — graphite, mineral white and signature lime. */
+:root {
+  --urxo-bg: #0b1012;
+  --urxo-surface: #11191c;
+  --urxo-surface-raised: #172125;
+  --urxo-border: rgba(224, 238, 232, .09);
+  --urxo-text: #edf3ef;
+  --urxo-muted: #879692;
+  --urxo-accent: #b8f28b;
+  --urxo-accent-ink: #172319;
+}
+html { background: var(--urxo-bg); scroll-behavior: smooth; }
+body {
+  background: var(--urxo-bg);
+  color: var(--urxo-text);
+  font-family: Inter, "Geist", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -.012em;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--urxo-accent);
+  outline-offset: 3px;
+}
+::selection { background: rgba(184, 242, 139, .28); color: #fff; }
+::-webkit-scrollbar-thumb { background: #35433e; }
+::-webkit-scrollbar-thumb:hover { background: #647d69; }
+.urxo-shell { background: var(--urxo-bg); color: var(--urxo-text); }
+.urxo-sidebar { background: #0e1517; border-color: var(--urxo-border); }
+.urxo-topbar { background: rgba(11, 16, 18, .88); border-color: var(--urxo-border); backdrop-filter: blur(18px); }
+.urxo-panel { background: var(--urxo-surface); border: 1px solid var(--urxo-border); border-radius: 18px; }
+.urxo-panel-soft { background: rgba(255,255,255,.025); border: 1px solid var(--urxo-border); }
+.urxo-accent { background: var(--urxo-accent); color: var(--urxo-accent-ink); }
+.urxo-accent:hover { background: #c8f7a6; }
+.urxo-eyebrow { color: var(--urxo-accent); font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+.urxo-muted { color: var(--urxo-muted); }
+.urxo-nav-active { background: rgba(184,242,139,.10); color: var(--urxo-accent); }
+.urxo-stat-card { background: linear-gradient(145deg, #151f22, #11191c); border: 1px solid var(--urxo-border); border-radius: 18px; }
+.urxo-hero {
+  position: relative; overflow: hidden; border: 1px solid rgba(184,242,139,.18);
+  border-radius: 22px; background:
+    radial-gradient(ellipse at 86% 20%, rgba(184,242,139,.12), transparent 34%),
+    linear-gradient(125deg, #192629 0%, #11191c 60%, #121b1d 100%);
+}
+.urxo-hero::after {
+  content: ""; position: absolute; right: 7%; top: 16%; width: 220px; height: 150px;
+  opacity: .20; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 17px, rgba(184,242,139,.28) 18px 19px, transparent 20px 34px);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  transform: skewY(-18deg);
+}
+.urxo-mobile-nav { display:flex; gap:6px; overflow-x:auto; border-bottom:1px solid var(--urxo-border); padding:10px 20px; }
+.urxo-mobile-nav a { white-space:nowrap; border-radius:10px; padding:9px 12px; color:var(--urxo-muted); font-size:12px; }
+.urxo-mobile-nav a[aria-current="page"] { color:var(--urxo-accent); background:rgba(184,242,139,.10); }
+html[data-theme="light"] {
+  --urxo-bg: #f2f5f2; --urxo-surface: #ffffff; --urxo-surface-raised: #f7faf7;
+  --urxo-border: rgba(24, 43, 34, .11); --urxo-text: #17231d; --urxo-muted: #68776e;
+}
+html[data-theme="light"] body, html[data-theme="light"] .urxo-shell { background:var(--urxo-bg); color:var(--urxo-text); }
+html[data-theme="light"] .urxo-sidebar, html[data-theme="light"] .urxo-topbar { background:#fff; }
+html[data-theme="light"] .urxo-panel, html[data-theme="light"] .urxo-stat-card { background:#fff; border-color:var(--urxo-border); }
+html[data-theme="light"] .urxo-hero { background:radial-gradient(ellipse at 86% 20%, rgba(115,170,83,.13), transparent 34%), linear-gradient(125deg,#eaf2e8,#fff 68%,#f2f7ef); }
+html[data-theme="light"] .urxo-hero h2, html[data-theme="light"] .urxo-hero p { color:#17231d; }
+html[data-theme="light"] .urxo-mobile-nav { border-color:var(--urxo-border); }
+html[data-theme="light"] .urxo-mobile-nav a[aria-current="page"] { color:#426b32; background:rgba(115,170,83,.13); }
