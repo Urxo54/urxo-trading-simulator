@@ -32,7 +32,7 @@ export default function UrxoPageShell({ active, title, eyebrow = "Рабочее
 
   return (
     <main className="urxo-shell min-h-screen">
-      <aside className="urxo-sidebar fixed inset-y-0 left-0 z-40 hidden w-[252px] border-r p-6 lg:flex lg:flex-col">
+      <aside className="urxo-sidebar fixed inset-y-0 left-0 z-40 flex w-[252px] flex-col border-r p-6">
         <Link href="/" className="mb-12 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#b8f28b] text-[#172319]"><CandlestickChart size={23}/></div>
           <div><span className="text-lg font-bold tracking-[0.18em]">URXO</span><p className="text-[10px] tracking-[0.2em] text-zinc-500">TRADING LAB</p></div>
@@ -55,15 +55,11 @@ export default function UrxoPageShell({ active, title, eyebrow = "Рабочее
           <div className="mt-3 flex items-center gap-2 text-[10px] text-zinc-300"><span className="h-1.5 w-1.5 rounded-full bg-[#b8f28b]"/>Симулятор готов</div>
         </div>
       </aside>
-      <section className="min-h-screen lg:ml-[252px]">
+      <section className="min-h-screen ml-[252px]">
         <header className="urxo-topbar sticky top-0 z-30 flex min-h-[76px] items-center justify-between border-b px-5 md:px-10">
           <div><p className="text-xs text-zinc-500">URXO <span className="mx-1 text-zinc-700">/</span>{eyebrow}</p><h1 className="mt-1 text-lg font-semibold">{title}</h1></div>
           <div className="flex items-center gap-3"><span className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-500 sm:block">БАЛАНС · {balance.toLocaleString("ru-RU")} ОЧКОВ</span><div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#b8f28b]/25 bg-[#b8f28b]/10 text-sm font-semibold text-[#b8f28b]">UX</div></div>
         </header>
-        <nav className="urxo-mobile-nav lg:hidden" aria-label="Основная навигация">
-          {navigation.map(({label,href})=><Link key={href} href={href} aria-current={active===href?"page":undefined}>{label}</Link>)}
-          <Link href="/settings">Настройки</Link><Link href="/help">Помощь</Link>
-        </nav>
         <div className="mx-auto max-w-[1400px] space-y-7 p-5 md:p-9 xl:p-10">{children}
           <footer className="flex flex-wrap justify-between gap-3 border-t border-white/[0.08] pt-6 text-[10px] tracking-wide text-zinc-600"><span>URXO TRADING LAB · ТРЕЙДИНГ-ТРЕНАЖЁР</span><span>ТОЛЬКО СИМУЛЯЦИЯ</span></footer>
         </div>
