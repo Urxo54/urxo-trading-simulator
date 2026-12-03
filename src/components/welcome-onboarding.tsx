@@ -314,6 +314,7 @@ export default function WelcomeOnboarding() {
     closingRef.current = true;
     setClosing(true);
     window.setTimeout(() => {
+      document.documentElement.classList.remove("urxo-intro-pending");
       setVisible(false);
       if (destination) router.push(destination);
     }, 720);
