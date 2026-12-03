@@ -1689,3 +1689,51 @@ html[data-theme="light"] .urxo-workspace-footer{border-color:var(--ws-border);co
  .urxo-workspace-heading{align-items:flex-start;flex-direction:column}
  .urxo-workspace-safe{font-size:7px}
 }
+
+
+/* Full reference-style component skin: applies to every page, not just the overview. */
+.urxo-workspace-page .urxo-eyebrow,.urxo-shell .urxo-eyebrow{font-size:9px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#b8df83}
+.urxo-workspace-page h2{letter-spacing:-.045em}
+.urxo-workspace-page .urxo-panel,.urxo-workspace-page .urxo-stat-card{border:1px solid rgba(220,237,211,.10);border-radius:19px;background:linear-gradient(145deg,rgba(15,21,15,.98),rgba(8,12,9,.98));box-shadow:0 18px 48px rgba(0,0,0,.16)}
+.urxo-workspace-page .urxo-stat-card{transition:border-color .2s,transform .2s}
+.urxo-workspace-page .urxo-stat-card:hover{border-color:rgba(190,230,145,.24);transform:translateY(-2px)}
+.urxo-workspace-page button:not(.urxo-accent),.urxo-workspace-page a:not(.urxo-accent){transition:background .18s,border-color .18s,color .18s}
+.urxo-workspace-page input,.urxo-workspace-page select,.urxo-workspace-page textarea{border:1px solid rgba(220,237,211,.13);border-radius:10px;background:#0b100c;color:#edf3e9}
+.urxo-workspace-page .urxo-accent{border:1px solid rgba(196,235,155,.25);background:#c9ef9a;color:#1b2815;box-shadow:0 5px 18px rgba(201,239,154,.09)}
+.urxo-workspace-page .urxo-accent:hover{background:#d6f5b0}
+.urxo-workspace-page .rounded-xl.border,.urxo-workspace-page .rounded-lg.border{border-color:rgba(220,237,211,.12)}
+.urxo-workspace-page .bg-white\/\[0\.02\],.urxo-workspace-page .bg-white\/\[0\.025\],.urxo-workspace-page .bg-white\/\[0\.04\]{background:rgba(255,255,255,.025)}
+.urxo-workspace-page .text-\[\#b8f28b\]{color:#c9ef9a}
+.urxo-shell{--training-accent:#c9ef9a}
+.urxo-shell .urxo-topbar{background:rgba(7,11,8,.9);backdrop-filter:blur(18px)}
+.urxo-shell .urxo-topbar h1{color:#edf3e9}
+.urxo-shell .urxo-topbar button:hover{border-color:rgba(201,239,154,.3)}
+.urxo-shell .urxo-topbar+.mx-auto{max-width:1700px}
+.urxo-shell .urxo-topbar+.mx-auto>div:first-child h2{letter-spacing:-.04em}
+.urxo-shell .urxo-topbar+.mx-auto section{border-radius:19px}
+.urxo-shell .urxo-topbar+.mx-auto .bg-\[\#111111\]{background:#0d130e;border:1px solid rgba(220,237,211,.1)}
+.urxo-shell .urxo-topbar+.mx-auto button{border-radius:9px}
+.urxo-shell .urxo-topbar+.mx-auto button:focus-visible,.urxo-workspace-page button:focus-visible{outline:2px solid #b8df83;outline-offset:2px}
+
+/* Light mode uses white cards and restrained sage accents across all page interiors. */
+html[data-theme="light"] .urxo-workspace-page .urxo-panel,html[data-theme="light"] .urxo-workspace-page .urxo-stat-card{background:#fff;border-color:rgba(36,59,39,.11);box-shadow:0 10px 32px rgba(36,59,39,.045)}
+html[data-theme="light"] .urxo-workspace-page .urxo-stat-card:hover{border-color:rgba(108,157,72,.3)}
+html[data-theme="light"] .urxo-workspace-page .urxo-eyebrow{color:#6e9848}
+html[data-theme="light"] .urxo-workspace-page .urxo-accent{background:#b8d995;color:#24351d;border-color:#a9cd8c;box-shadow:none}
+html[data-theme="light"] .urxo-workspace-page .urxo-accent:hover{background:#a9d184}
+html[data-theme="light"] .urxo-workspace-page input,html[data-theme="light"] .urxo-workspace-page select,html[data-theme="light"] .urxo-workspace-page textarea{background:#fff;border-color:rgba(36,59,39,.16);color:#243329}
+html[data-theme="light"] .urxo-workspace-page .rounded-xl.border,html[data-theme="light"] .urxo-workspace-page .rounded-lg.border{border-color:rgba(36,59,39,.12)}
+html[data-theme="light"] .urxo-workspace-page .text-\[\#b8f28b\]{color:#6e9848}
+html[data-theme="light"] .urxo-workspace-page .bg-\[\#b8f28b\]\/10{background:#edf5e6}
+html[data-theme="light"] .urxo-shell{background:#f3f6f1;color:#243329}
+html[data-theme="light"] .urxo-shell .urxo-topbar{background:rgba(255,255,255,.92);border-color:rgba(36,59,39,.12)}
+html[data-theme="light"] .urxo-shell .urxo-topbar h1,html[data-theme="light"] .urxo-shell .urxo-topbar .text-sm{color:#243329}
+html[data-theme="light"] .urxo-shell .urxo-topbar .text-zinc-500,html[data-theme="light"] .urxo-shell .urxo-topbar .text-zinc-400{color:#748174}
+html[data-theme="light"] .urxo-shell .urxo-topbar button{border-color:rgba(36,59,39,.15);color:#536453}
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .bg-\[\#111111\]{background:#fff;border-color:rgba(36,59,39,.13)}
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto button{color:#61715f}
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto button.bg-white{background:#b8d995!important;color:#24351d!important}
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-white{color:#243329!important}
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-300,html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-400{color:#61715f!important}
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/10,html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/\[0\.08\]{border-color:rgba(36,59,39,.13)!important}
+@media(max-width:640px){.urxo-workspace-page .urxo-panel,.urxo-workspace-page .urxo-stat-card{border-radius:15px}.urxo-workspace-page{gap:15px}}
