@@ -627,8 +627,8 @@ export default function TrainingPage() {
     const refreshOverlay=()=>{setOverlayVersion((value)=>value+1);drawingPrimitiveRequestRef.current?.();};
     chart.timeScale().subscribeVisibleTimeRangeChange(refreshOverlay);
     const resizeObserver = new ResizeObserver((entries) => {
-      const width = entries[0]?.contentRect.width;
-      if (width && width > 0) chart.applyOptions({ width });
+      const { width, height } = entries[0]?.contentRect ?? {};
+      if (width && width > 0 && height && height > 0) chart.applyOptions({ width, height });
     });
     resizeObserver.observe(container);
 
