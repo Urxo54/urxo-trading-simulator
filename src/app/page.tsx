@@ -155,7 +155,7 @@ export default function Home() {
         </nav>
         <div className="urxo-rail-bottom">
           <Link href="/help" className="urxo-rail-link" title="Помощь"><CircleHelp size={19} /></Link>
-          <div className="urxo-avatar">U</div>
+          <Link href="/profile" className="urxo-avatar" title="Мой профиль" aria-label="Мой профиль">U</Link>
         </div>
       </aside>
 
