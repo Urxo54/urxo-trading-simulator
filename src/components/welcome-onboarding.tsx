@@ -1,87 +1,273 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const features = [
-  { number: "01", title: "Исторические рынки", description: "Торгуй на данных реальных рыночных движений.", icon: "↗" },
-  { number: "02", title: "Без риска", description: "Практикуйся, не рискуя настоящими деньгами.", icon: "◇" },
-  { number: "03", title: "Живой график", description: "Изучай движение цены на свечном графике.", icon: "⌁" },
-  { number: "04", title: "Ручное управление", description: "Сам выбирай точку входа и направление.", icon: "⌖" },
-  { number: "05", title: "TP и SL", description: "Задавай цели прибыли и ограничивай убыток.", icon: "⊙" },
-  { number: "06", title: "Отложенные ордера", description: "Планируй вход заранее с помощью лимиток.", icon: "⌑" },
-  { number: "07", title: "Гибкий масштаб", description: "Приближай график и следи за деталями.", icon: "⌕" },
-  { number: "08", title: "Ускоренное время", description: "Проходи длинные отрезки рынка быстрее.", icon: "⏱" },
-  { number: "09", title: "Проверка идей", description: "Анализируй сценарий до открытия сделки.", icon: "◎" },
-  { number: "10", title: "Очки за результат", description: "Получай баллы за качество торговых решений.", icon: "✳" },
-  { number: "11", title: "История сделок", description: "Возвращайся к прошлым входам и результатам.", icon: "▤" },
-  { number: "12", title: "Личный прогресс", description: "Отслеживай статистику и развитие навыков.", icon: "⌗" },
-];
+declare global {
+  interface Window {
+    THREE?: any;
+    gsap?: any;
+  }
+}
+
+const THREE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+const GSAP_CDN = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
+
+function loadScript(src: string, globalName: "THREE" | "gsap") {
+  return new Promise<void>((resolve, reject) => {
+    if (window[globalName]) return resolve();
+    const existing = document.querySelector<HTMLScriptElement>(`script[data-urxo-src="${src}"]`);
+    if (existing) {
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error("Script load failed")), { once: true });
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.dataset.urxoSrc = src;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Script load failed"));
+    document.head.appendChild(script);
+  });
+}
 
 export default function WelcomeOnboarding() {
+  const hostRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [closing, setClosing] = useState(false);
-  const [phase, setPhase] = useState<"cards" | "ready" | "collapsing" | "finale">("cards");
+  const closingRef = useRef(false);
 
   useEffect(() => {
-    const readyTimer = window.setTimeout(() => setPhase("ready"), 3650);
-    return () => window.clearTimeout(readyTimer);
-  }, []);
+    if (!visible || !hostRef.current) return;
+    let disposed = false;
+    let renderer: any;
+    let scene: any;
+    let camera: any;
+    let frame = 0;
+    let timeline: any;
+    let fallbackTimer = 0;
+    let resizeHandler: (() => void) | undefined;
 
-  const continueIntro = () => {
-    if (phase !== "ready") return;
-    setPhase("collapsing");
-    window.setTimeout(() => setPhase("finale"), 980);
-  };
+    const finish = () => {
+      if (closingRef.current || disposed) return;
+      closingRef.current = true;
+      setClosing(true);
+      window.setTimeout(() => {
+        if (!disposed) setVisible(false);
+      }, 720);
+    };
 
-  const enterTerminal = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    event.stopPropagation();
-    if (closing) return;
+    const buildScene = async () => {
+      try {
+        await Promise.all([loadScript(THREE_CDN, "THREE"), loadScript(GSAP_CDN, "gsap")]);
+      } catch {
+        // CSS fallback remains animated if a CDN is unavailable.
+      }
+      if (disposed || !hostRef.current) return;
+
+      const THREE = window.THREE;
+      if (THREE) {
+        try {
+          scene = new THREE.Scene();
+          scene.background = new THREE.Color(0x050705);
+          scene.fog = new THREE.FogExp2(0x050705, 0.027);
+          camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 180);
+          camera.position.set(0, 0, 9);
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.outputEncoding = THREE.sRGBEncoding;
+          hostRef.current.appendChild(renderer.domElement);
+
+          const lime = new THREE.Color(0xbfff00);
+          const tunnel = new THREE.Mesh(
+            new THREE.CylinderGeometry(6.15, 6.15, 112, 28, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0x18240b, side: THREE.BackSide, wireframe: true, transparent: true, opacity: 0.24 })
+          );
+          tunnel.rotation.x = Math.PI / 2;
+          tunnel.position.z = -46;
+          scene.add(tunnel);
+
+          const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x8fbf24, transparent: true, opacity: 0.22 });
+          for (let z = 5; z > -108; z -= 4.5) {
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(5.95, 0.012, 4, 72), ringMaterial);
+            ring.position.z = z;
+            scene.add(ring);
+          }
+
+          const railMaterial = new THREE.LineBasicMaterial({ color: 0x9dce30, transparent: true, opacity: 0.24 });
+          for (let i = 0; i < 16; i++) {
+            const a = (i / 16) * Math.PI * 2;
+            const x = Math.cos(a) * 5.95;
+            const y = Math.sin(a) * 5.95;
+            const points = [new THREE.Vector3(x, y, 10), new THREE.Vector3(x, y, -105)];
+            scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), railMaterial));
+          }
+
+          const candleGroup = new THREE.Group();
+          const wickMat = new THREE.MeshBasicMaterial({ color: 0xcaff65, transparent: true, opacity: 0.72 });
+          const upMat = new THREE.MeshBasicMaterial({ color: 0xbfff00, emissive: 0x354d00 });
+          const downMat = new THREE.MeshBasicMaterial({ color: 0xc9d2bd, transparent: true, opacity: 0.68 });
+          for (let i = 0; i < 145; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const z = 4 - Math.random() * 105;
+            const radius = 5.55 + Math.random() * 0.08;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            const h = 0.22 + Math.random() * 0.95;
+            const wick = new THREE.Mesh(new THREE.BoxGeometry(0.025, h * 1.85, 0.035), wickMat);
+            wick.position.set(x, y, z);
+            wick.lookAt(x * 1.5, y * 1.5, z);
+            candleGroup.add(wick);
+            const body = new THREE.Mesh(new THREE.BoxGeometry(0.13, h, 0.075), Math.random() > 0.42 ? upMat : downMat);
+            body.position.set(x, y, z + (Math.random() - 0.5) * 0.06);
+            body.lookAt(x * 1.5, y * 1.5, z);
+            candleGroup.add(body);
+          }
+          scene.add(candleGroup);
+
+          // Floating data panes with procedurally drawn market traces.
+          for (let p = 0; p < 10; p++) {
+            const canvas = document.createElement("canvas");
+            canvas.width = 512; canvas.height = 256;
+            const ctx = canvas.getContext("2d");
+            if (ctx) {
+              ctx.fillStyle = "rgba(5,10,5,.68)";
+              ctx.fillRect(0, 0, 512, 256);
+              ctx.strokeStyle = "rgba(190,255,0,.13)";
+              ctx.lineWidth = 1;
+              for (let x = 0; x < 512; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke(); }
+              for (let y = 0; y < 256; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke(); }
+              ctx.strokeStyle = "#bfff00"; ctx.lineWidth = 3; ctx.beginPath();
+              for (let x = 0; x < 512; x += 8) {
+                const y = 128 + Math.sin(x * 0.027 + p) * 34 + Math.sin(x * 0.009 + p * 2) * 48 + (Math.random() - 0.5) * 12;
+                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+              ctx.fillStyle = "rgba(210,255,160,.8)";
+              ctx.font = "16px monospace";
+              ctx.fillText(["BTC/USD  +2.48%", "EUR/USD  1.0842", "MARKET FLOW", "VOL  84.6K"][p % 4], 20, 28);
+            }
+            const texture = new THREE.CanvasTexture(canvas);
+            const pane = new THREE.Mesh(
+              new THREE.PlaneGeometry(3.1, 1.55),
+              new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+            );
+            const angle = (p / 10) * Math.PI * 2;
+            const radius = 5.45;
+            pane.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 2 - p * 10.5);
+            pane.lookAt(0, 0, pane.position.z - 1);
+            scene.add(pane);
+          }
+
+          const particleCount = 1100;
+          const positions = new Float32Array(particleCount * 3);
+          for (let i = 0; i < particleCount; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const r = 1 + Math.random() * 5.3;
+            positions[i * 3] = Math.cos(a) * r;
+            positions[i * 3 + 1] = Math.sin(a) * r;
+            positions[i * 3 + 2] = 8 - Math.random() * 112;
+          }
+          const particleGeometry = new THREE.BufferGeometry();
+          particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+          scene.add(new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: lime, size: 0.035, transparent: true, opacity: 0.7 })));
+
+          const ambient = new THREE.PointLight(0xbfff00, 1.3, 35);
+          ambient.position.set(0, 0, -42);
+          scene.add(ambient);
+
+          resizeHandler = () => {
+            if (!camera || !renderer) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.fov = window.innerWidth < 640 ? 82 : 72;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+          };
+          window.addEventListener("resize", resizeHandler);
+
+          let started = performance.now();
+          const render = (now: number) => {
+            if (disposed) return;
+            const elapsed = (now - started) / 1000;
+            camera.position.x = Math.sin(elapsed * 1.8) * (elapsed < 3.6 ? 0.22 : 0.05);
+            camera.position.y = Math.cos(elapsed * 1.35) * (elapsed < 3.6 ? 0.12 : 0.025);
+            camera.rotation.z = Math.sin(elapsed * 1.25) * (elapsed < 3.6 ? 0.018 : 0.004);
+            renderer.render(scene, camera);
+            frame = requestAnimationFrame(render);
+          };
+          frame = requestAnimationFrame(render);
+
+          if (window.gsap) {
+            timeline = window.gsap.timeline({ onComplete: finish });
+            timeline.to(camera.position, { z: -42, duration: 3.95, ease: "power3.inOut" }, 0);
+            timeline.to(camera.rotation, { x: 0.015, y: -0.02, duration: 3.6, ease: "sine.inOut" }, 0);
+            timeline.to(".urxo-motion-logo", { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.85, ease: "power3.out" }, 3.72);
+            timeline.fromTo(".urxo-motion-subtitle", { opacity: 0, y: 12, letterSpacing: "0.5em" }, { opacity: 0.82, y: 0, letterSpacing: "0.32em", duration: 0.65, ease: "power2.out" }, 4.02);
+            timeline.to(".urxo-motion-intro", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 4.95);
+          } else {
+            fallbackTimer = window.setTimeout(finish, 5200);
+          }
+        } catch {
+          fallbackTimer = window.setTimeout(finish, 5200);
+        }
+      } else {
+        fallbackTimer = window.setTimeout(finish, 5200);
+      }
+    };
+
+    void buildScene();
+    return () => {
+      disposed = true;
+      window.clearTimeout(fallbackTimer);
+      if (timeline) timeline.kill();
+      cancelAnimationFrame(frame);
+      if (resizeHandler) window.removeEventListener("resize", resizeHandler);
+      if (renderer) {
+        renderer.dispose();
+        renderer.domElement.remove();
+      }
+    };
+  }, [visible]);
+
+  const skip = () => {
+    if (closingRef.current) return;
+    closingRef.current = true;
     setClosing(true);
-    window.setTimeout(() => setVisible(false), 600);
+    window.setTimeout(() => setVisible(false), 720);
   };
 
   if (!visible) return null;
 
   return (
-    <div
-      className={"urxo-assembly-intro phase-" + phase + (closing ? " is-closing" : "")}
-      aria-label="Знакомство с URXO"
-      onClick={continueIntro}
-    >
-      <div className="urxo-assembly-noise" aria-hidden="true" />
-      <div className="urxo-assembly-content">
-        <div className="urxo-assembly-kicker">THE MARKET IS YOUR TRAINING GROUND</div>
-        <div className="urxo-feature-grid" aria-label="Возможности URXO">
-          {features.map((feature) => (
-            <article className="urxo-feature-card" key={feature.number}>
-              <div className="urxo-feature-card-inner">
-                <div className="urxo-feature-card-top">
-                  <span className="urxo-feature-icon">{feature.icon}</span>
-                  <span className="urxo-feature-number">{feature.number} / 12</span>
-                </div>
-                <h2>{feature.title}</h2>
-                <p>{feature.description}</p>
-                <span className="urxo-feature-line" />
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="urxo-assembly-prompt" aria-live="polite">Нажми в любое место, чтобы продолжить</div>
-
-        <div className="urxo-assembly-burst" aria-hidden="true">
-          <i /><i /><i /><i /><i /><i /><i /><i /><b />
-        </div>
-
-        <div className="urxo-assembly-finale">
-          <div className="urxo-assembly-brand"><span className="urxo-assembly-logo-shine">URXO</span><span className="urxo-assembly-dot">.</span></div>
-          <a className="urxo-assembly-cta" href="/" onClick={enterTerminal}>
-            <span>Войти в терминал</span>
-            <span className="urxo-assembly-cta-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
+    <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}`} aria-label="URXO Trading Simulator intro">
+      <div className="urxo-motion-vignette" aria-hidden="true" />
+      <div className="urxo-motion-hud" aria-hidden="true">
+        <span>URXO / MARKET ENGINE</span><span>LIVE SIMULATION&nbsp;&nbsp;·&nbsp;&nbsp;01</span>
       </div>
+      <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
+      <div className="urxo-motion-center" aria-hidden="true">
+        <div className="urxo-motion-logo">URXO</div>
+        <div className="urxo-motion-subtitle">TRADING SIMULATOR</div>
+      </div>
+      <div className="urxo-motion-bottom" aria-hidden="true"><span>MARKET DATA STREAM</span><span>PRECISION · SPEED · DISCIPLINE</span></div>
+      <style jsx global>{`
+        .urxo-motion-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#050505;color:#f4f7ef;isolation:isolate;opacity:1;transition:opacity .72s cubic-bezier(.22,1,.36,1)}
+        .urxo-motion-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+        .urxo-motion-intro.is-closing{opacity:0;pointer-events:none}
+        .urxo-motion-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 22%,rgba(0,0,0,.2) 58%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 72%,rgba(0,0,0,.5))}
+        .urxo-motion-hud,.urxo-motion-bottom{position:absolute;z-index:3;left:clamp(18px,4vw,54px);right:clamp(18px,4vw,54px);display:flex;justify-content:space-between;gap:16px;color:rgba(207,229,177,.55);font:10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}
+        .urxo-motion-hud{top:clamp(18px,4vh,36px)}.urxo-motion-bottom{bottom:clamp(18px,4vh,36px);color:rgba(207,229,177,.4)}
+        .urxo-motion-skip{position:absolute;z-index:5;top:clamp(14px,3vh,28px);right:clamp(18px,4vw,54px);display:flex;align-items:center;gap:18px;padding:10px 15px;border:1px solid rgba(191,255,0,.35);border-radius:3px;background:rgba(4,8,2,.52);color:#d8e6c6;font:10px ui-monospace,monospace;letter-spacing:.2em;transition:background .2s,border-color .2s}
+        .urxo-motion-skip:hover{background:rgba(191,255,0,.12);border-color:#bfff00}.urxo-motion-skip span{color:#bfff00;font-size:15px}
+        .urxo-motion-center{position:absolute;z-index:3;left:50%;top:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);pointer-events:none;width:100%}
+        .urxo-motion-logo{opacity:0;transform:scale(.82);filter:blur(14px);color:#f2f5ed;font:600 clamp(68px,13vw,156px)/.9 Inter,Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 0 18px rgba(191,255,0,.38),0 0 64px rgba(191,255,0,.2)}
+        .urxo-motion-logo:after{content:"";display:block;width:72%;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#bfff00,transparent);box-shadow:0 0 18px #bfff00}
+        .urxo-motion-subtitle{opacity:0;margin-top:22px;color:#c9ef8a;font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.32em}
+        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}}
+        @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
+      `}</style>
     </div>
   );
 }
