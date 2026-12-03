@@ -202,6 +202,42 @@ export default function WelcomeOnboarding() {
             scene.add(pane);
           }
 
+          // The URXO wordmark waits at the far end of the tunnel.
+          // It stays fixed in space so the camera visibly approaches it in perspective.
+          const logoCanvas = document.createElement("canvas");
+          logoCanvas.width = 1200;
+          logoCanvas.height = 360;
+          const logoContext = logoCanvas.getContext("2d");
+          if (logoContext) {
+            logoContext.clearRect(0, 0, 1200, 360);
+            logoContext.textAlign = "center";
+            logoContext.textBaseline = "middle";
+            logoContext.font = "700 276px Arial, sans-serif";
+            logoContext.shadowColor = "rgba(191,255,0,.8)";
+            logoContext.shadowBlur = 42;
+            logoContext.fillStyle = "#f4f7ef";
+            logoContext.fillText("URXO", 600, 166);
+            logoContext.shadowBlur = 24;
+            logoContext.fillStyle = "#bfff00";
+            logoContext.fillRect(350, 326, 500, 3);
+          }
+          const logoTexture = new THREE.CanvasTexture(logoCanvas);
+          logoTexture.needsUpdate = true;
+          const distantLogoMaterial = new THREE.MeshBasicMaterial({
+            map: logoTexture,
+            transparent: true,
+            opacity: 1,
+            depthWrite: false,
+            side: THREE.DoubleSide
+          });
+          const distantLogo = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 3.15), distantLogoMaterial);
+          const logoT = 0.985;
+          const logoCenter = centerAt(logoT);
+          const logoFacing = tangentAt(logoT);
+          distantLogo.position.copy(logoCenter);
+          distantLogo.lookAt(logoCenter.clone().sub(logoFacing.multiplyScalar(5)));
+          scene.add(distantLogo);
+
           // Open continuation: no end wall or portal behind the final logo.
           const endGlow = new THREE.PointLight(0xbfff00, 1.8, 34);
           endGlow.position.copy(centerAt(0.84));
@@ -242,6 +278,8 @@ export default function WelcomeOnboarding() {
           const render = () => {
             if (disposed) return;
             const t = Math.max(0, Math.min(1, flightProgress.value));
+            // Hand the distant 3D wordmark off to the crisp foreground lockup at arrival.
+            distantLogoMaterial.opacity = Math.max(0, 1 - Math.max(0, (t - 0.925) / 0.015));
             const now = performance.now();
             camera.position.copy(path.getPointAt(t));
             cameraForward.copy(path.getTangentAt(t)).normalize();
