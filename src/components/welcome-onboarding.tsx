@@ -39,13 +39,8 @@ export default function WelcomeOnboarding() {
   const [visible, setVisible] = useState(true);
   const [closing, setClosing] = useState(false);
   const [finalReady, setFinalReady] = useState(false);
-  const [stage, setStage] = useState(0);
-  const [flying, setFlying] = useState(true);
-  const [textFading, setTextFading] = useState(false);
-  const advanceRef = useRef<() => void>(() => {});
   const closingRef = useRef(false);
-  const flyingRef = useRef(true);
- 
+
   const closeIntro = useCallback((destination?: string) => {
     if (closingRef.current) return;
     closingRef.current = true;
@@ -68,66 +63,29 @@ export default function WelcomeOnboarding() {
     let scene: any;
     let camera: any;
     let frame = 0;
-    let currentStage = 0;
     const flightProgress = { value: 0.025 };
     let flightFrame = 0;
-    let advanceTimer = 0;
     let path: any;
     let resizeHandler: (() => void) | undefined;
-
-    const featureStops = [0.225, 0.475, 0.725, 0.86];
-    const moveToFeature = (index: number) => {
+    const flyToLogo = () => {
       const start = flightProgress.value;
-      const target = featureStops[index];
+      const target = 0.94;
       const startedAt = performance.now();
-      const duration = index === 0 ? 5200 : 4100;
-      setFlying(true);
-      flyingRef.current = true;
-
+      const duration = 10500;
       const tick = (now: number) => {
         if (disposed) return;
         const progress = Math.min(1, (now - startedAt) / duration);
-        const eased = progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        const eased = 1 - Math.pow(1 - progress, 3);
         flightProgress.value = start + (target - start) * eased;
-
-        if (progress < 1) {
-          flightFrame = requestAnimationFrame(tick);
-          return;
-        }
-
-        flightFrame = 0;
-        currentStage = index;
-        setStage(index);
-        setTextFading(false);
-        flyingRef.current = false;
-        setFlying(false);
-        if (index === 3) setFinalReady(true);
+        if (progress < 1) flightFrame = requestAnimationFrame(tick);
+        else { flightFrame = 0; setFinalReady(true); }
       };
-
       flightFrame = requestAnimationFrame(tick);
-    };
-
-    const installAdvanceHandler = () => {
-      advanceRef.current = () => {
-        if (flyingRef.current || currentStage > 3) return;
-        if (currentStage === 3) {
-          closeIntro("/");
-          return;
-        }
-        setTextFading(true);
-        window.clearTimeout(advanceTimer);
-        advanceTimer = window.setTimeout(() => {
-          if (!disposed) moveToFeature(currentStage + 1);
-        }, 420);
-      };
     };
 
     const buildScene = () => {
       // The intro timeline starts immediately. Three.js is an optional visual enhancement.
-      installAdvanceHandler();
-      moveToFeature(0);
+      flyToLogo();
       void loadScript(THREE_CDN, "THREE").then(() => {
         if (disposed || !hostRef.current || !window.THREE) return;
         const THREE = window.THREE;
@@ -288,7 +246,7 @@ export default function WelcomeOnboarding() {
             camera.position.copy(path.getPointAt(t));
             cameraForward.copy(path.getTangentAt(t)).normalize();
             lookTarget.copy(path.getPointAt(Math.min(1, t + 0.014)));
-            if (!flyingRef.current && currentStage === 3) {
+            if (t >= 0.94) {
               const breathe = now * 0.00045;
               camera.position.y += Math.sin(breathe) * 0.008;
             }
@@ -322,7 +280,6 @@ export default function WelcomeOnboarding() {
     return () => {
       disposed = true;
       window.clearTimeout(advanceTimer);
-      advanceRef.current = () => {};
       cancelAnimationFrame(frame);
       cancelAnimationFrame(flightFrame);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
@@ -334,32 +291,18 @@ export default function WelcomeOnboarding() {
   }, [visible, closeIntro]);
 
   const skip = () => closeIntro();
-  const advance = () => advanceRef.current();
 
   if (!visible) return null;
-
   return (
     <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}${finalReady ? " final-ready" : ""}`} aria-label="URXO Trading Simulator intro" style={{ position: "fixed", inset: 0, zIndex: 2147483647, overflow: "hidden", background: "radial-gradient(ellipse at 50% 48%, #101a0a 0%, #080d06 42%, #030403 100%)", color: "#f4f7ef", isolation: "isolate", opacity: closing ? 0 : 1, pointerEvents: closing ? "none" : "auto" }}>
       <div className="urxo-motion-vignette" aria-hidden="true" />
-      <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
-      {!flying && stage < 3 && (
-      <div key={stage} className={`urxo-motion-feature${textFading ? " is-fading" : ""}`}>
-        <div className="urxo-motion-feature-kicker">{["01 / TRADING PRACTICE", "02 / HISTORICAL MARKET", "03 / PERFORMANCE ANALYTICS"][stage]}</div>
-        <div className="urxo-motion-feature-title">{["Торгуй на движении рынка.", "Реальные исторические данные.", "Анализируй каждое решение."][stage]}</div>
-        <div className="urxo-motion-feature-copy">{["Открывай сделки, проверяй точки входа и оттачивай стратегию в безопасной симуляции.", "Изучай поведение EUR/USD, золота и NAS100 на исторических котировках.", "Отслеживай сделки, процент побед и динамику собственного торгового результата."][stage]}</div>
-        {!flying && <div className="urxo-motion-hint">НАЖМИ В ЛЮБОМ МЕСТЕ, ЧТОБЫ ПРОДОЛЖИТЬ</div>}
-      </div>
-      )}
-      <div className={`urxo-motion-center${stage === 3 ? " is-visible" : ""}`}>
+      <div className={`urxo-motion-center${finalReady ? " is-visible" : ""}`}>
         <div className="urxo-motion-logo">URXO</div>
         <div className="urxo-motion-subtitle">TRADING SIMULATOR</div>
-        <div className="urxo-motion-hint urxo-motion-final-hint">ТВОЯ ТОРГОВАЯ СРЕДА ГОТОВА</div>
         <button className="urxo-motion-dashboard" type="button" onClick={() => closeIntro("/")}>
           <span>ОТКРЫТЬ ДАШБОРД</span><span className="urxo-motion-dashboard-arrow">↗</span>
         </button>
       </div>
-      <button className="urxo-motion-hitarea" type="button" onClick={advance} aria-label={stage === 3 ? "Войти в дашборд" : "Перейти к следующей функции"} disabled={flying || stage === 3} />
-
     </div>
   );
 }
