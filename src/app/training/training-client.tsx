@@ -393,10 +393,10 @@ export default function TrainingPage() {
             grid: "rgba(37,58,39,0.075)",
             crosshair: "rgba(37,58,39,0.34)",
             border: "rgba(37,58,39,0.14)",
-            up: "#82b94c",
+            up: "#d2ff24",
             down: "#c5cbc1",
             downWick: "#9ca69a",
-            priceLine: "rgba(119,170,65,0.88)",
+            priceLine: "rgba(166,201,0,0.88)",
           }
         : {
             background: "#0b100b",
