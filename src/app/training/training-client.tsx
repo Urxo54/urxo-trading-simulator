@@ -336,6 +336,7 @@ export default function TrainingPage() {
     }
 
     setCurrentIndex(nextIndex);
+    setCandleCount(visibleCandles.length);
     setLastPrice(lastCandle.close.toFixed(selectedInstrument.decimals));
     setCurrentReplayTime(Number(lastCandle.time));
     setMarks(nextMarks);
