@@ -40,7 +40,7 @@ export default function UrxoPageShell({ active, title, eyebrow = "Рабочее
         <div className="urxo-workspace-nav urxo-workspace-nav-secondary">
           {secondary.map(({label,href,Icon}) => <Link key={href} href={href} title={label} aria-label={label} aria-current={active===href?"page":undefined} className={active===href?"urxo-workspace-navlink is-active":"urxo-workspace-navlink"}><Icon size={18}/></Link>)}
         </div>
-        <div className="urxo-workspace-rail-bottom"><div className="urxo-workspace-avatar">UX</div></div>
+        <div className="urxo-workspace-rail-bottom"><Link href="/profile" className="urxo-workspace-avatar" title="Мой профиль" aria-label="Мой профиль">UX</Link></div>
       </aside>
 
       <section className="urxo-workspace-main">
