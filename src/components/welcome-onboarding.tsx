@@ -53,7 +53,6 @@ export default function WelcomeOnboarding() {
     let timeline: any;
     let flightTween: any;
     let fallbackTimer = 0;
-    let finaleTimer = 0;
     let currentStage = 0;
     let flightProgress = { value: 0.025 };
     let path: any;
@@ -66,8 +65,6 @@ export default function WelcomeOnboarding() {
         // CSS fallback remains animated if a CDN is unavailable.
       }
       if (disposed || !hostRef.current) return;
-      finaleTimer = window.setTimeout(() => { if (!disposed) setFinalReady(true); }, 4300);
-
       const THREE = window.THREE;
       if (THREE) {
         try {
@@ -252,12 +249,16 @@ export default function WelcomeOnboarding() {
             flyTo(currentStage + 1);
           };
           if (window.gsap) flyTo(0);
-          else { setFinalReady(true); setFlying(false); }
+          else { setStage(3); setFinalReady(true); setFlying(false); }
         } catch {
-          // Static finale remains available if WebGL initialization fails.
+          setStage(3);
+          setFinalReady(true);
+          setFlying(false);
         }
       } else {
-        // The visitor can continue from the static fallback screen.
+        setStage(3);
+        setFinalReady(true);
+        setFlying(false);
       }
     };
 
@@ -265,7 +266,6 @@ export default function WelcomeOnboarding() {
     return () => {
       disposed = true;
       window.clearTimeout(fallbackTimer);
-      window.clearTimeout(finaleTimer);
       if (timeline) timeline.kill();
       if (flightTween) flightTween.kill();
       advanceRef.current = () => {};
