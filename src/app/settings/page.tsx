@@ -8,7 +8,7 @@ import { applyTheme } from "@/components/theme-provider";
 type Theme="dark"|"light";
 export default function SettingsPage(){
   const [theme,setTheme]=useState<Theme>("dark");
-  useEffect(()=>{const current=document.documentElement.dataset.theme;setTheme(current==="light"?"light":"dark")},[]);
+  useEffect(()=>{const frame=window.requestAnimationFrame(()=>{const current=document.documentElement.dataset.theme;setTheme(current==="light"?"light":"dark")});return()=>window.cancelAnimationFrame(frame)},[]);
   function choose(value:Theme){applyTheme(value);setTheme(value)}
   return <UrxoPageShell active="/settings" title="Настройки">
     <section className="urxo-settings-intro"><p className="urxo-eyebrow mb-3">Персонализация</p><h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Рабочее пространство под тебя.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">Настрой внешний вид тренажёра. Выбор сохраняется на этом устройстве и применяется ко всем разделам.</p></section>
