@@ -175,13 +175,29 @@ export default function WelcomeOnboarding() {
               new THREE.EdgesGeometry(new THREE.BoxGeometry(28, 18, 22)),
               new THREE.LineBasicMaterial({ color: 0x9bc94b, transparent: true, opacity: 0.62 })
             ));
-            const backWall = new THREE.Mesh(
-              new THREE.PlaneGeometry(27.5, 17.5),
-              new THREE.MeshBasicMaterial({ color: 0x101b08, side: THREE.DoubleSide, transparent: true, opacity: 0.34 })
-            );
-            backWall.position.x = 13.85;
-            backWall.rotation.y = Math.PI / 2;
-            room.add(backWall);
+            // Subtle translucent surfaces make every chamber read as a complete room.
+            const wallMaterial = new THREE.MeshBasicMaterial({
+              color: 0x17220c, side: THREE.DoubleSide, transparent: true, opacity: 0.13,
+              depthWrite: false
+            });
+            const endWallFront = new THREE.Mesh(new THREE.PlaneGeometry(22, 18), wallMaterial);
+            endWallFront.position.x = -13.82;
+            endWallFront.rotation.y = -Math.PI / 2;
+            room.add(endWallFront);
+            const endWallBack = new THREE.Mesh(new THREE.PlaneGeometry(22, 18), wallMaterial);
+            endWallBack.position.x = 13.82;
+            endWallBack.rotation.y = Math.PI / 2;
+            room.add(endWallBack);
+            const sideWallLeft = new THREE.Mesh(new THREE.PlaneGeometry(28, 18), wallMaterial);
+            sideWallLeft.position.z = -10.82;
+            room.add(sideWallLeft);
+            const sideWallRight = new THREE.Mesh(new THREE.PlaneGeometry(28, 18), wallMaterial);
+            sideWallRight.position.z = 10.82;
+            room.add(sideWallRight);
+            const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(28, 22), wallMaterial);
+            ceiling.position.y = 8.82;
+            ceiling.rotation.x = Math.PI / 2;
+            room.add(ceiling);
             const backGlow = new THREE.Mesh(
               new THREE.TorusGeometry(4.2 + index * 0.35, 0.055, 6, 96),
               new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.58 })
@@ -316,23 +332,23 @@ export default function WelcomeOnboarding() {
             } else if (cameraMotionMode === "hold") {
               const sway = now * 0.0006;
               camera.position.copy(activeCameraPath.getPointAt(1));
-              camera.position.addScaledVector(roomAxes[currentStage].up, Math.sin(sway) * 0.035);
+              camera.position.addScaledVector(roomAxes[currentStage].up, Math.sin(sway) * 0.009);
               lookTarget.copy(roomHoldTarget);
-              lookTarget.addScaledVector(roomAxes[currentStage].up, Math.sin(sway * 1.3) * 0.025);
+              lookTarget.addScaledVector(roomAxes[currentStage].up, Math.sin(sway * 1.3) * 0.008);
             } else {
               camera.position.copy(path.getPointAt(t));
               lookTarget.copy(path.getPointAt(Math.min(1, t + 0.012)));
               if (!flyingRef.current && currentStage === 3) {
                 const sway = now * 0.00055;
-                camera.position.x += Math.sin(sway * 0.8) * 0.035;
-                camera.position.y += Math.sin(sway * 1.1) * 0.025;
-                lookTarget.x += Math.sin(sway) * 0.045;
-                lookTarget.y += Math.sin(sway * 1.2) * 0.025;
+                camera.position.x += Math.sin(sway * 0.8) * 0.009;
+                camera.position.y += Math.sin(sway * 1.1) * 0.007;
+                lookTarget.x += Math.sin(sway) * 0.01;
+                lookTarget.y += Math.sin(sway * 1.2) * 0.008;
               }
             }
             camera.up.set(0, 1, 0);
             camera.lookAt(lookTarget);
-            camera.rotation.z = Math.sin(now * 0.00048) * (cameraMotionMode === "hold" || (cameraMotionMode === "tunnel" && currentStage === 3) ? 0.0025 : 0);
+            camera.rotation.z = Math.sin(now * 0.00048) * (cameraMotionMode === "hold" || (cameraMotionMode === "tunnel" && currentStage === 3) ? 0.00065 : 0);
             const breath = 0.5 + 0.5 * Math.sin(performance.now() * 0.00072);
             ambient.intensity = 1.05 + breath * 0.42;
             endGlow.intensity = 1.55 + breath * 1.05;
@@ -346,19 +362,31 @@ export default function WelcomeOnboarding() {
             activeCameraPath = null;
             flightTween = window.gsap.to(flightProgress, { value: target, duration, ease: "power2.inOut", onComplete: done });
           };
-          const enterRoom = (index: number) => {
-            const curve: any = roomPaths[index];
-            activeCameraPath = curve;
-            curve.progress = 0;
+          const approachRoom = (index: number, startT: number) => {
+            // One continuous curve: tunnel travel flows directly into the side-room entrance.
+            const points: any[] = [];
+            const entryT = roomEntryT[index];
+            for (let step = 0; step <= 12; step++) {
+              const t = startT + (entryT - startT) * (step / 12);
+              points.push(centerAt(t));
+            }
+            const roomCurve: any = roomPaths[index];
+            for (let step = 1; step <= 18; step++) points.push(roomCurve.getPointAt(step / 18));
+            const approachCurve: any = new THREE.CatmullRomCurve3(points, false, "catmullrom", 0.35);
+            approachCurve.progress = 0;
+            activeCameraPath = approachCurve;
             cameraMotionMode = "enter";
-            flightTween = window.gsap.to(curve, { progress: 1, duration: 2.15, ease: "power2.inOut", onComplete: () => {
-              currentStage = index;
-              roomHoldTarget = curve.getPointAt(1).clone().addScaledVector(curve.getTangentAt(1), 6);
-              setStage(index);
-              cameraMotionMode = "hold";
-              flyingRef.current = false;
-              setFlying(false);
-            }});
+            flightTween = window.gsap.to(approachCurve, {
+              progress: 1, duration: 4.1, ease: "none",
+              onComplete: () => {
+                currentStage = index;
+                roomHoldTarget = approachCurve.getPointAt(1).clone().addScaledVector(roomAxes[index].tangent, 6);
+                setStage(index);
+                cameraMotionMode = "hold";
+                flyingRef.current = false;
+                setFlying(false);
+              }
+            });
           };
           const arriveAtLogo = () => moveAlongTunnel(0.86, 3.2, () => {
             currentStage = 3; setStage(3); setFinalReady(true); flyingRef.current = false; setFlying(false);
@@ -375,17 +403,17 @@ export default function WelcomeOnboarding() {
             roomTurnFrom = entryCurve.getTangentAt(1).normalize();
             roomTurnAxis = axes.up.clone();
             roomTurnProgress.value = 0;
-            flightTween = window.gsap.to(roomTurnProgress, { value: 1, duration: 0.82, ease: "power2.inOut", onComplete: () => {
+            flightTween = window.gsap.to(roomTurnProgress, { value: 1, duration: 1.15, ease: "power1.inOut", onComplete: () => {
               activeCameraPath = exitCurve;
               exitCurve.progress = 0;
               cameraMotionMode = "exit";
-              flightTween = window.gsap.to(exitCurve, { progress: 1, duration: 2.05, ease: "power2.inOut", onComplete: () => {
+              flightTween = window.gsap.to(exitCurve, { progress: 1, duration: 2.65, ease: "power1.inOut", onComplete: () => {
                 activeCameraPath = null;
                 cameraMotionMode = "tunnel";
                 flightProgress.value = Math.min(0.995, roomStops[oldStage] + 0.05);
                 roomHoldTarget = null;
                 const next = oldStage + 1;
-                if (next < 3) moveAlongTunnel(roomEntryT[next], 2.1, () => enterRoom(next));
+                if (next < 3) approachRoom(next, Math.min(0.995, roomStops[oldStage] + 0.05));
                 else arriveAtLogo();
               }});
             }});
@@ -400,7 +428,7 @@ export default function WelcomeOnboarding() {
               setTextFading(false); leaveRoomAndContinue();
             }, 520);
           };
-          if (window.gsap) { setFlying(true); moveAlongTunnel(roomEntryT[0], 2.0, () => enterRoom(0)); }
+          if (window.gsap) { setFlying(true); approachRoom(0, 0.025); }
           else { setStage(3); setFinalReady(true); setFlying(false); }
         } catch {
           setStage(3);
