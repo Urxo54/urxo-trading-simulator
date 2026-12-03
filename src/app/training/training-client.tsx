@@ -1275,6 +1275,11 @@ export default function TrainingPage() {
             <h2 className="mt-1 text-xl font-semibold">{reviewMode ? "Разбор завершённой сделки" : selectedInstrument.label}</h2>
           </div>
 
+
+        </div>
+
+        <aside className="training-sidebar">
+          <section className="training-timeframe urxo-panel p-3 mb-3"><p className="urxo-eyebrow mb-2">Таймфрейм</p>
           <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#111111] p-1">
             {(["MN1", "W1", "D1", "H4", "H1"] as Timeframe[]).map((tf) => (
               <button key={tf} onClick={() => setTimeframe(tf)} className={`rounded-lg px-5 py-2 text-xs font-semibold transition ${timeframe === tf ? "bg-white text-black" : "text-zinc-500 hover:text-white"}`}>
@@ -1282,9 +1287,7 @@ export default function TrainingPage() {
               </button>
             ))}
           </div>
-        </div>
-
-        <aside className="training-sidebar">
+          </section>
           <section className="training-tools-panel urxo-panel p-4">
             <div className="mb-3"><p className="urxo-eyebrow">Рабочие инструменты</p><h3 className="mt-1 text-sm font-semibold">Действия на графике</h3></div>
             {!reviewMode && <div className="training-tools-grid">
