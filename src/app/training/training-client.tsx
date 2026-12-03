@@ -388,26 +388,26 @@ export default function TrainingPage() {
       const light = document.documentElement.dataset.theme === "light";
       return light
         ? {
-            background: "#ffffff",
-            text: "#68766d",
-            grid: "rgba(32,52,39,0.075)",
-            crosshair: "rgba(32,52,39,0.38)",
-            border: "rgba(37,65,44,0.16)",
-            up: "#9bcf54",
-            down: "#e56d65",
-            downWick: "#d85d55",
-            priceLine: "rgba(132,177,76,0.82)",
+            background: "#fbfcfa",
+            text: "#687568",
+            grid: "rgba(37,58,39,0.075)",
+            crosshair: "rgba(37,58,39,0.34)",
+            border: "rgba(37,58,39,0.14)",
+            up: "#82b94c",
+            down: "#c5cbc1",
+            downWick: "#9ca69a",
+            priceLine: "rgba(119,170,65,0.88)",
           }
         : {
-            background: "#101510",
-            text: "#929d90",
-            grid: "rgba(220,240,215,0.055)",
-            crosshair: "rgba(220,240,215,0.32)",
-            border: "rgba(220,240,215,0.13)",
-            up: "#b8f28b",
-            down: "#050705",
-            downWick: "#65705f",
-            priceLine: "rgba(184,242,139,0.72)",
+            background: "#0b100b",
+            text: "#9aa493",
+            grid: "rgba(220,240,215,0.065)",
+            crosshair: "rgba(220,240,215,0.34)",
+            border: "rgba(220,240,215,0.14)",
+            up: "#d2ff24",
+            down: "#c5cbc1",
+            downWick: "#8e9988",
+            priceLine: "rgba(210,255,36,0.78)",
           };
     };
     const palette = getChartPalette();
