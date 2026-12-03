@@ -1,10 +1,9 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { readPointsAccount, type PointsAccount, type TradeHistoryItem } from "@/lib/points-account";
+import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
 
 import {
   Activity,
@@ -66,7 +65,6 @@ function formatBytes(bytes: number) {
 }
 
 export default function Home() {
-  const router = useRouter();
   const [importing, setImporting] = useState(false);
   const [importStatus, setImportStatus] = useState("Ready to import 2024–2025 historical data.");
   const [importProgress, setImportProgress] = useState(0);
@@ -89,21 +87,6 @@ export default function Home() {
 
   const wins = account.trades.filter((trade) => trade.result === "take-profit").length;
   const winRate = account.trades.length ? Math.round((wins / account.trades.length) * 100) : 0;
-  const equityPoints = useMemo(() => [...account.trades].reverse().map((trade) => trade.balanceAfter), [account.trades]);
-
-  function openTradeReview(trade: TradeHistoryItem) {
-    const snapshot = {
-      instrument: trade.instrument,
-      timeframe: trade.timeframe,
-      sessionTime: trade.sessionTime,
-      currentReplayTime: trade.closeTime,
-      marks: trade.marks,
-      tradeResult: trade.result,
-    };
-    window.sessionStorage.setItem("urxo-trade-review", JSON.stringify(snapshot));
-    router.push("/training?mode=review");
-  }
-
   useEffect(() => {
     let active = true;
 
