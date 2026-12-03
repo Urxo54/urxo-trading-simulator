@@ -117,6 +117,34 @@ export default function WelcomeOnboarding() {
             scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), railMaterial));
           }
 
+          // Three expanded spatial chambers branch out from the curved transit tunnel.
+          const roomStops = [0.255, 0.505, 0.755];
+          const roomShellMaterial = new THREE.MeshBasicMaterial({
+            color: 0x263713, side: THREE.BackSide, wireframe: true, transparent: true, opacity: 0.19
+          });
+          const roomRimMaterial = new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.42 });
+          roomStops.forEach((t, index) => {
+            const roomCenter = centerAt(t);
+            const tangent = tangentAt(t);
+            const chamber = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 19, 40, 1, true), roomShellMaterial);
+            chamber.position.copy(roomCenter);
+            chamber.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+            scene.add(chamber);
+            [-9.2, 9.2].forEach((offset, rimIndex) => {
+              const rim = new THREE.Mesh(new THREE.TorusGeometry(10.35, 0.045, 5, 96), roomRimMaterial);
+              rim.position.copy(roomCenter).addScaledVector(tangent, offset);
+              rim.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangent);
+              scene.add(rim);
+            });
+            const core = new THREE.Mesh(
+              new THREE.TorusGeometry(2.2 + index * 0.25, 0.018, 4, 80),
+              new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.22 })
+            );
+            core.position.copy(roomCenter).addScaledVector(tangent, -3.2);
+            core.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangent);
+            scene.add(core);
+          });
+
           const candleGroup = new THREE.Group();
           const wickMat = new THREE.MeshBasicMaterial({ color: 0xcaff65, transparent: true, opacity: 0.72 });
           const upMat = new THREE.MeshBasicMaterial({ color: 0xbfff00, emissive: 0x354d00 });
@@ -185,6 +213,27 @@ export default function WelcomeOnboarding() {
             scene.add(pane);
           }
 
+          // A visible terminal bulkhead and luminous portal make the tunnel's end readable.
+          const endCenter = centerAt(1);
+          const endTangent = tangentAt(1);
+          const endCap = new THREE.Mesh(
+            new THREE.CircleGeometry(5.98, 96),
+            new THREE.MeshBasicMaterial({ color: 0x091006, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+          );
+          endCap.position.copy(endCenter);
+          endCap.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), endTangent);
+          scene.add(endCap);
+          const endPortal = new THREE.Mesh(
+            new THREE.TorusGeometry(5.82, 0.085, 8, 128),
+            new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.78 })
+          );
+          endPortal.position.copy(endCenter).addScaledVector(endTangent, -0.12);
+          endPortal.quaternion.copy(endCap.quaternion);
+          scene.add(endPortal);
+          const endGlow = new THREE.PointLight(0xbfff00, 2.2, 30);
+          endGlow.position.copy(endCenter).addScaledVector(endTangent, -4);
+          scene.add(endGlow);
+
           const particleCount = 1100;
           const positions = new Float32Array(particleCount * 3);
           for (let i = 0; i < particleCount; i++) {
@@ -221,6 +270,9 @@ export default function WelcomeOnboarding() {
             lookTarget.copy(path.getPointAt(Math.min(1, t + 0.012)));
             camera.up.set(0, 1, 0);
             camera.lookAt(lookTarget);
+            const breath = 0.5 + 0.5 * Math.sin(performance.now() * 0.00072);
+            ambient.intensity = 1.05 + breath * 0.42;
+            endGlow.intensity = 1.55 + breath * 1.05;
             renderer.render(scene, camera);
             frame = requestAnimationFrame(render);
           };
@@ -319,13 +371,13 @@ export default function WelcomeOnboarding() {
         .urxo-motion-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#050505;color:#f4f7ef;isolation:isolate;opacity:1;transition:opacity .72s cubic-bezier(.22,1,.36,1)}
         .urxo-motion-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
         .urxo-motion-intro.is-closing{opacity:0;pointer-events:none}
-        .urxo-motion-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 22%,rgba(0,0,0,.2) 58%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 72%,rgba(0,0,0,.5))}
+        .urxo-motion-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(112,153,30,.055) 0%,transparent 36%,rgba(0,0,0,.22) 62%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 72%,rgba(0,0,0,.5));animation:urxo-bg-breathe 5.8s ease-in-out infinite alternate}@keyframes urxo-bg-breathe{0%{opacity:.68;transform:scale(1)}100%{opacity:1;transform:scale(1.055)}}
         .urxo-motion-hud,.urxo-motion-bottom{position:absolute;z-index:3;left:clamp(18px,4vw,54px);right:clamp(18px,4vw,54px);display:flex;justify-content:space-between;gap:16px;color:rgba(207,229,177,.55);font:10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}
         .urxo-motion-hud{top:clamp(18px,4vh,36px);padding-right:112px}.urxo-motion-bottom{bottom:clamp(18px,4vh,36px);color:rgba(207,229,177,.4)}
         .urxo-motion-skip{position:absolute;z-index:5;top:clamp(14px,3vh,28px);right:clamp(18px,4vw,54px);display:flex;align-items:center;gap:18px;padding:10px 15px;border:1px solid rgba(191,255,0,.35);border-radius:3px;background:rgba(4,8,2,.52);color:#d8e6c6;font:10px ui-monospace,monospace;letter-spacing:.2em;transition:background .2s,border-color .2s}
         .urxo-motion-skip:hover{background:rgba(191,255,0,.12);border-color:#bfff00}.urxo-motion-skip span{color:#bfff00;font-size:15px}
         .urxo-motion-center{position:absolute;z-index:3;left:50%;top:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);pointer-events:none;width:100%;opacity:0;transition:opacity .9s ease}.urxo-motion-center.is-visible{opacity:1}
-        .urxo-motion-feature{position:absolute;z-index:4;left:clamp(22px,9vw,140px);bottom:clamp(76px,15vh,150px);width:min(560px,calc(100% - 44px));pointer-events:none;animation:urxo-feature-in .8s cubic-bezier(.16,1,.3,1) both}.urxo-motion-feature.is-hidden{opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}.urxo-motion-feature-kicker{color:#bfff00;font:10px ui-monospace,monospace;letter-spacing:.24em;margin-bottom:16px}.urxo-motion-feature-title{font:600 clamp(28px,4.4vw,54px)/1.02 Inter,Arial,sans-serif;letter-spacing:-.055em;color:#f4f7ef;text-shadow:0 2px 30px #000}.urxo-motion-feature-copy{max-width:470px;margin-top:14px;color:rgba(230,239,218,.72);font:14px/1.7 Inter,Arial,sans-serif}.urxo-motion-next{pointer-events:auto;display:flex;align-items:center;gap:24px;margin-top:25px;padding:13px 17px;border:1px solid rgba(191,255,0,.5);background:rgba(5,10,3,.72);color:#eaffca;font:10px ui-monospace,monospace;letter-spacing:.16em}.urxo-motion-next span{color:#bfff00;font-size:16px}.urxo-motion-next:disabled{opacity:.55}.urxo-motion-hint{margin-top:12px;color:rgba(207,229,177,.42);font:9px ui-monospace,monospace;letter-spacing:.15em}.urxo-motion-hitarea{position:absolute;z-index:2;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer}.urxo-motion-hitarea:disabled{cursor:default}@keyframes urxo-feature-in{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+        .urxo-motion-feature{position:absolute;z-index:4;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(720px,calc(100% - 44px));padding:clamp(22px,4vw,48px);text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:urxo-feature-in .8s cubic-bezier(.16,1,.3,1) both;background:radial-gradient(ellipse at center,rgba(4,9,2,.52),rgba(4,9,2,.12) 68%,transparent 100%);}.urxo-motion-feature.is-hidden{opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}.urxo-motion-feature-kicker{color:#bfff00;font:10px ui-monospace,monospace;letter-spacing:.24em;margin-bottom:16px}.urxo-motion-feature-title{font:600 clamp(28px,4.4vw,54px)/1.02 Inter,Arial,sans-serif;letter-spacing:-.055em;color:#f4f7ef;text-shadow:0 2px 30px #000}.urxo-motion-feature-copy{max-width:540px;margin:14px auto 0;color:rgba(230,239,218,.72);font:14px/1.7 Inter,Arial,sans-serif}.urxo-motion-next{pointer-events:auto;display:flex;align-items:center;gap:24px;margin:25px auto 0;padding:13px 17px;border:1px solid rgba(191,255,0,.5);background:rgba(5,10,3,.72);color:#eaffca;font:10px ui-monospace,monospace;letter-spacing:.16em}.urxo-motion-next span{color:#bfff00;font-size:16px}.urxo-motion-next:disabled{opacity:.55}.urxo-motion-hint{margin:12px auto 0;color:rgba(207,229,177,.42);font:9px ui-monospace,monospace;letter-spacing:.15em}.urxo-motion-hitarea{position:absolute;z-index:2;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer}.urxo-motion-hitarea:disabled{cursor:default}@keyframes urxo-feature-in{from{opacity:0;transform:translate(-50%,-46%);filter:blur(8px)}to{opacity:1;transform:translate(-50%,-50%);filter:blur(0)}}
         .urxo-motion-feature button{position:relative;z-index:6}
         .urxo-motion-logo{opacity:0;transform:scale(.82);filter:blur(14px);transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease;color:#f2f5ed;font:600 clamp(68px,13vw,156px)/.9 Inter,Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 0 18px rgba(191,255,0,.38),0 0 64px rgba(191,255,0,.2)}
         .urxo-motion-logo:after{content:"";display:block;width:72%;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#bfff00,transparent);box-shadow:0 0 18px #bfff00}
@@ -336,7 +388,7 @@ export default function WelcomeOnboarding() {
         .urxo-motion-center.is-visible .urxo-motion-logo{opacity:1;transform:scale(1);filter:blur(0)}
         .urxo-motion-center.is-visible .urxo-motion-subtitle{opacity:.82}
         .urxo-motion-center.is-visible .urxo-motion-dashboard{opacity:1;transform:translateY(0) scale(1)}
-        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{bottom:clamp(68px,12vh,110px)}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
+        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{width:calc(100% - 28px);padding:18px 12px}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
         @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
       `}</style>
     </div>
