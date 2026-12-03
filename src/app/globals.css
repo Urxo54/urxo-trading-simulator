@@ -1838,3 +1838,46 @@ html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-300,
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-400 { color:#58685d!important; }
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/10,
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto [class~="border-white/[0.08]"] { border-color:rgba(31,53,37,.13)!important; }
+
+
+/* Training terminal: finish the dashboard palette across the chart workspace. */
+.urxo-shell { --training-bg:#080b08; --training-panel:#0d120d; --training-border:rgba(226,237,211,.12); --training-muted:#879181; --training-text:#eef2e8; }
+.urxo-shell .urxo-topbar { border-bottom:1px solid var(--training-border); }
+.urxo-shell .urxo-topbar+.mx-auto { color:var(--training-text); }
+.urxo-shell .urxo-topbar+.mx-auto [class~="bg-[#111111]"],
+.urxo-shell .urxo-topbar+.mx-auto [class~="bg-[#151515]"] { background:var(--training-panel);border-color:var(--training-border); }
+.urxo-shell .urxo-topbar+.mx-auto [class~="bg-[#080808]"] { background:#0b100b; }
+.urxo-shell .urxo-topbar+.mx-auto .text-zinc-500,
+.urxo-shell .urxo-topbar+.mx-auto .text-zinc-600 { color:var(--training-muted); }
+.urxo-shell .urxo-topbar+.mx-auto .text-zinc-300,
+.urxo-shell .urxo-topbar+.mx-auto .text-zinc-400 { color:#b5c0ae; }
+.urxo-shell .urxo-topbar+.mx-auto .text-white { color:var(--training-text); }
+.urxo-shell .urxo-topbar+.mx-auto .border-white\/10,
+.urxo-shell .urxo-topbar+.mx-auto .border-white\/15,
+.urxo-shell .urxo-topbar+.mx-auto .border-white\/20 { border-color:var(--training-border); }
+.urxo-shell .urxo-topbar+.mx-auto button.bg-white { background:#d2ff24;color:#172008; }
+.urxo-shell .urxo-topbar+.mx-auto button.bg-white:hover { background:#e0ff68; }
+.urxo-shell .urxo-topbar+.mx-auto button:not(:disabled):hover { border-color:rgba(210,255,36,.32); }
+.urxo-shell .urxo-topbar+.mx-auto input { background:#080d08;color:#eef2e8;border-color:var(--training-border); }
+.urxo-shell .urxo-topbar+.mx-auto section { border-color:var(--training-border); }
+.urxo-shell .urxo-topbar+.mx-auto [class~="bg-white/70"] { background:#d2ff24; }
+
+/* Light theme: no black chart surround or white-on-white controls. */
+html[data-theme="light"] .urxo-shell { --training-bg:#f2f5ef;--training-panel:#fff;--training-border:rgba(39,59,39,.14);--training-muted:#788477;--training-text:#253328; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto { color:#253328; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto [class~="bg-[#111111]"],
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto [class~="bg-[#151515]"],
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto [class~="bg-[#080808]"] { background:#fff;border-color:var(--training-border); }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-white { color:#253328!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-300,
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-400 { color:#59685a!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-500 { color:#748174!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-600 { color:#879287!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/10,
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/15,
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/20 { border-color:var(--training-border)!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto button.bg-white { background:#b9dc91!important;color:#26371e!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto button.bg-white:hover { background:#a9d27b!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto button:not(:disabled):hover { border-color:rgba(108,157,72,.34); }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto input { background:#fff;color:#253328;border-color:var(--training-border); }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto [class~="bg-white/70"] { background:#8ebc5d; }
