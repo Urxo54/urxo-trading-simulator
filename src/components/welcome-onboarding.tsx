@@ -71,7 +71,7 @@ export default function WelcomeOnboarding() {
       const start = flightProgress.value;
       const target = 0.94;
       const startedAt = performance.now();
-      const duration = 10500;
+      const duration = 7600;
       const tick = (now: number) => {
         if (disposed) return;
         const progress = Math.min(1, (now - startedAt) / duration);
@@ -126,9 +126,9 @@ export default function WelcomeOnboarding() {
           };
 
           const railMaterial = new THREE.LineBasicMaterial({ color: 0x9dce30, transparent: true, opacity: 0.24 });
-          for (let i = 0; i < 16; i++) {
+          for (let i = 0; i < 12; i++) {
             const points = [];
-            for (let step = 0; step <= 160; step++) points.push(radialAt(step / 160, (i / 16) * Math.PI * 2, 5.95));
+            for (let step = 0; step <= 160; step++) points.push(radialAt(step / 160, (i / 12) * Math.PI * 2, 5.95));
             scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), railMaterial));
           }
 
@@ -138,7 +138,7 @@ export default function WelcomeOnboarding() {
           const wickMat = new THREE.MeshBasicMaterial({ color: 0xcaff65, transparent: true, opacity: 0.72 });
           const upMat = new THREE.MeshBasicMaterial({ color: 0xbfff00, emissive: 0x354d00 });
           const downMat = new THREE.MeshBasicMaterial({ color: 0xc9d2bd, transparent: true, opacity: 0.68 });
-          for (let i = 0; i < 360; i++) {
+          for (let i = 0; i < 240; i++) {
             const angle = Math.random() * Math.PI * 2;
             const t = 0.025 + Math.random() * 0.94;
             const position = radialAt(t, angle, 5.55 + Math.random() * 0.08);
@@ -155,9 +155,9 @@ export default function WelcomeOnboarding() {
           scene.add(candleGroup);
 
           // Multiple glowing price traces wrap around the tunnel walls.
-          for (let trace = 0; trace < 18; trace++) {
+          for (let trace = 0; trace < 12; trace++) {
             const points = [];
-            const baseAngle = (trace / 18) * Math.PI * 2;
+            const baseAngle = (trace / 12) * Math.PI * 2;
             for (let step = 0; step <= 150; step++) {
               const progress = step / 150;
               const angle = baseAngle + Math.sin(progress * 18 + trace) * 0.12;
@@ -169,7 +169,7 @@ export default function WelcomeOnboarding() {
           }
 
           // Floating data panes with procedurally drawn market traces.
-          for (let p = 0; p < 28; p++) {
+          for (let p = 0; p < 18; p++) {
             const canvas = document.createElement("canvas");
             canvas.width = 512; canvas.height = 256;
             const ctx = canvas.getContext("2d");
@@ -195,9 +195,9 @@ export default function WelcomeOnboarding() {
               new THREE.PlaneGeometry(3.1, 1.55),
               new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
             );
-            const angle = (p / 28) * Math.PI * 2 + (Math.floor(p / 7) % 2) * 0.12;
+            const angle = (p / 18) * Math.PI * 2 + (Math.floor(p / 7) % 2) * 0.12;
             const radius = 5.42;
-            pane.position.copy(radialAt(0.035 + (p / 28) * 0.92, angle, radius));
+            pane.position.copy(radialAt(0.035 + (p / 18) * 0.92, angle, radius));
             pane.lookAt(centerAt(0.035 + (p / 28) * 0.92));
             scene.add(pane);
           }
@@ -207,7 +207,7 @@ export default function WelcomeOnboarding() {
           endGlow.position.copy(centerAt(0.84));
           scene.add(endGlow);
 
-          const particleCount = 1100;
+          const particleCount = 760;
           const positions = new Float32Array(particleCount * 3);
           for (let i = 0; i < particleCount; i++) {
             const a = Math.random() * Math.PI * 2;
