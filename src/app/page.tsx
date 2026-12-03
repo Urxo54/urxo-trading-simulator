@@ -7,7 +7,7 @@ import UrxoHeaderTools from "@/components/urxo-header-tools";
 import {
   Activity, AlertCircle, BarChart3, CandlestickChart, ChevronDown,
   ChevronRight, CircleHelp, Clock3, Database, Home as HomeIcon, LoaderCircle,
-  Play, Settings, ShieldCheck, TrendingUp, Upload, Wallet, Search, Bell,
+  Play, Settings, ShieldCheck, TrendingUp, Upload, Wallet,
 } from "lucide-react";
 
 const menu = [
