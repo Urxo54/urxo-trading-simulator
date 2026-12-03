@@ -26,7 +26,7 @@ export default function ProfilePage() {
 
   function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next = draft.trim().replace(/\\s+/g, " ").slice(0, 32);
+    const next = draft.trim().replace(/\s+/g, " ").slice(0, 32);
     if (!next) return;
     try { localStorage.setItem("urxo-profile-name", next); } catch { return; }
     setName(next);
@@ -35,7 +35,7 @@ export default function ProfilePage() {
     window.dispatchEvent(new Event("urxo-profile-updated"));
   }
 
-  const initials = name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("") || "U";
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("") || "U";
 
   return <UrxoPageShell active="/profile" title="Мой профиль" eyebrow="Аккаунт и персональные данные">
     <section className="urxo-panel max-w-4xl p-6 md:p-8">
