@@ -165,7 +165,7 @@ export default function Home() {
             <span className="urxo-brand-dot"><CandlestickChart size={19} /></span>
             <span>URXO <small>TRADING</small></span>
           </div>
-          <div className="urxo-search"><UrxoHeaderTools balance={account.balance} /></div>
+          <div className="flex items-center"><UrxoHeaderTools balance={account.balance} /></div>
           <div className="urxo-header-actions">
             <span className="urxo-market-status"><i />Симулятор активен</span>
           </div>
