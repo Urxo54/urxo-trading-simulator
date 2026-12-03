@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BarChart3, CandlestickChart, CircleHelp, Clock3, Database, LayoutDashboard, Settings, ShieldCheck, ChevronDown, Bell } from "lucide-react";
 import { readPointsAccount } from "@/lib/points-account";
+import UrxoHeaderTools from "@/components/urxo-header-tools";
 
 const navigation = [
   { label: "Обзор", href: "/", Icon: LayoutDashboard },
@@ -48,8 +49,7 @@ export default function UrxoPageShell({ active, title, eyebrow = "Рабочее
           <div className="urxo-workspace-breadcrumb"><span>РАБОЧЕЕ ПРОСТРАНСТВО</span><b>/</b>{eyebrow}</div>
           <div className="urxo-workspace-actions">
             <span className="urxo-workspace-balance">БАЛАНС · {balance.toLocaleString("ru-RU")} ОЧКОВ</span>
-            <button type="button" className="urxo-workspace-icon" aria-label="Уведомления"><Bell size={17}/></button>
-            <div className="urxo-workspace-user"><div className="urxo-workspace-avatar">UX</div><div><b>Мой аккаунт</b><small>Демо-счёт</small></div><ChevronDown size={14}/></div>
+            <UrxoHeaderTools balance={balance} />
           </div>
         </header>
 
