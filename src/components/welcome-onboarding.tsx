@@ -38,6 +38,9 @@ export default function WelcomeOnboarding() {
   const [visible, setVisible] = useState(true);
   const [closing, setClosing] = useState(false);
   const [finalReady, setFinalReady] = useState(false);
+  const [stage, setStage] = useState(0);
+  const [flying, setFlying] = useState(true);
+  const advanceRef = useRef<() => void>(() => {});
   const closingRef = useRef(false);
 
   useEffect(() => {
@@ -48,8 +51,12 @@ export default function WelcomeOnboarding() {
     let camera: any;
     let frame = 0;
     let timeline: any;
+    let flightTween: any;
     let fallbackTimer = 0;
     let finaleTimer = 0;
+    let currentStage = 0;
+    let flightProgress = { value: 0.025 };
+    let path: any;
     let resizeHandler: (() => void) | undefined;
 
     const buildScene = async () => {
@@ -76,27 +83,40 @@ export default function WelcomeOnboarding() {
           hostRef.current.appendChild(renderer.domElement);
 
           const lime = new THREE.Color(0xbfff00);
+          // A long spline tunnel: the camera follows the same centerline as the environment.
+          path = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0, 10), new THREE.Vector3(-1.7, 0.35, -22),
+            new THREE.Vector3(-2.8, 0.8, -48), new THREE.Vector3(1.9, 0.2, -76),
+            new THREE.Vector3(2.7, -0.55, -104), new THREE.Vector3(-2.1, -0.2, -132),
+            new THREE.Vector3(-1.3, 0.65, -160), new THREE.Vector3(0, 0, -190)
+          ], false, "catmullrom", 0.45);
           const tunnel = new THREE.Mesh(
-            new THREE.CylinderGeometry(6.15, 6.15, 112, 28, 1, true),
+            new THREE.TubeGeometry(path, 320, 6.15, 28, false),
             new THREE.MeshBasicMaterial({ color: 0x18240b, side: THREE.BackSide, wireframe: true, transparent: true, opacity: 0.24 })
           );
-          tunnel.rotation.x = Math.PI / 2;
-          tunnel.position.z = -46;
           scene.add(tunnel);
+          const centerAt = (t: number) => path.getPointAt(Math.max(0, Math.min(1, t)));
+          const tangentAt = (t: number) => path.getTangentAt(Math.max(0, Math.min(1, t))).normalize();
+          const radialAt = (t: number, angle: number, radius: number) => {
+            const tangent = tangentAt(t);
+            const reference = Math.abs(tangent.y) > 0.92 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+            const side = new THREE.Vector3().crossVectors(tangent, reference).normalize();
+            const up = new THREE.Vector3().crossVectors(side, tangent).normalize();
+            return centerAt(t).addScaledVector(side, Math.cos(angle) * radius).addScaledVector(up, Math.sin(angle) * radius);
+          };
 
           const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x8fbf24, transparent: true, opacity: 0.22 });
-          for (let z = 5; z > -108; z -= 4.5) {
+          for (let t = 0.015; t < 0.995; t += 0.018) {
             const ring = new THREE.Mesh(new THREE.TorusGeometry(5.95, 0.012, 4, 72), ringMaterial);
-            ring.position.z = z;
+            ring.position.copy(centerAt(t));
+            ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangentAt(t));
             scene.add(ring);
           }
 
           const railMaterial = new THREE.LineBasicMaterial({ color: 0x9dce30, transparent: true, opacity: 0.24 });
           for (let i = 0; i < 16; i++) {
-            const a = (i / 16) * Math.PI * 2;
-            const x = Math.cos(a) * 5.95;
-            const y = Math.sin(a) * 5.95;
-            const points = [new THREE.Vector3(x, y, 10), new THREE.Vector3(x, y, -105)];
+            const points = [];
+            for (let step = 0; step <= 160; step++) points.push(radialAt(step / 160, (i / 16) * Math.PI * 2, 5.95));
             scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), railMaterial));
           }
 
@@ -106,18 +126,16 @@ export default function WelcomeOnboarding() {
           const downMat = new THREE.MeshBasicMaterial({ color: 0xc9d2bd, transparent: true, opacity: 0.68 });
           for (let i = 0; i < 360; i++) {
             const angle = Math.random() * Math.PI * 2;
-            const z = 4 - Math.random() * 105;
-            const radius = 5.55 + Math.random() * 0.08;
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
+            const t = 0.025 + Math.random() * 0.94;
+            const position = radialAt(t, angle, 5.55 + Math.random() * 0.08);
             const h = 0.22 + Math.random() * 0.95;
             const wick = new THREE.Mesh(new THREE.BoxGeometry(0.025, h * 1.85, 0.035), wickMat);
-            wick.position.set(x, y, z);
-            wick.lookAt(x * 1.5, y * 1.5, z);
+            wick.position.copy(position);
+            wick.lookAt(position.x * 1.5, position.y * 1.5, position.z);
             candleGroup.add(wick);
             const body = new THREE.Mesh(new THREE.BoxGeometry(0.13, h, 0.075), Math.random() > 0.42 ? upMat : downMat);
-            body.position.set(x, y, z + (Math.random() - 0.5) * 0.06);
-            body.lookAt(x * 1.5, y * 1.5, z);
+            body.position.copy(position).add(new THREE.Vector3(0, 0, (Math.random() - 0.5) * 0.06));
+            body.lookAt(position.x * 1.5, position.y * 1.5, position.z);
             candleGroup.add(body);
           }
           scene.add(candleGroup);
@@ -128,10 +146,9 @@ export default function WelcomeOnboarding() {
             const baseAngle = (trace / 18) * Math.PI * 2;
             for (let step = 0; step <= 150; step++) {
               const progress = step / 150;
-              const z = 5 - progress * 112;
               const angle = baseAngle + Math.sin(progress * 18 + trace) * 0.12;
               const radius = 5.78 + Math.sin(progress * 31 + trace * 0.8) * 0.16 + Math.sin(progress * 9 + trace) * 0.1;
-              points.push(new THREE.Vector3(Math.cos(angle) * radius, Math.sin(angle) * radius, z));
+              points.push(radialAt(progress, angle, radius));
             }
             const traceMaterial = new THREE.LineBasicMaterial({ color: trace % 3 === 0 ? 0xbfff00 : 0x739b2b, transparent: true, opacity: trace % 3 === 0 ? 0.72 : 0.34 });
             scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), traceMaterial));
@@ -166,8 +183,8 @@ export default function WelcomeOnboarding() {
             );
             const angle = (p / 28) * Math.PI * 2 + (Math.floor(p / 7) % 2) * 0.12;
             const radius = 5.42;
-            pane.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 2 - p * 3.85);
-            pane.lookAt(0, 0, pane.position.z - 1);
+            pane.position.copy(radialAt(0.035 + (p / 28) * 0.92, angle, radius));
+            pane.lookAt(centerAt(0.035 + (p / 28) * 0.92));
             scene.add(pane);
           }
 
@@ -176,9 +193,10 @@ export default function WelcomeOnboarding() {
           for (let i = 0; i < particleCount; i++) {
             const a = Math.random() * Math.PI * 2;
             const r = 1 + Math.random() * 5.3;
-            positions[i * 3] = Math.cos(a) * r;
-            positions[i * 3 + 1] = Math.sin(a) * r;
-            positions[i * 3 + 2] = 8 - Math.random() * 112;
+            const pos = radialAt(0.02 + Math.random() * 0.96, a, r);
+            positions[i * 3] = pos.x;
+            positions[i * 3 + 1] = pos.y;
+            positions[i * 3 + 2] = pos.z;
           }
           const particleGeometry = new THREE.BufferGeometry();
           particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
@@ -198,28 +216,43 @@ export default function WelcomeOnboarding() {
           };
           window.addEventListener("resize", resizeHandler);
 
-          let started = performance.now();
-          const render = (now: number) => {
+          const lookTarget = new THREE.Vector3();
+          const render = () => {
             if (disposed) return;
-            const elapsed = (now - started) / 1000;
-            camera.position.x = Math.sin(elapsed * 1.8) * (elapsed < 3.6 ? 0.22 : 0.05);
-            camera.position.y = Math.cos(elapsed * 1.35) * (elapsed < 3.6 ? 0.12 : 0.025);
-            camera.rotation.z = Math.sin(elapsed * 1.25) * (elapsed < 3.6 ? 0.018 : 0.004);
+            const t = Math.max(0, Math.min(1, flightProgress.value));
+            camera.position.copy(path.getPointAt(t));
+            lookTarget.copy(path.getPointAt(Math.min(1, t + 0.012)));
+            camera.up.set(0, 1, 0);
+            camera.lookAt(lookTarget);
             renderer.render(scene, camera);
             frame = requestAnimationFrame(render);
           };
           frame = requestAnimationFrame(render);
 
-          if (window.gsap) {
-            timeline = window.gsap.timeline();
-            timeline.to(camera.position, { z: -42, duration: 3.95, ease: "power3.inOut" }, 0);
-            timeline.to(camera.rotation, { x: 0.015, y: -0.02, duration: 3.6, ease: "sine.inOut" }, 0);
-            timeline.to(".urxo-motion-logo", { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.85, ease: "power3.out" }, 3.72);
-            timeline.fromTo(".urxo-motion-subtitle", { opacity: 0, y: 12, letterSpacing: "0.5em" }, { opacity: 0.82, y: 0, letterSpacing: "0.32em", duration: 0.65, ease: "power2.out" }, 4.02);
-            timeline.to(".urxo-motion-dashboard", { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "back.out(1.5)" }, 4.48);
-          } else {
-            // Keep the finale visible until the visitor chooses an action.
-          }
+          const stops = [0.255, 0.505, 0.755, 0.965];
+          const flyTo = (nextStage: number) => {
+            if (!window.gsap || nextStage < 0 || nextStage > 3) return;
+            if (flightTween) flightTween.kill();
+            setFlying(true);
+            flightTween = window.gsap.to(flightProgress, {
+              value: stops[nextStage], duration: nextStage === 0 ? 3.6 : 2.65,
+              ease: "power2.inOut",
+              onComplete: () => {
+                // Lock the exact spline point; no second camera tween or post-stop correction.
+                flightProgress.value = stops[nextStage];
+                currentStage = nextStage;
+                setStage(nextStage);
+                setFlying(false);
+                if (nextStage === 3) setFinalReady(true);
+              }
+            });
+          };
+          advanceRef.current = () => {
+            if (currentStage >= 3 || flightTween?.isActive?.()) return;
+            flyTo(currentStage + 1);
+          };
+          if (window.gsap) flyTo(0);
+          else { setFinalReady(true); setFlying(false); }
         } catch {
           // Static finale remains available if WebGL initialization fails.
         }
@@ -234,6 +267,8 @@ export default function WelcomeOnboarding() {
       window.clearTimeout(fallbackTimer);
       window.clearTimeout(finaleTimer);
       if (timeline) timeline.kill();
+      if (flightTween) flightTween.kill();
+      advanceRef.current = () => {};
       cancelAnimationFrame(frame);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       if (renderer) {
@@ -255,6 +290,7 @@ export default function WelcomeOnboarding() {
 
   const skip = () => closeIntro();
   const enterDashboard = () => closeIntro("/");
+  const advance = () => advanceRef.current();
 
   if (!visible) return null;
 
@@ -265,11 +301,19 @@ export default function WelcomeOnboarding() {
         <span>URXO / MARKET ENGINE</span><span>LIVE SIMULATION&nbsp;&nbsp;·&nbsp;&nbsp;01</span>
       </div>
       <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
-      <div className="urxo-motion-center" aria-hidden="true">
+      <div className={`urxo-motion-feature${stage === 3 ? " is-hidden" : ""}`}>
+        <div className="urxo-motion-feature-kicker">{["01 / TRADING PRACTICE", "02 / HISTORICAL MARKET", "03 / PERFORMANCE ANALYTICS"][stage]}</div>
+        <div className="urxo-motion-feature-title">{["Торгуй на движении рынка.", "Реальные исторические данные.", "Анализируй каждое решение."][stage]}</div>
+        <div className="urxo-motion-feature-copy">{["Открывай сделки, проверяй точки входа и оттачивай стратегию в безопасной симуляции.", "Изучай поведение EUR/USD, золота и NAS100 на исторических котировках.", "Отслеживай сделки, процент побед и динамику собственного торгового результата."][stage]}</div>
+        <button className="urxo-motion-next" type="button" onClick={advance} disabled={flying}>{flying ? "ПЕРЕМЕЩЕНИЕ ПО ТОННЕЛЮ…" : "СЛЕДУЮЩАЯ ЗОНА"}<span>↗</span></button>
+        {!flying && <div className="urxo-motion-hint">ИЛИ НАЖМИ В ЛЮБОМ МЕСТЕ ЭКРАНА</div>}
+      </div>
+      <div className={`urxo-motion-center${stage === 3 ? " is-visible" : ""}`} aria-hidden="true">
         <div className="urxo-motion-logo">URXO</div>
         <div className="urxo-motion-subtitle">TRADING SIMULATOR</div>
         <button className="urxo-motion-dashboard" type="button" onClick={enterDashboard}><span>ВОЙТИ В ДАШБОРД</span><span className="urxo-motion-dashboard-arrow">↗</span></button>
       </div>
+      <button className="urxo-motion-hitarea" type="button" onClick={advance} aria-label="Перейти к следующей функции" disabled={flying || stage === 3} />
       <div className="urxo-motion-bottom" aria-hidden="true"><span>MARKET DATA STREAM</span><span>PRECISION · SPEED · DISCIPLINE</span></div>
       <style jsx global>{`
         .urxo-motion-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#050505;color:#f4f7ef;isolation:isolate;opacity:1;transition:opacity .72s cubic-bezier(.22,1,.36,1)}
@@ -280,17 +324,19 @@ export default function WelcomeOnboarding() {
         .urxo-motion-hud{top:clamp(18px,4vh,36px);padding-right:112px}.urxo-motion-bottom{bottom:clamp(18px,4vh,36px);color:rgba(207,229,177,.4)}
         .urxo-motion-skip{position:absolute;z-index:5;top:clamp(14px,3vh,28px);right:clamp(18px,4vw,54px);display:flex;align-items:center;gap:18px;padding:10px 15px;border:1px solid rgba(191,255,0,.35);border-radius:3px;background:rgba(4,8,2,.52);color:#d8e6c6;font:10px ui-monospace,monospace;letter-spacing:.2em;transition:background .2s,border-color .2s}
         .urxo-motion-skip:hover{background:rgba(191,255,0,.12);border-color:#bfff00}.urxo-motion-skip span{color:#bfff00;font-size:15px}
-        .urxo-motion-center{position:absolute;z-index:3;left:50%;top:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);pointer-events:none;width:100%}
+        .urxo-motion-center{position:absolute;z-index:3;left:50%;top:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);pointer-events:none;width:100%;opacity:0;transition:opacity .9s ease}.urxo-motion-center.is-visible{opacity:1}
+        .urxo-motion-feature{position:absolute;z-index:4;left:clamp(22px,9vw,140px);bottom:clamp(76px,15vh,150px);width:min(560px,calc(100% - 44px));pointer-events:none;animation:urxo-feature-in .8s cubic-bezier(.16,1,.3,1) both}.urxo-motion-feature.is-hidden{opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}.urxo-motion-feature-kicker{color:#bfff00;font:10px ui-monospace,monospace;letter-spacing:.24em;margin-bottom:16px}.urxo-motion-feature-title{font:600 clamp(28px,4.4vw,54px)/1.02 Inter,Arial,sans-serif;letter-spacing:-.055em;color:#f4f7ef;text-shadow:0 2px 30px #000}.urxo-motion-feature-copy{max-width:470px;margin-top:14px;color:rgba(230,239,218,.72);font:14px/1.7 Inter,Arial,sans-serif}.urxo-motion-next{pointer-events:auto;display:flex;align-items:center;gap:24px;margin-top:25px;padding:13px 17px;border:1px solid rgba(191,255,0,.5);background:rgba(5,10,3,.72);color:#eaffca;font:10px ui-monospace,monospace;letter-spacing:.16em}.urxo-motion-next span{color:#bfff00;font-size:16px}.urxo-motion-next:disabled{opacity:.55}.urxo-motion-hint{margin-top:12px;color:rgba(207,229,177,.42);font:9px ui-monospace,monospace;letter-spacing:.15em}.urxo-motion-hitarea{position:absolute;z-index:2;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer}.urxo-motion-hitarea:disabled{cursor:default}@keyframes urxo-feature-in{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+        .urxo-motion-feature button{position:relative;z-index:6}
         .urxo-motion-logo{opacity:0;transform:scale(.82);filter:blur(14px);transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease;color:#f2f5ed;font:600 clamp(68px,13vw,156px)/.9 Inter,Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 0 18px rgba(191,255,0,.38),0 0 64px rgba(191,255,0,.2)}
         .urxo-motion-logo:after{content:"";display:block;width:72%;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#bfff00,transparent);box-shadow:0 0 18px #bfff00}
         .urxo-motion-subtitle{opacity:0;transition:opacity .7s ease,transform .7s ease;margin-top:22px;color:#c9ef8a;font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.32em}
         .urxo-motion-dashboard{display:flex;align-items:center;gap:26px;margin-top:34px;padding:15px 22px;opacity:0;transform:translateY(14px) scale(.96);border:1px solid rgba(191,255,0,.62);border-radius:3px;background:linear-gradient(110deg,rgba(191,255,0,.16),rgba(191,255,0,.045));color:#efffd1;font:600 10px/1 ui-monospace,monospace;letter-spacing:.2em;box-shadow:0 0 28px rgba(191,255,0,.13),inset 0 0 18px rgba(191,255,0,.05);transition:background .25s,border-color .25s,box-shadow .25s,opacity .7s,transform .7s}
         .urxo-motion-dashboard:hover{background:rgba(191,255,0,.22);border-color:#d6ff66;box-shadow:0 0 42px rgba(191,255,0,.3)}
         .urxo-motion-dashboard-arrow{color:#bfff00;font-size:18px}
-        .urxo-motion-intro.final-ready .urxo-motion-logo{opacity:1;transform:scale(1);filter:blur(0)}
-        .urxo-motion-intro.final-ready .urxo-motion-subtitle{opacity:.82}
-        .urxo-motion-intro.final-ready .urxo-motion-dashboard{opacity:1;transform:translateY(0) scale(1)}
-        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}}
+        .urxo-motion-center.is-visible .urxo-motion-logo{opacity:1;transform:scale(1);filter:blur(0)}
+        .urxo-motion-center.is-visible .urxo-motion-subtitle{opacity:.82}
+        .urxo-motion-center.is-visible .urxo-motion-dashboard{opacity:1;transform:translateY(0) scale(1)}
+        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{bottom:clamp(68px,12vh,110px)}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
         @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
       `}</style>
     </div>
