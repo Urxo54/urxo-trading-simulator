@@ -1934,7 +1934,7 @@ body { background:var(--urxo-ink);color:var(--urxo-copy); }
 .training-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,370px);align-items:start;gap:18px; }
 .training-heading { grid-column:1/-1; }
 .training-chart-panel { grid-column:1;grid-row:2;min-width:0; }
-.training-sidebar { grid-column:2;grid-row:2 / span 2;position:sticky;top:88px;align-self:start;min-width:0;max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin; }
+.training-sidebar { grid-column:2;grid-row:2;position:sticky;top:88px;align-self:start;min-width:0;max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin; }
 .training-tools-panel { background:linear-gradient(150deg,#141c12,#0d130d); }
 .training-tools-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
 .training-tools-grid>button { min-height:42px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--urxo-line);border-radius:10px;background:rgba(255,255,255,.025);color:#c3cdbb;font-size:10px;font-weight:650; }
