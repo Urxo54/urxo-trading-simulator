@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Bell, Search, UserRound, Settings, LogOut, X, Command, ArrowUpRight, CheckCheck } from "lucide-react";
+import { Bell, Search, UserRound, Settings, Home, X, Command, ArrowUpRight, CheckCheck } from "lucide-react";
 import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
 
 const destinations = [
@@ -22,7 +22,6 @@ function initials(name: string) {
 
 export default function UrxoHeaderTools({ balance }: { balance?: number }) {
   const router = useRouter();
-  const pathname = usePathname();
   const [account, setAccount] = useState<PointsAccount>({ balance: 100, trades: [] });
   const [profileName, setProfileName] = useState("Мой аккаунт");
   const [query, setQuery] = useState("");
@@ -123,7 +122,7 @@ export default function UrxoHeaderTools({ balance }: { balance?: number }) {
           <div className="border-b border-white/[0.07] px-3 py-3"><b className="block truncate text-xs text-zinc-100">{profileName}</b><span className="text-[10px] text-zinc-500">Учебный аккаунт URXO</span></div>
           <Link href="/profile" onClick={() => setProfileOpen(false)} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-300 hover:bg-white/[0.06]"><UserRound size={15}/>Мой профиль</Link>
           <Link href="/settings" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-300 hover:bg-white/[0.06]"><Settings size={15}/>Настройки</Link>
-          <button type="button" onClick={() => go("/")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-400 hover:bg-white/[0.06]"><LogOut size={15}/>На главную</button>
+          <button type="button" onClick={() => go("/")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-400 hover:bg-white/[0.06]"><Home size={15}/>На главную</button>
         </div>}
       </div>
 
