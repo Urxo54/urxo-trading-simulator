@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BarChart3, CandlestickChart, CircleHelp, Clock3, Database, LayoutDashboard, Settings, ShieldCheck, ChevronDown, Bell } from "lucide-react";
+import { BarChart3, CandlestickChart, CircleHelp, Clock3, Database, LayoutDashboard, Settings, ShieldCheck } from "lucide-react";
 import { readPointsAccount } from "@/lib/points-account";
 import UrxoHeaderTools from "@/components/urxo-header-tools";
 
