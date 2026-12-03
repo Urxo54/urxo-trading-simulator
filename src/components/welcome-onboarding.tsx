@@ -90,7 +90,7 @@ export default function WelcomeOnboarding() {
             new THREE.Vector3(0, 0, 10), new THREE.Vector3(-1.7, 0.35, -22),
             new THREE.Vector3(-2.8, 0.8, -48), new THREE.Vector3(1.9, 0.2, -76),
             new THREE.Vector3(2.7, -0.55, -104), new THREE.Vector3(-2.1, -0.2, -132),
-            new THREE.Vector3(-1.3, 0.65, -160), new THREE.Vector3(0, 0, -190)
+            new THREE.Vector3(-1.3, 0.65, -160), new THREE.Vector3(0, 0, -250)
           ], false, "catmullrom", 0.45);
           const tunnel = new THREE.Mesh(
             new THREE.TubeGeometry(path, 320, 6.15, 28, false),
@@ -291,6 +291,12 @@ export default function WelcomeOnboarding() {
             } else {
               camera.position.copy(path.getPointAt(t));
               lookTarget.copy(path.getPointAt(Math.min(1, t + 0.012)));
+              if (!flyingRef.current && currentStage === 3) {
+                camera.position.x += Math.sin(now * 0.00042) * 0.035;
+                camera.position.y += Math.sin(now * 0.00063) * 0.025;
+                lookTarget.x += Math.sin(now * 0.00055) * 0.045;
+                lookTarget.y += Math.sin(now * 0.0007) * 0.025;
+              }
             }
             camera.up.set(0, 1, 0);
             camera.lookAt(lookTarget);
@@ -391,7 +397,7 @@ export default function WelcomeOnboarding() {
         <span>URXO / MARKET ENGINE</span><span>LIVE SIMULATION&nbsp;&nbsp;·&nbsp;&nbsp;01</span>
       </div>
       <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
-      <div className={`urxo-motion-feature${stage === 3 ? " is-hidden" : ""}${textFading ? " is-fading" : ""}`}>
+      <div key={stage} className={`urxo-motion-feature${stage === 3 ? " is-hidden" : ""}${textFading ? " is-fading" : ""}`}>
         <div className="urxo-motion-feature-kicker">{["01 / TRADING PRACTICE", "02 / HISTORICAL MARKET", "03 / PERFORMANCE ANALYTICS"][stage]}</div>
         <div className="urxo-motion-feature-title">{["Торгуй на движении рынка.", "Реальные исторические данные.", "Анализируй каждое решение."][stage]}</div>
         <div className="urxo-motion-feature-copy">{["Открывай сделки, проверяй точки входа и оттачивай стратегию в безопасной симуляции.", "Изучай поведение EUR/USD, золота и NAS100 на исторических котировках.", "Отслеживай сделки, процент побед и динамику собственного торгового результата."][stage]}</div>
@@ -400,6 +406,7 @@ export default function WelcomeOnboarding() {
       <div className={`urxo-motion-center${stage === 3 ? " is-visible" : ""}`} aria-hidden="true">
         <div className="urxo-motion-logo">URXO</div>
         <div className="urxo-motion-subtitle">TRADING SIMULATOR</div>
+        <div className="urxo-motion-hint urxo-motion-final-hint">НАЖМИ В ЛЮБОМ МЕСТЕ, ЧТОБЫ ВОЙТИ</div>
 
       </div>
       <button className="urxo-motion-hitarea" type="button" onClick={advance} aria-label={stage === 3 ? "Войти в дашборд" : "Перейти к следующей функции"} disabled={flying} />
@@ -423,7 +430,7 @@ export default function WelcomeOnboarding() {
         .urxo-motion-dashboard:hover{background:rgba(191,255,0,.22);border-color:#d6ff66;box-shadow:0 0 42px rgba(191,255,0,.3)}
         .urxo-motion-dashboard-arrow{color:#bfff00;font-size:18px}
         .urxo-motion-center.is-visible .urxo-motion-logo{opacity:1;transform:scale(1);filter:blur(0)}
-        .urxo-motion-center.is-visible .urxo-motion-subtitle{opacity:.82}
+        .urxo-motion-center.is-visible .urxo-motion-subtitle{opacity:.82}.urxo-motion-center.is-visible .urxo-motion-final-hint{opacity:.72}
         .urxo-motion-center.is-visible .urxo-motion-dashboard{opacity:1;transform:translateY(0) scale(1)}
         @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{width:calc(100% - 28px);padding:18px 12px}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
         @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
