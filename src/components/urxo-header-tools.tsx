@@ -29,14 +29,14 @@ export default function UrxoHeaderTools({ balance }: { balance?: number }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [readAt, setReadAt] = useState(0);
+  const [readTradeId, setReadTradeId] = useState("");
 
   useEffect(() => {
     const refresh = () => setAccount(readPointsAccount());
     const refreshProfile = () => {
       try {
         setProfileName(localStorage.getItem("urxo-profile-name") || "Мой аккаунт");
-        setReadAt(Number(localStorage.getItem("urxo-notifications-read-at") || 0));
+        setReadTradeId(localStorage.getItem("urxo-notifications-read-trade-id") || "");
       } catch { /* Local profile is optional. */ }
     };
     refresh();
@@ -74,7 +74,7 @@ export default function UrxoHeaderTools({ balance }: { balance?: number }) {
     return destinations.filter((item) => !normalized || (item.title + " " + item.detail + " " + item.keywords).toLocaleLowerCase("ru").includes(normalized));
   }, [query]);
   const latestTrade = account.trades[0];
-  const unread = latestTrade && latestTrade.closeTime * 1000 > readAt ? 1 : 0;
+  const unread = latestTrade && latestTrade.id !== readTradeId ? 1 : 0;
   const displayBalance = balance ?? account.balance;
   const avatar = initials(profileName);
 
