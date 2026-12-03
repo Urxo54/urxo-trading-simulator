@@ -151,14 +151,22 @@ export default function WelcomeOnboarding() {
             ], false, "catmullrom", 0.5);
             exitPaths[index].progress = 0;
 
+            const doorwayCenter = roomCenter.clone().addScaledVector(side, 5.65);
             const branchCurve = new THREE.CatmullRomCurve3([
-              roomCenter, roomCenter.clone().addScaledVector(side, 7), roomPosition
+              doorwayCenter, roomCenter.clone().addScaledVector(side, 9), roomPosition
             ], false, "catmullrom", 0.5);
             const branch = new THREE.Mesh(
               new THREE.TubeGeometry(branchCurve, 56, 4.65, 24, false),
               new THREE.MeshBasicMaterial({ color: 0x253713, side: THREE.BackSide, wireframe: true, transparent: true, opacity: 0.42 })
             );
             scene.add(branch);
+            const doorway = new THREE.Mesh(
+              new THREE.TorusGeometry(4.7, 0.085, 8, 96),
+              new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.78 })
+            );
+            doorway.position.copy(doorwayCenter);
+            doorway.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), side);
+            scene.add(doorway);
 
             const room = new THREE.Group();
             room.position.copy(roomCenter).addScaledVector(side, 19);
