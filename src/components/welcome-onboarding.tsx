@@ -60,6 +60,10 @@ export default function WelcomeOnboarding() {
     let flightProgress = { value: 0.025 };
     let activeCameraPath: any = null;
     let roomHoldTarget: any = null;
+    let roomTurnAxis: any = null;
+    let roomTurnFrom: any = null;
+    let roomTurnProgress = { value: 0 };
+    let cameraMotionMode: "tunnel" | "enter" | "hold" | "turn" | "exit" = "tunnel";
     let path: any;
     let resizeHandler: (() => void) | undefined;
 
@@ -125,36 +129,64 @@ export default function WelcomeOnboarding() {
           // Three expanded spatial chambers branch out from the curved transit tunnel.
           const roomStops = [0.255, 0.505, 0.755];
           const roomPaths: any[] = [];
+          const exitPaths: any[] = [];
           const roomEntryT = roomStops.map((t) => Math.max(0.02, t - 0.032));
-          const roomShellMaterial = new THREE.MeshBasicMaterial({
-            color: 0x263713, side: THREE.BackSide, wireframe: true, transparent: true, opacity: 0.19
-          });
-          const roomRimMaterial = new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.42 });
+          const roomAxes: any[] = [];
           roomStops.forEach((t, index) => {
             const roomCenter = centerAt(t);
             const tangent = tangentAt(t);
             const reference = Math.abs(tangent.y) > 0.92 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
             const side = new THREE.Vector3().crossVectors(tangent, reference).normalize().multiplyScalar(index % 2 === 0 ? 1 : -1);
-            const roomCameraPosition = roomCenter.clone().addScaledVector(side, 8.15);
-            roomPaths[index] = new THREE.CatmullRomCurve3([centerAt(Math.max(0.01, t - 0.032)), centerAt(Math.max(0.01, t - 0.014)), roomCenter.clone().addScaledVector(side, 4.2), roomCameraPosition], false, "catmullrom", 0.55);
-            roomPaths[index].userData = { target: roomCenter.clone().addScaledVector(tangent, 1.8) };
-            const chamber = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 19, 40, 1, true), roomShellMaterial);
-            chamber.position.copy(roomCenter);
-            chamber.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
-            scene.add(chamber);
-            [-9.2, 9.2].forEach((offset, rimIndex) => {
-              const rim = new THREE.Mesh(new THREE.TorusGeometry(10.35, 0.045, 5, 96), roomRimMaterial);
-              rim.position.copy(roomCenter).addScaledVector(tangent, offset);
-              rim.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangent);
-              scene.add(rim);
-            });
-            const core = new THREE.Mesh(
-              new THREE.TorusGeometry(2.2 + index * 0.25, 0.018, 4, 80),
-              new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.22 })
+            const up = new THREE.Vector3().crossVectors(side, tangent).normalize();
+            const roomPosition = roomCenter.clone().addScaledVector(side, 14);
+            roomAxes[index] = { side, up, tangent };
+            roomPaths[index] = new THREE.CatmullRomCurve3([
+              centerAt(roomEntryT[index]), centerAt(Math.min(0.99, t - 0.012)),
+              roomCenter.clone().addScaledVector(side, 7), roomPosition
+            ], false, "catmullrom", 0.5);
+            roomPaths[index].progress = 0;
+            exitPaths[index] = new THREE.CatmullRomCurve3([
+              roomPosition, roomCenter.clone().addScaledVector(side, 7), roomCenter,
+              centerAt(Math.min(0.99, t + 0.016)), centerAt(Math.min(0.995, t + 0.05))
+            ], false, "catmullrom", 0.5);
+            exitPaths[index].progress = 0;
+
+            const branchCurve = new THREE.CatmullRomCurve3([
+              roomCenter, roomCenter.clone().addScaledVector(side, 7), roomPosition
+            ], false, "catmullrom", 0.5);
+            const branch = new THREE.Mesh(
+              new THREE.TubeGeometry(branchCurve, 56, 4.65, 24, false),
+              new THREE.MeshBasicMaterial({ color: 0x253713, side: THREE.BackSide, wireframe: true, transparent: true, opacity: 0.42 })
             );
-            core.position.copy(roomCenter).addScaledVector(tangent, -3.2);
-            core.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangent);
-            scene.add(core);
+            scene.add(branch);
+
+            const room = new THREE.Group();
+            room.position.copy(roomCenter).addScaledVector(side, 19);
+            room.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, up, tangent));
+            room.add(new THREE.LineSegments(
+              new THREE.EdgesGeometry(new THREE.BoxGeometry(28, 18, 22)),
+              new THREE.LineBasicMaterial({ color: 0x9bc94b, transparent: true, opacity: 0.62 })
+            ));
+            const backWall = new THREE.Mesh(
+              new THREE.PlaneGeometry(27.5, 17.5),
+              new THREE.MeshBasicMaterial({ color: 0x101b08, side: THREE.DoubleSide, transparent: true, opacity: 0.34 })
+            );
+            backWall.position.x = 13.85;
+            backWall.rotation.y = Math.PI / 2;
+            room.add(backWall);
+            const backGlow = new THREE.Mesh(
+              new THREE.TorusGeometry(4.2 + index * 0.35, 0.055, 6, 96),
+              new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.58 })
+            );
+            backGlow.position.x = 13.45;
+            backGlow.rotation.y = Math.PI / 2;
+            room.add(backGlow);
+            const floorGrid = new THREE.GridHelper(26, 26, 0x8dbb36, 0x40551f);
+            floorGrid.position.set(0, -8.85, 0);
+            floorGrid.material.transparent = true;
+            floorGrid.material.opacity = 0.24;
+            room.add(floorGrid);
+            scene.add(room);
           });
 
           const candleGroup = new THREE.Group();
@@ -225,25 +257,9 @@ export default function WelcomeOnboarding() {
             scene.add(pane);
           }
 
-          // A visible terminal bulkhead and luminous portal make the tunnel's end readable.
-          const endCenter = centerAt(1);
-          const endTangent = tangentAt(1);
-          const endCap = new THREE.Mesh(
-            new THREE.CircleGeometry(5.98, 96),
-            new THREE.MeshBasicMaterial({ color: 0x091006, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
-          );
-          endCap.position.copy(endCenter);
-          endCap.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), endTangent);
-          scene.add(endCap);
-          const endPortal = new THREE.Mesh(
-            new THREE.TorusGeometry(5.82, 0.085, 8, 128),
-            new THREE.MeshBasicMaterial({ color: 0xbfff00, transparent: true, opacity: 0.78 })
-          );
-          endPortal.position.copy(endCenter).addScaledVector(endTangent, -0.12);
-          endPortal.quaternion.copy(endCap.quaternion);
-          scene.add(endPortal);
-          const endGlow = new THREE.PointLight(0xbfff00, 2.2, 30);
-          endGlow.position.copy(endCenter).addScaledVector(endTangent, -4);
+          // Open continuation: no end wall or portal behind the final logo.
+          const endGlow = new THREE.PointLight(0xbfff00, 1.8, 34);
+          endGlow.position.copy(centerAt(0.84));
           scene.add(endGlow);
 
           const particleCount = 1100;
@@ -279,29 +295,37 @@ export default function WelcomeOnboarding() {
             if (disposed) return;
             const t = Math.max(0, Math.min(1, flightProgress.value));
             const now = performance.now();
-            if (activeCameraPath) {
-              camera.position.copy(activeCameraPath.getPointAt(activeCameraPath.progress ?? 1));
-              if (flyingRef.current) lookTarget.copy(activeCameraPath.getPointAt(Math.min(1, (activeCameraPath.progress ?? 1) + 0.012)));
-              else {
-                camera.position.add(new THREE.Vector3(Math.sin(now * 0.00042) * 0.035, Math.sin(now * 0.00063) * 0.025, 0));
-                lookTarget.copy(roomHoldTarget || activeCameraPath.userData.target);
-                lookTarget.x += Math.sin(now * 0.00055) * 0.045;
-                lookTarget.y += Math.sin(now * 0.0007) * 0.025;
-              }
+            if (cameraMotionMode === "enter" || cameraMotionMode === "exit") {
+              const route = activeCameraPath;
+              const progress = route.progress ?? 0;
+              camera.position.copy(route.getPointAt(progress));
+              const direction = route.getTangentAt(progress).normalize();
+              lookTarget.copy(camera.position).addScaledVector(direction, 6);
+            } else if (cameraMotionMode === "turn") {
+              camera.position.copy(activeCameraPath.getPointAt(1));
+              const direction = roomTurnFrom.clone().applyAxisAngle(roomTurnAxis, Math.PI * roomTurnProgress.value);
+              lookTarget.copy(camera.position).addScaledVector(direction, 6);
+            } else if (cameraMotionMode === "hold") {
+              const sway = now * 0.0006;
+              camera.position.copy(activeCameraPath.getPointAt(1));
+              camera.position.addScaledVector(roomAxes[currentStage].up, Math.sin(sway) * 0.035);
+              lookTarget.copy(roomHoldTarget);
+              lookTarget.addScaledVector(roomAxes[currentStage].up, Math.sin(sway * 1.3) * 0.025);
             } else {
               camera.position.copy(path.getPointAt(t));
               lookTarget.copy(path.getPointAt(Math.min(1, t + 0.012)));
               if (!flyingRef.current && currentStage === 3) {
-                camera.position.x += Math.sin(now * 0.00042) * 0.035;
-                camera.position.y += Math.sin(now * 0.00063) * 0.025;
-                lookTarget.x += Math.sin(now * 0.00055) * 0.045;
-                lookTarget.y += Math.sin(now * 0.0007) * 0.025;
+                const sway = now * 0.00055;
+                camera.position.x += Math.sin(sway * 0.8) * 0.035;
+                camera.position.y += Math.sin(sway * 1.1) * 0.025;
+                lookTarget.x += Math.sin(sway) * 0.045;
+                lookTarget.y += Math.sin(sway * 1.2) * 0.025;
               }
             }
             camera.up.set(0, 1, 0);
             camera.lookAt(lookTarget);
-            camera.rotation.z = Math.sin(now * 0.00048) * (flyingRef.current ? 0.0015 : 0.004);
-            const breath = 0.5 + 0.5 * Math.sin(performance.now() * 0.00072);
+            camera.rotation.z = Math.sin(now * 0.00048) * (cameraMotionMode === "hold" || (cameraMotionMode === "tunnel" && currentStage === 3) ? 0.0025 : 0);
+                        const breath = 0.5 + 0.5 * Math.sin(performance.now() * 0.00072);
             ambient.intensity = 1.05 + breath * 0.42;
             endGlow.intensity = 1.55 + breath * 1.05;
             renderer.render(scene, camera);
@@ -310,27 +334,50 @@ export default function WelcomeOnboarding() {
           frame = requestAnimationFrame(render);
 
           const moveAlongTunnel = (target: number, duration: number, done: () => void) => {
+            cameraMotionMode = "tunnel";
             activeCameraPath = null;
             flightTween = window.gsap.to(flightProgress, { value: target, duration, ease: "power2.inOut", onComplete: done });
           };
           const enterRoom = (index: number) => {
             const curve: any = roomPaths[index];
-            activeCameraPath = curve; curve.progress = 0; roomHoldTarget = curve.userData.target;
-            flightTween = window.gsap.to(curve, { progress: 1, duration: 1.75, ease: "power2.inOut", onComplete: () => {
-              currentStage = index; setStage(index); setFlying(false);
+            activeCameraPath = curve;
+            curve.progress = 0;
+            cameraMotionMode = "enter";
+            flightTween = window.gsap.to(curve, { progress: 1, duration: 2.15, ease: "power2.inOut", onComplete: () => {
+              currentStage = index;
+              roomHoldTarget = curve.getPointAt(1).clone().addScaledVector(curve.getTangentAt(1), 6);
+              setStage(index);
+              cameraMotionMode = "hold";
+              setFlying(false);
             }});
           };
-          const arriveAtLogo = () => moveAlongTunnel(0.965, 2.8, () => {
+          const arriveAtLogo = () => moveAlongTunnel(0.79, 3.2, () => {
             currentStage = 3; setStage(3); setFinalReady(true); setFlying(false);
           });
           const leaveRoomAndContinue = () => {
-            const oldStage = currentStage, curve: any = roomPaths[currentStage];
-            setFlying(true); curve.progress = 1;
-            flightTween = window.gsap.to(curve, { progress: 0, duration: 1.55, ease: "power2.inOut", onComplete: () => {
-              activeCameraPath = null; flightProgress.value = roomEntryT[oldStage]; roomHoldTarget = null;
-              const next = oldStage + 1;
-              if (next < 3) moveAlongTunnel(roomEntryT[next], 2.0, () => enterRoom(next));
-              else arriveAtLogo();
+            const oldStage = currentStage;
+            const exitCurve: any = exitPaths[oldStage];
+            const entryCurve: any = roomPaths[oldStage];
+            const axes = roomAxes[oldStage];
+            setFlying(true);
+            cameraMotionMode = "turn";
+            activeCameraPath = entryCurve;
+            roomTurnFrom = entryCurve.getTangentAt(1).normalize();
+            roomTurnAxis = axes.up.clone();
+            roomTurnProgress.value = 0;
+            flightTween = window.gsap.to(roomTurnProgress, { value: 1, duration: 0.82, ease: "power2.inOut", onComplete: () => {
+              activeCameraPath = exitCurve;
+              exitCurve.progress = 0;
+              cameraMotionMode = "exit";
+              flightTween = window.gsap.to(exitCurve, { progress: 1, duration: 2.05, ease: "power2.inOut", onComplete: () => {
+                activeCameraPath = null;
+                cameraMotionMode = "tunnel";
+                flightProgress.value = Math.min(0.995, roomStops[oldStage] + 0.05);
+                roomHoldTarget = null;
+                const next = oldStage + 1;
+                if (next < 3) moveAlongTunnel(roomEntryT[next], 2.1, () => enterRoom(next));
+                else arriveAtLogo();
+              }});
             }});
           };
           advanceRef.current = () => {
