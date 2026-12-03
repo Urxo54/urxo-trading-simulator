@@ -9,6 +9,7 @@ import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
 const destinations = [
   { title: "Обзор", detail: "Главная панель и состояние счёта", href: "/", keywords: "главная дашборд обзор" },
   { title: "Тренировка", detail: "Открыть график и торговую сессию", href: "/training", keywords: "график торговля свечи рынок" },
+  { title: "EUR/USD", detail: "Валютный инструмент · открыть график", href: "/training", keywords: "eurusd евро доллар форекс валютная пара" },
   { title: "Статистика", detail: "Результаты, процент побед и баланс", href: "/statistics", keywords: "аналитика результаты winrate" },
   { title: "История сделок", detail: "Закрытые позиции и разбор сделок", href: "/history", keywords: "журнал сделки история" },
   { title: "Профиль", detail: "Имя и данные демо-аккаунта", href: "/profile", keywords: "аккаунт пользователь профиль" },
