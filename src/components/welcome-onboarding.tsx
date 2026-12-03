@@ -333,12 +333,14 @@ export default function WelcomeOnboarding() {
         <span>URXO / MARKET ENGINE</span><span>LIVE SIMULATION&nbsp;&nbsp;·&nbsp;&nbsp;01</span>
       </div>
       <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
-      <div key={`${stage}-${flying}`} className={`urxo-motion-feature${stage === 3 || flying ? " is-hidden" : ""}${textFading ? " is-fading" : ""}`} style={{ opacity: stage === 3 || flying || textFading ? 0 : 1, visibility: stage === 3 || flying ? "hidden" : "visible" }}>
+      {!flying && stage < 3 && (
+      <div key={stage} className={`urxo-motion-feature${textFading ? " is-fading" : ""}`}>
         <div className="urxo-motion-feature-kicker">{["01 / TRADING PRACTICE", "02 / HISTORICAL MARKET", "03 / PERFORMANCE ANALYTICS"][stage]}</div>
         <div className="urxo-motion-feature-title">{["Торгуй на движении рынка.", "Реальные исторические данные.", "Анализируй каждое решение."][stage]}</div>
         <div className="urxo-motion-feature-copy">{["Открывай сделки, проверяй точки входа и оттачивай стратегию в безопасной симуляции.", "Изучай поведение EUR/USD, золота и NAS100 на исторических котировках.", "Отслеживай сделки, процент побед и динамику собственного торгового результата."][stage]}</div>
         {!flying && <div className="urxo-motion-hint">НАЖМИ В ЛЮБОМ МЕСТЕ, ЧТОБЫ ПРОДОЛЖИТЬ</div>}
       </div>
+      )}
       <div className={`urxo-motion-center${stage === 3 ? " is-visible" : ""}`} aria-hidden="true">
         <div className="urxo-motion-logo">URXO</div>
         <div className="urxo-motion-subtitle">TRADING SIMULATOR</div>
