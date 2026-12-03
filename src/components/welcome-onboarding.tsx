@@ -51,7 +51,6 @@ export default function WelcomeOnboarding() {
     closingRef.current = true;
     setClosing(true);
     window.setTimeout(() => {
-      document.documentElement.classList.remove("urxo-intro-pending");
       setVisible(false);
       if (destination) router.push(destination);
     }, 720);
@@ -120,16 +119,13 @@ export default function WelcomeOnboarding() {
       };
     };
 
-    const buildScene = async () => {
-      // Three.js is an enhancement, not a requirement for the intro sequence.
-      // Continue with the CSS tunnel if the CDN is slow or unavailable.
-      await Promise.race([
-        loadScript(THREE_CDN, "THREE").catch(() => undefined),
-        new Promise<void>((resolve) => window.setTimeout(resolve, 2200)),
-      ]);
-      if (disposed || !hostRef.current) return;
-      const THREE = window.THREE;
-      if (THREE) {
+    const buildScene = () => {
+      // The intro timeline starts immediately. Three.js is an optional visual enhancement.
+      installAdvanceHandler();
+      moveToFeature(0);
+      void loadScript(THREE_CDN, "THREE").then(() => {
+        if (disposed || !hostRef.current || !window.THREE) return;
+        const THREE = window.THREE;
         try {
           scene = new THREE.Scene();
           scene.background = null;
@@ -165,14 +161,6 @@ export default function WelcomeOnboarding() {
             const up = new THREE.Vector3().crossVectors(side, tangent).normalize();
             return centerAt(t).addScaledVector(side, Math.cos(angle) * radius).addScaledVector(up, Math.sin(angle) * radius);
           };
-
-          const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x8fbf24, transparent: true, opacity: 0.22 });
-          for (let t = 0.015; t < 0.995; t += 0.018) {
-            const ring = new THREE.Mesh(new THREE.TorusGeometry(5.95, 0.012, 4, 72), ringMaterial);
-            ring.position.copy(centerAt(t));
-            ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tangentAt(t));
-            scene.add(ring);
-          }
 
           const railMaterial = new THREE.LineBasicMaterial({ color: 0x9dce30, transparent: true, opacity: 0.24 });
           for (let i = 0; i < 16; i++) {
@@ -305,18 +293,15 @@ export default function WelcomeOnboarding() {
             frame = requestAnimationFrame(render);
           };
           frame = requestAnimationFrame(render);
-
-          installAdvanceHandler();
-          moveToFeature(0);
         } catch {
-          // A WebGL failure must not skip the three feature stops or reveal the logo early.
-          installAdvanceHandler();
-          moveToFeature(0);
+          // The CSS tunnel remains active if WebGL setup fails.
+          if (renderer) {
+            renderer.dispose();
+            renderer.domElement.remove();
+            renderer = undefined;
+          }
         }
-      } else {
-        installAdvanceHandler();
-        moveToFeature(0);
-      }
+      });
     };
 
     void buildScene();
@@ -360,30 +345,7 @@ export default function WelcomeOnboarding() {
         </button>
       </div>
       <button className="urxo-motion-hitarea" type="button" onClick={advance} aria-label={stage === 3 ? "Войти в дашборд" : "Перейти к следующей функции"} disabled={flying || stage === 3} />
-      <style jsx global>{`
-        .urxo-motion-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#050705;color:#f4f7ef;isolation:isolate;opacity:1;transition:opacity .72s cubic-bezier(.22,1,.36,1)}
-        .urxo-motion-intro::before{content:"";position:absolute;inset:-22%;z-index:0;pointer-events:none;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 4.4%,rgba(191,255,0,.15) 4.55%,transparent 4.85% 9.2%),radial-gradient(ellipse at center,rgba(92,132,22,.16),transparent 48%),repeating-linear-gradient(90deg,transparent 0 7.5%,rgba(191,255,0,.045) 7.65%,transparent 7.9% 15%);transform:perspective(900px) rotateX(64deg) scale(1.45);animation:urxo-fallback-tunnel 8s linear infinite}
-        @keyframes urxo-fallback-tunnel{0%{transform:perspective(900px) rotateX(64deg) scale(1.4) translateY(2%)}100%{transform:perspective(900px) rotateX(64deg) scale(1.8) translateY(-2%)}}
-        .urxo-motion-intro canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block}
-        .urxo-motion-intro.is-closing{opacity:0;pointer-events:none}
-        .urxo-motion-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,rgba(112,153,30,.055) 0%,transparent 36%,rgba(0,0,0,.22) 62%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 72%,rgba(0,0,0,.5));animation:urxo-bg-breathe 5.8s ease-in-out infinite alternate}@keyframes urxo-bg-breathe{0%{opacity:.68;transform:scale(1)}100%{opacity:1;transform:scale(1.055)}}
-         .urxo-motion-skip{position:absolute;z-index:5;top:clamp(14px,3vh,28px);right:clamp(18px,4vw,54px);display:flex;align-items:center;gap:18px;padding:10px 15px;border:1px solid rgba(191,255,0,.35);border-radius:3px;background:rgba(4,8,2,.52);color:#d8e6c6;font:10px ui-monospace,monospace;letter-spacing:.2em;transition:background .2s,border-color .2s}
-        .urxo-motion-skip:hover{background:rgba(191,255,0,.12);border-color:#bfff00}.urxo-motion-skip span{color:#bfff00;font-size:15px}
-        .urxo-motion-center{position:absolute;z-index:3;left:50%;top:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);pointer-events:none;width:100%;opacity:0;transition:opacity .9s ease}.urxo-motion-center.is-visible{opacity:1}
-        .urxo-motion-feature{position:absolute;z-index:4;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(720px,calc(100% - 44px));padding:clamp(22px,4vw,48px);text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:urxo-feature-in .8s cubic-bezier(.16,1,.3,1) both;background:radial-gradient(ellipse at center,rgba(4,9,2,.52),rgba(4,9,2,.12) 68%,transparent 100%);}.urxo-motion-feature.is-hidden{opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}.urxo-motion-feature.is-fading{opacity:0;filter:blur(10px);transform:translate(-50%,-54%);transition:opacity .48s ease,filter .48s ease,transform .48s ease}.urxo-motion-feature-kicker{color:#bfff00;font:10px ui-monospace,monospace;letter-spacing:.24em;margin-bottom:16px}.urxo-motion-feature-title{font:600 clamp(28px,4.4vw,54px)/1.02 Inter,Arial,sans-serif;letter-spacing:-.055em;color:#f4f7ef;text-shadow:0 2px 30px #000}.urxo-motion-feature-copy{max-width:540px;margin:14px auto 0;color:rgba(230,239,218,.72);font:14px/1.7 Inter,Arial,sans-serif}.urxo-motion-hint{margin:22px auto 0;color:rgba(207,229,177,.48);font:9px ui-monospace,monospace;letter-spacing:.15em;animation:urxo-hint-pulse 2.4s ease-in-out infinite}@keyframes urxo-hint-pulse{0%,100%{opacity:.38}50%{opacity:.9}}.urxo-motion-hitarea{position:absolute;z-index:2;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer}.urxo-motion-hitarea:disabled{cursor:default}@keyframes urxo-feature-in{from{opacity:0;transform:translate(-50%,-46%);filter:blur(8px)}to{opacity:1;transform:translate(-50%,-50%);filter:blur(0)}}
-        .urxo-motion-feature button{position:relative;z-index:6}
-        .urxo-motion-logo{opacity:0;transform:scale(.82);filter:blur(14px);transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease;color:#f2f5ed;font:600 clamp(68px,13vw,156px)/.9 Inter,Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 0 18px rgba(191,255,0,.38),0 0 64px rgba(191,255,0,.2)}
-        .urxo-motion-logo:after{content:"";display:block;width:72%;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#bfff00,transparent);box-shadow:0 0 18px #bfff00}
-        .urxo-motion-subtitle{opacity:0;transition:opacity .7s ease,transform .7s ease;margin-top:22px;color:#c9ef8a;font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.32em}
-        .urxo-motion-dashboard{pointer-events:auto;display:flex;align-items:center;gap:26px;margin-top:34px;padding:15px 22px;opacity:0;transform:translateY(14px) scale(.96);border:1px solid rgba(191,255,0,.62);border-radius:3px;background:linear-gradient(110deg,rgba(191,255,0,.16),rgba(191,255,0,.045));color:#efffd1;font:600 10px/1 ui-monospace,monospace;letter-spacing:.2em;box-shadow:0 0 28px rgba(191,255,0,.13),inset 0 0 18px rgba(191,255,0,.05);transition:background .25s,border-color .25s,box-shadow .25s,opacity .7s,transform .7s}
-        .urxo-motion-dashboard:hover{background:rgba(191,255,0,.22);border-color:#d6ff66;box-shadow:0 0 42px rgba(191,255,0,.3)}
-        .urxo-motion-dashboard-arrow{color:#bfff00;font-size:18px}
-        .urxo-motion-center.is-visible .urxo-motion-logo{opacity:1;transform:scale(1);filter:blur(0)}
-        .urxo-motion-center.is-visible .urxo-motion-subtitle{opacity:.82}.urxo-motion-center.is-visible .urxo-motion-final-hint{opacity:.72}
-        .urxo-motion-center.is-visible .urxo-motion-dashboard{opacity:1;transform:translateY(0) scale(1)}
-        @media(max-width:640px){.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{width:calc(100% - 28px);padding:18px 12px}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
-        @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
-      `}</style>
+
     </div>
   );
 }
