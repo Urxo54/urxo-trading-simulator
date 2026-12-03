@@ -52,7 +52,12 @@ export default function WelcomeOnboarding() {
     setClosing(true);
     window.setTimeout(() => {
       setVisible(false);
-      if (destination) router.push(destination);
+      // Keep the dashboard hidden until React has committed removal of the intro.
+      // Release the pre-paint guard on the next frame to prevent a one-frame flash.
+      window.requestAnimationFrame(() => {
+        document.documentElement.classList.remove("urxo-intro-pending");
+        if (destination) router.push(destination);
+      });
     }, 720);
   }, [router]);
 
