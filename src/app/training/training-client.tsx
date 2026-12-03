@@ -1410,17 +1410,13 @@ export default function TrainingPage() {
               </label>
             </div>
 
-            <div className="mt-5">
-              <input
-                aria-label="Позиция в исторических данных"
-                type="range"
-                min={0}
-                max={Math.max(totalCandles - 1, 0)}
-                value={Math.min(currentIndex, Math.max(totalCandles - 1, 0))}
-                disabled={!hasData || totalCandles <= 1}
-                onChange={(event) => { setIsPlaying(false); revealCandlesAt(Number(event.target.value)); }}
-                className="w-full cursor-pointer accent-white disabled:cursor-not-allowed"
-              />
+            <div className="mt-5" aria-label="Позиция в исторических данных">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-white/65 transition-[width] duration-200"
+                  style={{ width: `${totalCandles > 1 ? (Math.min(currentIndex, totalCandles - 1) / (totalCandles - 1)) * 100 : 0}%` }}
+                />
+              </div>
               <div className="mt-2 flex items-center justify-between gap-3 text-[10px] text-zinc-500">
                 <span>Начало истории</span>
                 <span className="text-zinc-300">{currentReplayDateLabel}</span>
