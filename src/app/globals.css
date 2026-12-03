@@ -2031,3 +2031,85 @@ html[data-theme="light"] .urxo-terminal [class~="text-[#d2ff24]"] { color:#6f984
 html[data-theme="light"] .urxo-workspace-page [stroke="#b8f28b"] { stroke:#82ad55; }
 html[data-theme="light"] .urxo-workspace-page [class~="bg-[#d2ff24]/10"] { background:#edf5e6!important; }
 html[data-theme="light"] .urxo-workspace-page [class~="hover:border-[#b8f28b]/30"]:hover { border-color:rgba(108,157,72,.28)!important; }
+
+
+/* Final palette cleanup: keep the signature acid lime; remove legacy sage/olive greens. */
+:root {
+  --urxo-accent:#d2ff24;
+  --urxo-accent-ink:#172008;
+  --urxo-lime:#d2ff24;
+  --urxo-lime-soft:rgba(210,255,36,.11);
+  --terminal-lime:#d2ff24;
+}
+.urxo-terminal,.urxo-workspace,.urxo-shell {
+  --ws-accent:#d2ff24;
+  --training-accent:#d2ff24;
+  --terminal-lime:#d2ff24;
+}
+.urxo-settings-icon,
+.urxo-theme-option .text-\\[\\#b8f28b\\],
+.urxo-settings-panel [class~="text-[#b8f28b]"],
+.urxo-workspace-page [class~="text-[#b8f28b]"],
+.urxo-shell [class~="text-[#b8f28b]"],
+.urxo-terminal [class~="text-[#c6ff32]"],
+.urxo-terminal [class~="text-[#b8f28b]"] {
+  color:#d2ff24!important;
+}
+.urxo-settings-icon { background:rgba(210,255,36,.11)!important; }
+.urxo-theme-option:hover { border-color:rgba(210,255,36,.38)!important; }
+.urxo-theme-option.is-selected { border-color:#d2ff24!important;box-shadow:0 0 0 1px rgba(210,255,36,.18)!important; }
+.urxo-workspace-brand,.urxo-mark { background:#d2ff24!important;color:#172008!important; }
+.urxo-workspace-navlink.is-active,.urxo-rail-link.is-active { color:#d2ff24!important;background:rgba(210,255,36,.11)!important; }
+.urxo-workspace-heading>div>p,.urxo-workspace-safe svg,.urxo-eyebrow,.urxo-overline { color:#d2ff24!important; }
+.urxo-accent,.urxo-primary-button,.urxo-workspace-page .urxo-accent,.urxo-terminal .urxo-primary-button {
+  background:#d2ff24!important;color:#172008!important;border-color:rgba(210,255,36,.35)!important;
+}
+.urxo-accent:hover,.urxo-primary-button:hover { background:#e0ff65!important; }
+.urxo-workspace-page [class~="bg-[#b8f28b]/10"],
+.urxo-shell [class~="bg-[#b8f28b]/10"],
+.urxo-workspace-page [class~="bg-[#d2ff24]/10"] { background:rgba(210,255,36,.11)!important; }
+.urxo-workspace-page [class~="hover:border-[#b8f28b]/30"]:hover,
+.urxo-workspace-page [class~="hover:text-[#b8f28b]"]:hover { border-color:rgba(210,255,36,.35)!important;color:#d2ff24!important; }
+.urxo-workspace-page [stroke="#b8f28b"] { stroke:#d2ff24!important; }
+.urxo-chart-summary .urxo-positive,.urxo-terminal .urxo-positive { color:#d2ff24!important; }
+html[data-theme="light"] {
+  --urxo-accent:#d2ff24;
+  --urxo-accent-ink:#172008;
+  --urxo-lime:#d2ff24;
+  --urxo-lime-soft:rgba(210,255,36,.15);
+  --terminal-lime:#d2ff24;
+}
+html[data-theme="light"] .urxo-workspace,
+html[data-theme="light"] .urxo-shell,
+html[data-theme="light"] .urxo-terminal { --ws-accent:#d2ff24;--training-accent:#d2ff24;--terminal-lime:#d2ff24; }
+html[data-theme="light"] .urxo-settings-icon { color:#8aaa00!important;background:rgba(210,255,36,.20)!important; }
+html[data-theme="light"] .urxo-theme-option:hover,
+html[data-theme="light"] .urxo-theme-option.is-selected { border-color:#a6c900!important; }
+html[data-theme="light"] .urxo-theme-option.is-selected { box-shadow:0 0 0 2px rgba(210,255,36,.2)!important; }
+html[data-theme="light"] .urxo-workspace-brand,
+html[data-theme="light"] .urxo-mark { background:#d2ff24!important;color:#172008!important; }
+html[data-theme="light"] .urxo-workspace-navlink.is-active,
+html[data-theme="light"] .urxo-rail-link.is-active { color:#819f00!important;background:rgba(210,255,36,.2)!important; }
+html[data-theme="light"] .urxo-workspace-heading>div>p,
+html[data-theme="light"] .urxo-workspace-safe svg,
+html[data-theme="light"] .urxo-eyebrow,
+html[data-theme="light"] .urxo-overline,
+html[data-theme="light"] .urxo-workspace-page [class~="text-[#d2ff24]"],
+html[data-theme="light"] .urxo-shell [class~="text-[#d2ff24]"],
+html[data-theme="light"] .urxo-terminal [class~="text-[#c6ff32]"],
+html[data-theme="light"] .urxo-terminal [class~="text-[#d2ff24]"] { color:#819f00!important; }
+html[data-theme="light"] .urxo-accent,
+html[data-theme="light"] .urxo-primary-button,
+html[data-theme="light"] .urxo-workspace-page .urxo-accent,
+html[data-theme="light"] .urxo-shell .urxo-accent,
+html[data-theme="light"] .urxo-terminal .urxo-primary-button,
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto button.bg-white,
+html[data-theme="light"] .training-tools-grid>button.border-white {
+  background:#d2ff24!important;color:#172008!important;border-color:rgba(166,201,0,.45)!important;
+}
+html[data-theme="light"] .urxo-accent:hover,
+html[data-theme="light"] .urxo-primary-button:hover { background:#c5f000!important; }
+html[data-theme="light"] .training-tools-grid>button:hover { background:rgba(210,255,36,.18)!important;border-color:rgba(166,201,0,.4)!important; }
+html[data-theme="light"] .urxo-chart-summary .urxo-positive,
+html[data-theme="light"] .urxo-terminal .urxo-positive { color:#819f00!important; }
+html[data-theme="light"] .urxo-workspace-page [stroke="#b8f28b"] { stroke:#a6c900!important; }
