@@ -1279,10 +1279,10 @@ export default function TrainingPage() {
         </div>
 
         <aside className="training-sidebar">
-          <section className="training-timeframe urxo-panel p-3 mb-3"><p className="urxo-eyebrow mb-2">Таймфрейм</p>
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#111111] p-1">
+          <section className="training-timeframe urxo-panel mb-3 min-w-0 p-3"><p className="urxo-eyebrow mb-2">Таймфрейм</p>
+          <div className="flex w-full min-w-0 items-center gap-1 rounded-xl border border-white/10 bg-[#111111] p-1">
             {(["MN1", "W1", "D1", "H4", "H1"] as Timeframe[]).map((tf) => (
-              <button key={tf} onClick={() => setTimeframe(tf)} className={`rounded-lg px-5 py-2 text-xs font-semibold transition ${timeframe === tf ? "bg-white text-black" : "text-zinc-500 hover:text-white"}`}>
+              <button key={tf} onClick={() => setTimeframe(tf)} className={`min-w-0 flex-1 rounded-lg px-1 py-2 text-xs font-semibold transition ${timeframe === tf ? "bg-white text-black" : "text-zinc-500 hover:text-white"}`}>
                 {tf}
               </button>
             ))}
