@@ -91,6 +91,7 @@ export default function TrainingPage() {
   const [retryCount, setRetryCount] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [totalCandles, setTotalCandles] = useState(0);
+  const [candleCount, setCandleCount] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [pendingReviewId, setPendingReviewId] = useState<number | null>(null);
   const [pendingIdeaPromptId, setPendingIdeaPromptId] = useState<number | null>(null);
@@ -740,6 +741,7 @@ export default function TrainingPage() {
 
         // Only historical candles up to the selected point reach the chart.
         series.setData(replayCandles);
+        setCandleCount(replayCandles.length);
         chart.priceScale("right").applyOptions({ autoScale: true });
         chart.timeScale().setVisibleLogicalRange({
           from: Math.max(-1, initialIndex - 70),
@@ -766,6 +768,7 @@ export default function TrainingPage() {
       setLastPrice("—");
       setCurrentIndex(0);
       setTotalCandles(0);
+      setCandleCount(0);
       setCurrentReplayTime(null);
       setIsPlaying(false);
       setPendingReviewId(null);
@@ -1309,10 +1312,7 @@ export default function TrainingPage() {
             </div>}
             {reviewMode && <div className="rounded-lg border border-white/10 px-3 py-3 text-xs text-zinc-400">Режим анализа · редактирование отключено</div>}
           </section>
-        {reviewMode && <section className="training-review urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Достигнут тейк-профит" : "Сделка закрыта по стоп-лоссу"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
-        </aside>
-        <section className="training-chart-panel urxo-panel overflow-hidden">
-          {!reviewMode && <section className="training-playback urxo-panel mt-4 p-4 md:p-5">
+        {!reviewMode && <section className="training-playback urxo-panel mt-4 p-4 md:p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold tracking-wide text-white">ИСТОРИЧЕСКОЕ ВОСПРОИЗВЕДЕНИЕ</p>
@@ -1321,6 +1321,20 @@ export default function TrainingPage() {
               <span className="text-xs tabular-nums text-zinc-400">
                 {totalCandles ? `${currentIndex + 1} / ${totalCandles}` : "—"}
               </span>
+            </div>
+
+            <div className="training-candle-increment flex flex-wrap gap-2 mb-3">
+              {[1, 5, 10].map((count) => (
+                <button
+                  key={count}
+                  type="button"
+                  aria-label={`Добавить ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
+                  title={`Вперёд на ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
+                  disabled={!hasData || currentIndex >= totalCandles - 1}
+                  onClick={() => { setIsPlaying(false); revealCandlesAt(currentIndex + count); }}
+                  className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+                >+{count} свеч{count === 1 ? "а" : count < 5 ? "и" : "ей"}</button>
+              ))}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -1371,17 +1385,7 @@ export default function TrainingPage() {
                 disabled={!hasData || loading || reviewMode}
                 className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
               >Пропустить <SkipForward size={15} /></button>
-              {[1, 5, 10].map((count) => (
-                <button
-                  key={count}
-                  type="button"
-                  aria-label={`Добавить ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
-                  title={`Вперёд на ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
-                  disabled={!hasData || currentIndex >= totalCandles - 1}
-                  onClick={() => { setIsPlaying(false); revealCandlesAt(currentIndex + count); }}
-                  className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-                >+{count} свеч{count === 1 ? "а" : count < 5 ? "и" : "ей"}</button>
-              ))}
+
               <button
                 aria-label="К последней свече"
                 title="К последней свече"
@@ -1423,7 +1427,10 @@ export default function TrainingPage() {
               </div>
             </div>
           </section>}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
+        {reviewMode && <section className="training-review urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Достигнут тейк-профит" : "Сделка закрыта по стоп-лоссу"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
+        </aside>
+        <section className="training-chart-panel urxo-panel overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
             <div className="flex items-center gap-3">
               <BarChart3 size={18} className="text-zinc-400" />
               <span className="text-xs font-semibold">График цены</span>
@@ -1494,6 +1501,22 @@ export default function TrainingPage() {
           </div>
         </section>
 
+        {!reviewMode && <div className="training-metrics mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
+          {[
+            { label: "Инструмент", value: selectedInstrument.label },
+            { label: "Таймфрейм", value: timeframe },
+            { label: "Источник данных", value: loading ? "Загрузка…" : hasData ? "Dukascopy CSV" : "Недоступен" },
+            { label: "Период истории", value: dateRange },
+            { label: "Начало сессии (UTC)", value: sessionTime === null ? "—" : sessionDateLabel },
+            { label: "Текущее время (UTC)", value: currentReplayDateLabel },
+            { label: "Свечей на графике", value: loading ? "—" : String(candleCount) },
+          ].map((item) => (
+            <div key={item.label} className="rounded-xl border border-white/[0.08] bg-[#111111] p-5">
+              <p className="text-xs text-zinc-500">{item.label}</p>
+              <p className="mt-2 text-sm font-semibold">{item.value}</p>
+            </div>
+          ))}
+        </div>}
       </div>
 
       {settingsOpen && (
