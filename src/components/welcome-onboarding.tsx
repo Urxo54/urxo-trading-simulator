@@ -290,8 +290,6 @@ export default function WelcomeOnboarding() {
     };
   }, [visible, closeIntro]);
 
-  const skip = () => closeIntro();
-
   if (!visible) return null;
   return (
     <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}${finalReady ? " final-ready" : ""}`} aria-label="URXO Trading Simulator intro" style={{ position: "fixed", inset: 0, zIndex: 2147483647, overflow: "hidden", background: "radial-gradient(ellipse at 50% 48%, #101a0a 0%, #080d06 42%, #030403 100%)", color: "#f4f7ef", isolation: "isolate", opacity: closing ? 0 : 1, pointerEvents: closing ? "none" : "auto" }}>
