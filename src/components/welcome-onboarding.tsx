@@ -103,14 +103,20 @@ export default function WelcomeOnboarding() {
           hostRef.current.appendChild(renderer.domElement);
 
           const lime = new THREE.Color(0xbfff00);
-          // Mostly straight flight with exactly two broad turns: right, then left.
+          // Long straight approach, one broad right-hand sweep, then one broad left-hand sweep.
           path = new THREE.CatmullRomCurve3([
             new THREE.Vector3(0, 0, 10),
-            new THREE.Vector3(0, 0, -24),
-            new THREE.Vector3(0, 0, -40),
-            new THREE.Vector3(8, 0, -60),
-            new THREE.Vector3(8, 0, -82),
-            new THREE.Vector3(0, 0, -102),
+            new THREE.Vector3(0, 0, -55),
+            new THREE.Vector3(0, 0, -100),
+            new THREE.Vector3(1, 0, -125),
+            new THREE.Vector3(7, 0, -150),
+            new THREE.Vector3(16, 0, -175),
+            new THREE.Vector3(24, 0, -200),
+            new THREE.Vector3(24, 0, -225),
+            new THREE.Vector3(16, 0, -250),
+            new THREE.Vector3(7, 0, -275),
+            new THREE.Vector3(1, 0, -300),
+            new THREE.Vector3(0, 0, -325),
             new THREE.Vector3(0, 0, -380)
           ], false, "catmullrom", 0.45);
           const tunnel = new THREE.Mesh(
