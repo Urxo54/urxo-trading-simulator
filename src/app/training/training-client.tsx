@@ -413,7 +413,7 @@ export default function TrainingPage() {
     const palette = getChartPalette();
     const chart = createChart(container, {
       width: Math.max(container.clientWidth, 320),
-      height: 520,
+      height: Math.max(container.clientHeight, 320),
       layout: {
         background: { type: ColorType.Solid, color: palette.background },
         textColor: palette.text,
@@ -655,7 +655,7 @@ export default function TrainingPage() {
 
       chart.applyOptions({
         width: Math.max(container.clientWidth, 320),
-        height: 520,
+        height: Math.max(container.clientHeight, 320),
       });
       chart.priceScale("right").applyOptions({ autoScale: true });
       const replayIndex = replayIndexRef.current;
@@ -1268,7 +1268,7 @@ export default function TrainingPage() {
         </div>
       </header>
 
-      <div className="training-layout mx-auto max-w-[1900px] p-4 md:p-6 xl:p-7">
+      <div className="training-layout w-full max-w-none p-3 md:p-4 xl:p-5">
         <div className="training-heading mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs text-zinc-500">Рынок / {reviewMode ? "Разбор сделки" : "Историческое воспроизведение"} / {selectedInstrument.shortLabel}</p>
