@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 declare global {
   interface Window {
@@ -32,9 +33,11 @@ function loadScript(src: string, globalName: "THREE" | "gsap") {
 }
 
 export default function WelcomeOnboarding() {
+  const router = useRouter();
   const hostRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [closing, setClosing] = useState(false);
+  const [finalReady, setFinalReady] = useState(false);
   const closingRef = useRef(false);
 
   useEffect(() => {
@@ -46,16 +49,8 @@ export default function WelcomeOnboarding() {
     let frame = 0;
     let timeline: any;
     let fallbackTimer = 0;
+    let finaleTimer = 0;
     let resizeHandler: (() => void) | undefined;
-
-    const finish = () => {
-      if (closingRef.current || disposed) return;
-      closingRef.current = true;
-      setClosing(true);
-      window.setTimeout(() => {
-        if (!disposed) setVisible(false);
-      }, 720);
-    };
 
     const buildScene = async () => {
       try {
@@ -64,6 +59,7 @@ export default function WelcomeOnboarding() {
         // CSS fallback remains animated if a CDN is unavailable.
       }
       if (disposed || !hostRef.current) return;
+      finaleTimer = window.setTimeout(() => { if (!disposed) setFinalReady(true); }, 4300);
 
       const THREE = window.THREE;
       if (THREE) {
@@ -108,7 +104,7 @@ export default function WelcomeOnboarding() {
           const wickMat = new THREE.MeshBasicMaterial({ color: 0xcaff65, transparent: true, opacity: 0.72 });
           const upMat = new THREE.MeshBasicMaterial({ color: 0xbfff00, emissive: 0x354d00 });
           const downMat = new THREE.MeshBasicMaterial({ color: 0xc9d2bd, transparent: true, opacity: 0.68 });
-          for (let i = 0; i < 145; i++) {
+          for (let i = 0; i < 360; i++) {
             const angle = Math.random() * Math.PI * 2;
             const z = 4 - Math.random() * 105;
             const radius = 5.55 + Math.random() * 0.08;
@@ -126,8 +122,23 @@ export default function WelcomeOnboarding() {
           }
           scene.add(candleGroup);
 
+          // Multiple glowing price traces wrap around the tunnel walls.
+          for (let trace = 0; trace < 18; trace++) {
+            const points = [];
+            const baseAngle = (trace / 18) * Math.PI * 2;
+            for (let step = 0; step <= 150; step++) {
+              const progress = step / 150;
+              const z = 5 - progress * 112;
+              const angle = baseAngle + Math.sin(progress * 18 + trace) * 0.12;
+              const radius = 5.78 + Math.sin(progress * 31 + trace * 0.8) * 0.16 + Math.sin(progress * 9 + trace) * 0.1;
+              points.push(new THREE.Vector3(Math.cos(angle) * radius, Math.sin(angle) * radius, z));
+            }
+            const traceMaterial = new THREE.LineBasicMaterial({ color: trace % 3 === 0 ? 0xbfff00 : 0x739b2b, transparent: true, opacity: trace % 3 === 0 ? 0.72 : 0.34 });
+            scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), traceMaterial));
+          }
+
           // Floating data panes with procedurally drawn market traces.
-          for (let p = 0; p < 10; p++) {
+          for (let p = 0; p < 28; p++) {
             const canvas = document.createElement("canvas");
             canvas.width = 512; canvas.height = 256;
             const ctx = canvas.getContext("2d");
@@ -153,9 +164,9 @@ export default function WelcomeOnboarding() {
               new THREE.PlaneGeometry(3.1, 1.55),
               new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
             );
-            const angle = (p / 10) * Math.PI * 2;
-            const radius = 5.45;
-            pane.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 2 - p * 10.5);
+            const angle = (p / 28) * Math.PI * 2 + (Math.floor(p / 7) % 2) * 0.12;
+            const radius = 5.42;
+            pane.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 2 - p * 3.85);
             pane.lookAt(0, 0, pane.position.z - 1);
             scene.add(pane);
           }
@@ -200,20 +211,20 @@ export default function WelcomeOnboarding() {
           frame = requestAnimationFrame(render);
 
           if (window.gsap) {
-            timeline = window.gsap.timeline({ onComplete: finish });
+            timeline = window.gsap.timeline();
             timeline.to(camera.position, { z: -42, duration: 3.95, ease: "power3.inOut" }, 0);
             timeline.to(camera.rotation, { x: 0.015, y: -0.02, duration: 3.6, ease: "sine.inOut" }, 0);
             timeline.to(".urxo-motion-logo", { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.85, ease: "power3.out" }, 3.72);
             timeline.fromTo(".urxo-motion-subtitle", { opacity: 0, y: 12, letterSpacing: "0.5em" }, { opacity: 0.82, y: 0, letterSpacing: "0.32em", duration: 0.65, ease: "power2.out" }, 4.02);
-            timeline.to(".urxo-motion-intro", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 4.95);
+            timeline.to(".urxo-motion-dashboard", { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "back.out(1.5)" }, 4.48);
           } else {
-            fallbackTimer = window.setTimeout(finish, 5200);
+            // Keep the finale visible until the visitor chooses an action.
           }
         } catch {
-          fallbackTimer = window.setTimeout(finish, 5200);
+          // Static finale remains available if WebGL initialization fails.
         }
       } else {
-        fallbackTimer = window.setTimeout(finish, 5200);
+        // The visitor can continue from the static fallback screen.
       }
     };
 
@@ -221,6 +232,7 @@ export default function WelcomeOnboarding() {
     return () => {
       disposed = true;
       window.clearTimeout(fallbackTimer);
+      window.clearTimeout(finaleTimer);
       if (timeline) timeline.kill();
       cancelAnimationFrame(frame);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
@@ -231,17 +243,23 @@ export default function WelcomeOnboarding() {
     };
   }, [visible]);
 
-  const skip = () => {
+  const closeIntro = (destination?: string) => {
     if (closingRef.current) return;
     closingRef.current = true;
     setClosing(true);
-    window.setTimeout(() => setVisible(false), 720);
+    window.setTimeout(() => {
+      setVisible(false);
+      if (destination) router.push(destination);
+    }, 720);
   };
+
+  const skip = () => closeIntro();
+  const enterDashboard = () => closeIntro("/");
 
   if (!visible) return null;
 
   return (
-    <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}`} aria-label="URXO Trading Simulator intro">
+    <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}${finalReady ? " final-ready" : ""}`} aria-label="URXO Trading Simulator intro">
       <div className="urxo-motion-vignette" aria-hidden="true" />
       <div className="urxo-motion-hud" aria-hidden="true">
         <span>URXO / MARKET ENGINE</span><span>LIVE SIMULATION&nbsp;&nbsp;·&nbsp;&nbsp;01</span>
@@ -250,6 +268,7 @@ export default function WelcomeOnboarding() {
       <div className="urxo-motion-center" aria-hidden="true">
         <div className="urxo-motion-logo">URXO</div>
         <div className="urxo-motion-subtitle">TRADING SIMULATOR</div>
+        <button className="urxo-motion-dashboard" type="button" onClick={enterDashboard}><span>ВОЙТИ В ДАШБОРД</span><span className="urxo-motion-dashboard-arrow">↗</span></button>
       </div>
       <div className="urxo-motion-bottom" aria-hidden="true"><span>MARKET DATA STREAM</span><span>PRECISION · SPEED · DISCIPLINE</span></div>
       <style jsx global>{`
@@ -265,7 +284,13 @@ export default function WelcomeOnboarding() {
         .urxo-motion-logo{opacity:0;transform:scale(.82);filter:blur(14px);color:#f2f5ed;font:600 clamp(68px,13vw,156px)/.9 Inter,Arial,sans-serif;letter-spacing:-.09em;text-shadow:0 0 18px rgba(191,255,0,.38),0 0 64px rgba(191,255,0,.2)}
         .urxo-motion-logo:after{content:"";display:block;width:72%;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#bfff00,transparent);box-shadow:0 0 18px #bfff00}
         .urxo-motion-subtitle{opacity:0;margin-top:22px;color:#c9ef8a;font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.32em}
-        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}}
+        .urxo-motion-dashboard{display:flex;align-items:center;gap:26px;margin-top:34px;padding:15px 22px;opacity:0;transform:translateY(14px) scale(.96);border:1px solid rgba(191,255,0,.62);border-radius:3px;background:linear-gradient(110deg,rgba(191,255,0,.16),rgba(191,255,0,.045));color:#efffd1;font:600 10px/1 ui-monospace,monospace;letter-spacing:.2em;box-shadow:0 0 28px rgba(191,255,0,.13),inset 0 0 18px rgba(191,255,0,.05);transition:background .25s,border-color .25s,box-shadow .25s,opacity .7s,transform .7s}
+        .urxo-motion-dashboard:hover{background:rgba(191,255,0,.22);border-color:#d6ff66;box-shadow:0 0 42px rgba(191,255,0,.3)}
+        .urxo-motion-dashboard-arrow{color:#bfff00;font-size:18px}
+        .urxo-motion-intro.final-ready .urxo-motion-logo{opacity:1;transform:scale(1);filter:blur(0)}
+        .urxo-motion-intro.final-ready .urxo-motion-subtitle{opacity:.82}
+        .urxo-motion-intro.final-ready .urxo-motion-dashboard{opacity:1;transform:translateY(0) scale(1)}
+        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}}
         @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
       `}</style>
     </div>
