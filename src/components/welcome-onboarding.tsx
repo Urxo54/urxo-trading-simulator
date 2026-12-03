@@ -301,6 +301,8 @@ export default function WelcomeOnboarding() {
             renderer = undefined;
           }
         }
+      }).catch(() => {
+        // Keep the immediate CSS intro running when the CDN is unavailable.
       });
     };
 
