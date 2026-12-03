@@ -279,7 +279,6 @@ export default function WelcomeOnboarding() {
     void buildScene();
     return () => {
       disposed = true;
-      window.clearTimeout(advanceTimer);
       cancelAnimationFrame(frame);
       cancelAnimationFrame(flightFrame);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
