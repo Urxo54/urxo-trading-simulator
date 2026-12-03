@@ -278,19 +278,26 @@ export default function WelcomeOnboarding() {
           window.addEventListener("resize", resizeHandler);
 
           const lookTarget = new THREE.Vector3();
+          const cameraForward = new THREE.Vector3();
+          const cameraUp = new THREE.Vector3();
+          const worldUp = new THREE.Vector3(0, 1, 0);
           const render = () => {
             if (disposed) return;
             const t = Math.max(0, Math.min(1, flightProgress.value));
             const now = performance.now();
             camera.position.copy(path.getPointAt(t));
+            cameraForward.copy(path.getTangentAt(t)).normalize();
             lookTarget.copy(path.getPointAt(Math.min(1, t + 0.014)));
             if (!flyingRef.current && currentStage === 3) {
               const breathe = now * 0.00045;
               camera.position.y += Math.sin(breathe) * 0.008;
             }
-            camera.up.set(0, 1, 0);
+            // Keep the camera's up axis perpendicular to the tunnel direction.
+            // A fixed world-up vector can cause sudden roll changes on curved spline sections.
+            cameraUp.copy(worldUp).addScaledVector(cameraForward, -worldUp.dot(cameraForward));
+            if (cameraUp.lengthSq() < 0.0001) cameraUp.set(1, 0, 0);
+            camera.up.copy(cameraUp.normalize());
             camera.lookAt(lookTarget);
-            camera.rotation.z = Math.sin(now * 0.0005) * (!flyingRef.current ? 0.00035 : 0);
             const breath = 0.5 + 0.5 * Math.sin(now * 0.00072);
             ambient.intensity = 1.05 + breath * 0.42;
             endGlow.intensity = 1.55 + breath * 1.05;
