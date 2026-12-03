@@ -1313,120 +1313,120 @@ export default function TrainingPage() {
             </div>}
             {reviewMode && <div className="rounded-lg border border-white/10 px-3 py-3 text-xs text-zinc-400">Режим анализа · редактирование отключено</div>}
           </section>
-        {!reviewMode && <section className="training-playback urxo-panel mt-4 p-4 md:p-5">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold tracking-wide text-white">ИСТОРИЧЕСКОЕ ВОСПРОИЗВЕДЕНИЕ</p>
-              <p className="mt-1 text-[11px] text-zinc-500">Свечи открываются постепенно — будущая история скрыта</p>
-            </div>
-            <span className="text-xs tabular-nums text-zinc-400">
-              {totalCandles ? `${currentIndex + 1} / ${totalCandles}` : "—"}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              aria-label="Вернуться к первой свече"
-              title="К первой свече"
-              disabled={!hasData || currentIndex <= 0}
-              onClick={() => revealCandlesAt(0)}
-              className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-            ><SkipBack size={17} /></button>
-            <button
-              aria-label="Назад на 50 свечей"
-              title="Назад на 50 свечей"
-              disabled={!hasData || currentIndex <= 0}
-              onClick={() => revealCandlesAt(currentIndex - 50)}
-              className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-            ><Rewind size={17} /></button>
-            <button
-              aria-label="Предыдущая свеча"
-              title="Предыдущая свеча"
-              disabled={!hasData || currentIndex <= 0}
-              onClick={() => revealCandlesAt(currentIndex - 1)}
-              className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-            ><StepBack size={17} /></button>
-            <button
-              aria-label={isPlaying ? "Пауза" : "Воспроизвести"}
-              title={isPlaying ? "Пауза" : "Воспроизвести"}
-              disabled={!hasData || currentIndex >= totalCandles - 1}
-              onClick={() => {
-                if (isPlaying) { setIsPlaying(false); return; }
-                if (pendingReviewId !== null || tradeResult !== null) return;
-                const hasOrder = marks.some((mark) =>
-                  (mark.type === "long" || mark.type === "short") &&
-                  (mark.orderType === "pending" || mark.orderType === "market")
-                );
-                if (!hasOrder) {
-                  window.alert("Сначала выставь позицию или лимитный ордер, затем запускай воспроизведение.");
-                  return;
-                }
-                setIsPlaying(true);
-              }}
-              className="urxo-accent rounded-lg px-4 py-2 transition disabled:cursor-not-allowed disabled:opacity-30"
-            >{isPlaying ? <Pause size={17} /> : <Play size={17} />}</button>
-            <button
-              type="button"
-              title="Пропустить график"
-              onClick={skipCurrentChart}
-              disabled={!hasData || loading || reviewMode}
-              className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-            >Пропустить <SkipForward size={15} /></button>
-            {[1, 5, 10].map((count) => (
-              <button
-                key={count}
-                type="button"
-                aria-label={`Добавить ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
-                title={`Вперёд на ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
-                disabled={!hasData || currentIndex >= totalCandles - 1}
-                onClick={() => { setIsPlaying(false); revealCandlesAt(currentIndex + count); }}
-                className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-              >+{count} свеч{count === 1 ? "а" : count < 5 ? "и" : "ей"}</button>
-            ))}
-            <button
-              aria-label="К последней свече"
-              title="К последней свече"
-              disabled={!hasData || currentIndex >= totalCandles - 1}
-              onClick={() => { setIsPlaying(false); revealCandlesAt(totalCandles - 1); }}
-              className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-            ><SkipForward size={17} /></button>
-
-            <label className="ml-auto flex items-center gap-2 text-[11px] text-zinc-500">
-              Скорость
-              <select
-                value={playbackSpeed}
-                onChange={(event) => setPlaybackSpeed(Number(event.target.value))}
-                className="rounded-lg border border-white/10 bg-[#151515] px-2 py-2 text-xs text-white outline-none"
-              >
-                <option value={1}>1x</option>
-                <option value={2}>2x</option>
-                <option value={5}>5x</option>
-                <option value={10}>10x</option>
-              </select>
-            </label>
-          </div>
-
-          <div className="mt-5">
-            <input
-              aria-label="Позиция в исторических данных"
-              type="range"
-              min={0}
-              max={Math.max(totalCandles - 1, 0)}
-              value={Math.min(currentIndex, Math.max(totalCandles - 1, 0))}
-              disabled={!hasData || totalCandles <= 1}
-              onChange={(event) => { setIsPlaying(false); revealCandlesAt(Number(event.target.value)); }}
-              className="w-full cursor-pointer accent-white disabled:cursor-not-allowed"
-            />
-            <div className="mt-2 flex items-center justify-between gap-3 text-[10px] text-zinc-500">
-              <span>Начало истории</span>
-              <span className="text-zinc-300">{currentReplayDateLabel}</span>
-              <span>Конец истории</span>
-            </div>
-          </div>
-        </section>}
         {reviewMode && <section className="training-review urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Достигнут тейк-профит" : "Сделка закрыта по стоп-лоссу"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
         </aside>
         <section className="training-chart-panel urxo-panel overflow-hidden">
+          {!reviewMode && <section className="training-playback urxo-panel mt-4 p-4 md:p-5">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-white">ИСТОРИЧЕСКОЕ ВОСПРОИЗВЕДЕНИЕ</p>
+                <p className="mt-1 text-[11px] text-zinc-500">Свечи открываются постепенно — будущая история скрыта</p>
+              </div>
+              <span className="text-xs tabular-nums text-zinc-400">
+                {totalCandles ? `${currentIndex + 1} / ${totalCandles}` : "—"}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                aria-label="Вернуться к первой свече"
+                title="К первой свече"
+                disabled={!hasData || currentIndex <= 0}
+                onClick={() => revealCandlesAt(0)}
+                className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+              ><SkipBack size={17} /></button>
+              <button
+                aria-label="Назад на 50 свечей"
+                title="Назад на 50 свечей"
+                disabled={!hasData || currentIndex <= 0}
+                onClick={() => revealCandlesAt(currentIndex - 50)}
+                className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+              ><Rewind size={17} /></button>
+              <button
+                aria-label="Предыдущая свеча"
+                title="Предыдущая свеча"
+                disabled={!hasData || currentIndex <= 0}
+                onClick={() => revealCandlesAt(currentIndex - 1)}
+                className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+              ><StepBack size={17} /></button>
+              <button
+                aria-label={isPlaying ? "Пауза" : "Воспроизвести"}
+                title={isPlaying ? "Пауза" : "Воспроизвести"}
+                disabled={!hasData || currentIndex >= totalCandles - 1}
+                onClick={() => {
+                  if (isPlaying) { setIsPlaying(false); return; }
+                  if (pendingReviewId !== null || tradeResult !== null) return;
+                  const hasOrder = marks.some((mark) =>
+                    (mark.type === "long" || mark.type === "short") &&
+                    (mark.orderType === "pending" || mark.orderType === "market")
+                  );
+                  if (!hasOrder) {
+                    window.alert("Сначала выставь позицию или лимитный ордер, затем запускай воспроизведение.");
+                    return;
+                  }
+                  setIsPlaying(true);
+                }}
+                className="urxo-accent rounded-lg px-4 py-2 transition disabled:cursor-not-allowed disabled:opacity-30"
+              >{isPlaying ? <Pause size={17} /> : <Play size={17} />}</button>
+              <button
+                type="button"
+                title="Пропустить график"
+                onClick={skipCurrentChart}
+                disabled={!hasData || loading || reviewMode}
+                className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+              >Пропустить <SkipForward size={15} /></button>
+              {[1, 5, 10].map((count) => (
+                <button
+                  key={count}
+                  type="button"
+                  aria-label={`Добавить ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
+                  title={`Вперёд на ${count} свеч${count === 1 ? "у" : count < 5 ? "и" : "ей"}`}
+                  disabled={!hasData || currentIndex >= totalCandles - 1}
+                  onClick={() => { setIsPlaying(false); revealCandlesAt(currentIndex + count); }}
+                  className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+                >+{count} свеч{count === 1 ? "а" : count < 5 ? "и" : "ей"}</button>
+              ))}
+              <button
+                aria-label="К последней свече"
+                title="К последней свече"
+                disabled={!hasData || currentIndex >= totalCandles - 1}
+                onClick={() => { setIsPlaying(false); revealCandlesAt(totalCandles - 1); }}
+                className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+              ><SkipForward size={17} /></button>
+
+              <label className="ml-auto flex items-center gap-2 text-[11px] text-zinc-500">
+                Скорость
+                <select
+                  value={playbackSpeed}
+                  onChange={(event) => setPlaybackSpeed(Number(event.target.value))}
+                  className="rounded-lg border border-white/10 bg-[#151515] px-2 py-2 text-xs text-white outline-none"
+                >
+                  <option value={1}>1x</option>
+                  <option value={2}>2x</option>
+                  <option value={5}>5x</option>
+                  <option value={10}>10x</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="mt-5">
+              <input
+                aria-label="Позиция в исторических данных"
+                type="range"
+                min={0}
+                max={Math.max(totalCandles - 1, 0)}
+                value={Math.min(currentIndex, Math.max(totalCandles - 1, 0))}
+                disabled={!hasData || totalCandles <= 1}
+                onChange={(event) => { setIsPlaying(false); revealCandlesAt(Number(event.target.value)); }}
+                className="w-full cursor-pointer accent-white disabled:cursor-not-allowed"
+              />
+              <div className="mt-2 flex items-center justify-between gap-3 text-[10px] text-zinc-500">
+                <span>Начало истории</span>
+                <span className="text-zinc-300">{currentReplayDateLabel}</span>
+                <span>Конец истории</span>
+              </div>
+            </div>
+          </section>}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
             <div className="flex items-center gap-3">
               <BarChart3 size={18} className="text-zinc-400" />
@@ -1498,22 +1498,6 @@ export default function TrainingPage() {
           </div>
         </section>
 
-        {!reviewMode && <div className="training-metrics mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
-          {[
-            { label: "Инструмент", value: selectedInstrument.label },
-            { label: "Таймфрейм", value: timeframe },
-            { label: "Источник данных", value: loading ? "Загрузка…" : hasData ? "Dukascopy CSV" : "Недоступен" },
-            { label: "Период истории", value: dateRange },
-            { label: "Начало сессии (UTC)", value: sessionTime === null ? "—" : sessionDateLabel },
-            { label: "Текущее время (UTC)", value: currentReplayDateLabel },
-            { label: "Свечей на графике", value: loading ? "—" : String(candleCount) },
-          ].map((item) => (
-            <div key={item.label} className="rounded-xl border border-white/[0.08] bg-[#111111] p-5">
-              <p className="text-xs text-zinc-500">{item.label}</p>
-              <p className="mt-2 text-sm font-semibold">{item.value}</p>
-            </div>
-          ))}
-        </div>}
       </div>
 
       {settingsOpen && (
