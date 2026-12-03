@@ -243,8 +243,6 @@ export default function WelcomeOnboarding() {
             renderer.render(scene, camera);
             frame = requestAnimationFrame(render);
           };
-
-          };
           frame = requestAnimationFrame(render);
 
           const featureStops = [0.225, 0.475, 0.725, 0.86];
