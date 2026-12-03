@@ -1943,17 +1943,18 @@ body { background:var(--urxo-ink);color:var(--urxo-copy); }
 .training-tools-grid>span { display:none; }
 .training-chart { min-height:560px!important;height:560px!important;background:#0b100b!important; }
 .training-chart-panel .border-b,.training-chart-panel .border-t { border-color:var(--urxo-line); }
-.training-playback,.training-review { grid-column:auto;grid-row:auto; }
+.training-playback { display:block;width:100%;margin:0 0 14px!important;padding:14px 18px!important;border:0;border-bottom:1px solid var(--urxo-line);border-radius:0;background:transparent;box-shadow:none; }
+.training-review { grid-column:auto;grid-row:auto; }
 .training-metrics { grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
 .training-metrics>div { border:1px solid var(--urxo-line);border-radius:12px;background:rgba(255,255,255,.025);padding:13px 15px; }
 .training-metrics>div p:first-child { color:var(--urxo-muted);font-size:10px; }
 .training-metrics>div p:last-child { color:var(--urxo-copy);font-size:12px; }
 .training-playback input[type="range"] { accent-color:var(--urxo-lime); }
 .training-playback>div:first-child { align-items:flex-start; }
-.training-playback>div:nth-child(2) { display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); }
-.training-playback>div:nth-child(2)>button { min-width:0;justify-content:center; }
-.training-playback label { grid-column:1/-1;margin:4px 0 0;justify-content:space-between; }
-.training-playback>div:last-child { margin-top:14px; }
+.training-playback>div:nth-child(2) { display:flex;flex-wrap:wrap;align-items:center;gap:8px; }
+.training-playback>div:nth-child(2)>button { min-width:38px;justify-content:center;white-space:nowrap; }
+.training-playback label { margin:4px 0 0 auto;justify-content:space-between; }
+.training-playback>div:last-child { margin-top:10px; }
 .training-layout .training-chart-panel { margin:0; }
 .training-layout .training-playback,.training-layout .training-review { margin:0; }
 .urxo-shell .urxo-topbar { border-bottom-color:var(--urxo-line); }
@@ -2011,7 +2012,8 @@ html[data-theme="light"] .training-metrics>div p:last-child { color:#26372a; }
   .training-layout { padding:12px;gap:12px; }
   .training-chart { min-height:480px!important;height:480px!important; }
   .training-tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .training-playback>div:nth-child(2) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .training-playback>div:nth-child(2) { gap:6px; }
+  .training-playback>div:nth-child(2)>button { padding-left:9px;padding-right:9px; }
 }
 
 
