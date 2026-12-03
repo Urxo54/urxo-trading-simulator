@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
 import {
-  Activity, AlertCircle, BarChart3, CheckCircle2, CandlestickChart, ChevronDown,
-  ChevronRight, CircleHelp, Clock3, Database, Home, LayoutGrid, LoaderCircle,
+  Activity, AlertCircle, BarChart3, CandlestickChart, ChevronDown,
+  ChevronRight, CircleHelp, Clock3, Database, Home, LoaderCircle,
   Play, Settings, ShieldCheck, TrendingUp, Upload, Wallet, Search, Bell,
 } from "lucide-react";
 
