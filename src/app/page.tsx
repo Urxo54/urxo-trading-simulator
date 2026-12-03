@@ -5,12 +5,12 @@ import Link from "next/link";
 import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
 import {
   Activity, AlertCircle, BarChart3, CandlestickChart, ChevronDown,
-  ChevronRight, CircleHelp, Clock3, Database, Home, LoaderCircle,
+  ChevronRight, CircleHelp, Clock3, Database, Home as HomeIcon, LoaderCircle,
   Play, Settings, ShieldCheck, TrendingUp, Upload, Wallet, Search, Bell,
 } from "lucide-react";
 
 const menu = [
-  { label: "Обзор", href: "/", icon: Home, active: true },
+  { label: "Обзор", href: "/", icon: HomeIcon, active: true },
   { label: "Тренировка", href: "/training", icon: CandlestickChart },
   { label: "Статистика", href: "/statistics", icon: BarChart3 },
   { label: "История", href: "/history", icon: Clock3 },
