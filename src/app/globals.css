@@ -2015,3 +2015,19 @@ html[data-theme="light"] .training-metrics>div p:last-child { color:#26372a; }
   .training-tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .training-playback>div:nth-child(2) { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+
+/* Retire the previous pale-green accent tokens left in legacy page markup. */
+.urxo-workspace-page [class~="text-[#b8f28b]"],.urxo-shell [class~="text-[#b8f28b]"],
+.urxo-terminal [class~="text-[#c6ff32]"],.urxo-terminal [class~="text-[#b8f28b]"] { color:var(--urxo-lime)!important; }
+.urxo-workspace-page [class~="bg-[#b8f28b]/10"],.urxo-shell [class~="bg-[#b8f28b]/10"] { background:var(--urxo-lime-soft)!important; }
+.urxo-workspace-page [class~="hover:border-[#b8f28b]/30"]:hover,
+.urxo-workspace-page [class~="hover:text-[#b8f28b]"]:hover { border-color:rgba(210,255,36,.28)!important;color:var(--urxo-lime)!important; }
+.urxo-workspace-page [stroke="#b8f28b"] { stroke:var(--urxo-lime); }
+html[data-theme="light"] .urxo-workspace-page [class~="text-[#d2ff24]"],
+html[data-theme="light"] .urxo-shell [class~="text-[#d2ff24]"],
+html[data-theme="light"] .urxo-terminal [class~="text-[#c6ff32]"],
+html[data-theme="light"] .urxo-terminal [class~="text-[#d2ff24]"] { color:#6f9848!important; }
+html[data-theme="light"] .urxo-workspace-page [stroke="#b8f28b"] { stroke:#82ad55; }
+html[data-theme="light"] .urxo-workspace-page [class~="bg-[#d2ff24]/10"] { background:#edf5e6!important; }
+html[data-theme="light"] .urxo-workspace-page [class~="hover:border-[#b8f28b]/30"]:hover { border-color:rgba(108,157,72,.28)!important; }
