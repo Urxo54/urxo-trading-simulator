@@ -300,7 +300,7 @@ export default function WelcomeOnboarding() {
             }
             camera.up.set(0, 1, 0);
             camera.lookAt(lookTarget);
-            camera.rotateZ(Math.sin(now * 0.00048) * (flyingRef.current ? 0.0015 : 0.004));
+            camera.rotation.z = Math.sin(now * 0.00048) * (flyingRef.current ? 0.0015 : 0.004);
             const breath = 0.5 + 0.5 * Math.sin(performance.now() * 0.00072);
             ambient.intensity = 1.05 + breath * 0.42;
             endGlow.intensity = 1.55 + breath * 1.05;
