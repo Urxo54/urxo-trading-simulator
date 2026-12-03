@@ -1832,7 +1832,7 @@ html[data-theme="light"] .urxo-shell .urxo-topbar h1,
 html[data-theme="light"] .urxo-shell .urxo-topbar .text-sm { color:#18231c; }
 html[data-theme="light"] .urxo-shell .urxo-topbar button { border-color:rgba(31,53,37,.13);color:#516257; }
 html[data-theme="light"] .urxo-shell .urxo-topbar button:hover { background:#edf3eb;border-color:rgba(108,157,72,.3); }
-html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .bg-\\[\\#111111\\] { background:#fff;border-color:rgba(31,53,37,.12); }
+html[data-theme="light"]  .urxo-shell .urxo-topbar+.mx-auto [class~="bg-[#111111]"] { background:#fff;border-color:rgba(31,53,37,.12); }
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-white { color:#18231c!important; }
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-300,
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-400 { color:#58685d!important; }
