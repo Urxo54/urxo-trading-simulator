@@ -1298,6 +1298,18 @@ html[data-theme="light"] .urxo-theme-preview.is-light .preview-sidebar { backgro
         @media(max-width:640px){.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{width:calc(100% - 28px);padding:18px 12px}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
         @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
 
+/* Final URXO tunnel intro polish */
+.urxo-motion-intro { background:radial-gradient(ellipse at 50% 48%,#111b0b 0%,#070b06 48%,#020302 100%); }
+.urxo-motion-vignette { background:radial-gradient(ellipse at center,rgba(160,220,55,.075) 0%,transparent 42%,rgba(0,0,0,.2) 66%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.28),transparent 24%,transparent 76%,rgba(0,0,0,.42)); }
+.urxo-motion-center { gap:0; }
+.urxo-motion-logo { text-shadow:0 0 22px rgba(191,255,0,.32),0 0 76px rgba(191,255,0,.18); }
+.urxo-motion-logo:after { width:58%;height:1px;margin:14px auto 0;opacity:.85; }
+.urxo-motion-subtitle { margin-top:17px;letter-spacing:.38em; }
+.urxo-motion-dashboard { margin-top:30px;border-radius:6px;backdrop-filter:blur(12px); }
+.urxo-motion-dashboard:hover { transform:translateY(-2px); }
+@media(max-width:640px) { .urxo-motion-dashboard { margin-top:25px; } }
+
+
 
 
 /* URXO terminal dashboard — dark graphite and acid-lime trading workstation. */
