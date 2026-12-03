@@ -1933,7 +1933,8 @@ body { background:var(--urxo-ink);color:var(--urxo-copy); }
 /* Training terminal: chart on the left, sticky tools + replay dock on the right. */
 .training-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,300px);align-items:start;gap:14px; }
 .training-heading { grid-column:1/-1; }
-.training-chart-panel { grid-column:1;grid-row:2;min-width:0; }
+.training-chart-panel { grid-column:1;grid-row:2;min-width:0;min-height:1000px;display:flex;flex-direction:column; }
+.training-chart-panel>.training-chart { flex:1 0 900px; }
 .training-sidebar { grid-column:2;grid-row:2;position:sticky;top:88px;align-self:start;min-width:0;max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin; }
 .training-tools-panel { background:linear-gradient(150deg,#141c12,#0d130d); }
 .training-tools-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
