@@ -2047,7 +2047,6 @@ html[data-theme="light"] .urxo-workspace-page [class~="hover:border-[#b8f28b]/30
   --terminal-lime:#d2ff24;
 }
 .urxo-settings-icon,
-.urxo-theme-option .text-\\[\\#b8f28b\\],
 .urxo-settings-panel [class~="text-[#b8f28b]"],
 .urxo-workspace-page [class~="text-[#b8f28b]"],
 .urxo-shell [class~="text-[#b8f28b]"],
