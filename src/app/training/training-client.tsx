@@ -87,7 +87,6 @@ export default function TrainingPage() {
   const [hasData, setHasData] = useState(false);
   const [chartReady, setChartReady] = useState(false);
   const [error, setError] = useState("");
-  const [candleCount, setCandleCount] = useState(0);
   const [dateRange, setDateRange] = useState("Январь 2025");
   const [retryCount, setRetryCount] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -336,7 +335,6 @@ export default function TrainingPage() {
     }
 
     setCurrentIndex(nextIndex);
-    setCandleCount(visibleCandles.length);
     setLastPrice(lastCandle.close.toFixed(selectedInstrument.decimals));
     setCurrentReplayTime(Number(lastCandle.time));
     setMarks(nextMarks);
@@ -750,7 +748,6 @@ export default function TrainingPage() {
 
         const lastCandle = replayCandles[replayCandles.length - 1];
         setLastPrice(lastCandle.close.toFixed(selectedInstrument.decimals));
-        setCandleCount(replayCandles.length);
         setDateRange(result.dateRange || "Historical data");
         setHasData(true);
       } catch (loadError) {
@@ -766,7 +763,6 @@ export default function TrainingPage() {
       setLoading(true);
       setHasData(false);
       setError("");
-      setCandleCount(0);
       setLastPrice("—");
       setCurrentIndex(0);
       setTotalCandles(0);
