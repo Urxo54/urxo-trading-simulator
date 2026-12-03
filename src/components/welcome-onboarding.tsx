@@ -103,12 +103,15 @@ export default function WelcomeOnboarding() {
           hostRef.current.appendChild(renderer.domElement);
 
           const lime = new THREE.Color(0xbfff00);
-          // A long spline tunnel: the camera follows the same centerline as the environment.
+          // Mostly straight flight with exactly two broad turns: right, then left.
           path = new THREE.CatmullRomCurve3([
-            new THREE.Vector3(0, 0, 10), new THREE.Vector3(-1.7, 0.35, -22),
-            new THREE.Vector3(-2.8, 0.8, -48), new THREE.Vector3(1.9, 0.2, -76),
-            new THREE.Vector3(2.7, -0.55, -104), new THREE.Vector3(-2.1, -0.2, -132),
-            new THREE.Vector3(-1.3, 0.65, -160), new THREE.Vector3(0, 0, -380)
+            new THREE.Vector3(0, 0, 10),
+            new THREE.Vector3(0, 0, -24),
+            new THREE.Vector3(0, 0, -40),
+            new THREE.Vector3(8, 0, -60),
+            new THREE.Vector3(8, 0, -82),
+            new THREE.Vector3(0, 0, -102),
+            new THREE.Vector3(0, 0, -380)
           ], false, "catmullrom", 0.45);
           const tunnel = new THREE.Mesh(
             new THREE.TubeGeometry(path, 320, 6.15, 28, false),
@@ -272,9 +275,6 @@ export default function WelcomeOnboarding() {
           window.addEventListener("resize", resizeHandler);
 
           const lookTarget = new THREE.Vector3();
-          const cameraForward = new THREE.Vector3();
-          const cameraUp = new THREE.Vector3();
-          const worldUp = new THREE.Vector3(0, 1, 0);
           const render = () => {
             if (disposed) return;
             const t = Math.max(0, Math.min(1, flightProgress.value));
@@ -282,17 +282,7 @@ export default function WelcomeOnboarding() {
             distantLogoMaterial.opacity = Math.max(0, 1 - Math.max(0, (t - 0.925) / 0.015));
             const now = performance.now();
             camera.position.copy(path.getPointAt(t));
-            cameraForward.copy(path.getTangentAt(t)).normalize();
             lookTarget.copy(path.getPointAt(Math.min(1, t + 0.014)));
-            if (t >= 0.94) {
-              const breathe = now * 0.00045;
-              camera.position.y += Math.sin(breathe) * 0.008;
-            }
-            // Keep the camera's up axis perpendicular to the tunnel direction.
-            // A fixed world-up vector can cause sudden roll changes on curved spline sections.
-            cameraUp.copy(worldUp).addScaledVector(cameraForward, -worldUp.dot(cameraForward));
-            if (cameraUp.lengthSq() < 0.0001) cameraUp.set(1, 0, 0);
-            camera.up.copy(cameraUp.normalize());
             camera.lookAt(lookTarget);
             const breath = 0.5 + 0.5 * Math.sin(now * 0.00072);
             ambient.intensity = 1.05 + breath * 0.42;
