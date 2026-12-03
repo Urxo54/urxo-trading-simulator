@@ -397,7 +397,7 @@ export default function WelcomeOnboarding() {
         <span>URXO / MARKET ENGINE</span><span>LIVE SIMULATION&nbsp;&nbsp;·&nbsp;&nbsp;01</span>
       </div>
       <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
-      <div key={stage} className={`urxo-motion-feature${stage === 3 ? " is-hidden" : ""}${textFading ? " is-fading" : ""}`}>
+      <div key={`${stage}-${flying}`} className={`urxo-motion-feature${stage === 3 || flying ? " is-hidden" : ""}${textFading ? " is-fading" : ""}`}>
         <div className="urxo-motion-feature-kicker">{["01 / TRADING PRACTICE", "02 / HISTORICAL MARKET", "03 / PERFORMANCE ANALYTICS"][stage]}</div>
         <div className="urxo-motion-feature-title">{["Торгуй на движении рынка.", "Реальные исторические данные.", "Анализируй каждое решение."][stage]}</div>
         <div className="urxo-motion-feature-copy">{["Открывай сделки, проверяй точки входа и оттачивай стратегию в безопасной симуляции.", "Изучай поведение EUR/USD, золота и NAS100 на исторических котировках.", "Отслеживай сделки, процент побед и динамику собственного торгового результата."][stage]}</div>
