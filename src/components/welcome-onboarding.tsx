@@ -149,7 +149,7 @@ export default function WelcomeOnboarding() {
           ], false, "catmullrom", 0.45);
           const tunnel = new THREE.Mesh(
             new THREE.TubeGeometry(path, 320, 6.15, 28, false),
-            new THREE.MeshBasicMaterial({ color: 0x18240b, side: THREE.BackSide, wireframe: true, transparent: true, opacity: 0.24 })
+            new THREE.MeshBasicMaterial({ color: 0x18240b, side: THREE.BackSide, wireframe: false, transparent: true, opacity: 0.055 })
           );
           scene.add(tunnel);
           const centerAt = (t: number) => path.getPointAt(Math.max(0, Math.min(1, t)));
@@ -325,7 +325,7 @@ export default function WelcomeOnboarding() {
   if (!visible) return null;
 
   return (
-    <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}${finalReady ? " final-ready" : ""}`} aria-label="URXO Trading Simulator intro" style={{ position: "fixed", inset: 0, zIndex: 2147483647, overflow: "hidden", background: "#050505", color: "#f4f7ef", isolation: "isolate", opacity: closing ? 0 : 1, pointerEvents: closing ? "none" : "auto" }}>
+    <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}${finalReady ? " final-ready" : ""}`} aria-label="URXO Trading Simulator intro" style={{ position: "fixed", inset: 0, zIndex: 2147483647, overflow: "hidden", background: "radial-gradient(ellipse at 50% 48%, #101a0a 0%, #080d06 42%, #030403 100%)", color: "#f4f7ef", isolation: "isolate", opacity: closing ? 0 : 1, pointerEvents: closing ? "none" : "auto" }}>
       <div className="urxo-motion-vignette" aria-hidden="true" />
       <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
       {!flying && stage < 3 && (
