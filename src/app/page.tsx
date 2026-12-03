@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
+import UrxoHeaderTools from "@/components/urxo-header-tools";
 import {
   Activity, AlertCircle, BarChart3, CandlestickChart, ChevronDown,
   ChevronRight, CircleHelp, Clock3, Database, Home as HomeIcon, LoaderCircle,
@@ -164,11 +165,9 @@ export default function Home() {
             <span className="urxo-brand-dot"><CandlestickChart size={19} /></span>
             <span>URXO <small>TRADING</small></span>
           </div>
-          <div className="urxo-search"><Search size={16} /><span>Поиск инструментов и разделов</span><kbd>⌘ K</kbd></div>
+          <div className="urxo-search"><UrxoHeaderTools balance={account.balance} /></div>
           <div className="urxo-header-actions">
             <span className="urxo-market-status"><i />Симулятор активен</span>
-            <button className="urxo-icon-button" aria-label="Уведомления"><Bell size={18} /></button>
-            <div className="urxo-profile"><span className="urxo-avatar">U</span><span><b>Мой аккаунт</b><small>Демо-счёт</small></span><ChevronDown size={15} /></div>
           </div>
         </header>
 
