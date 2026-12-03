@@ -15,7 +15,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("urxo-theme");do
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" suppressHydrationWarning>
-      <head><style dangerouslySetInnerHTML={{ __html: "html.urxo-intro-pending #urxo-app-content{visibility:hidden!important}html.urxo-intro-pending{background:#050505!important}" }} /><script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("urxo-intro-pending");` }} /><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body><ThemeProvider><div id="urxo-app-content"><RouteTransition>{children}</RouteTransition></div><WelcomeOnboarding /></ThemeProvider></body>
     </html>
   );
