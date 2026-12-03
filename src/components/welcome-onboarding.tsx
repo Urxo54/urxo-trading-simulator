@@ -94,7 +94,7 @@ export default function WelcomeOnboarding() {
             new THREE.Vector3(0, 0, 10), new THREE.Vector3(-1.7, 0.35, -22),
             new THREE.Vector3(-2.8, 0.8, -48), new THREE.Vector3(1.9, 0.2, -76),
             new THREE.Vector3(2.7, -0.55, -104), new THREE.Vector3(-2.1, -0.2, -132),
-            new THREE.Vector3(-1.3, 0.65, -160), new THREE.Vector3(0, 0, -250)
+            new THREE.Vector3(-1.3, 0.65, -160), new THREE.Vector3(0, 0, -380)
           ], false, "catmullrom", 0.45);
           const tunnel = new THREE.Mesh(
             new THREE.TubeGeometry(path, 320, 6.15, 28, false),
@@ -325,7 +325,7 @@ export default function WelcomeOnboarding() {
             camera.up.set(0, 1, 0);
             camera.lookAt(lookTarget);
             camera.rotation.z = Math.sin(now * 0.00048) * (cameraMotionMode === "hold" || (cameraMotionMode === "tunnel" && currentStage === 3) ? 0.0025 : 0);
-                        const breath = 0.5 + 0.5 * Math.sin(performance.now() * 0.00072);
+            const breath = 0.5 + 0.5 * Math.sin(performance.now() * 0.00072);
             ambient.intensity = 1.05 + breath * 0.42;
             endGlow.intensity = 1.55 + breath * 1.05;
             renderer.render(scene, camera);
@@ -348,17 +348,19 @@ export default function WelcomeOnboarding() {
               roomHoldTarget = curve.getPointAt(1).clone().addScaledVector(curve.getTangentAt(1), 6);
               setStage(index);
               cameraMotionMode = "hold";
+              flyingRef.current = false;
               setFlying(false);
             }});
           };
-          const arriveAtLogo = () => moveAlongTunnel(0.79, 3.2, () => {
-            currentStage = 3; setStage(3); setFinalReady(true); setFlying(false);
+          const arriveAtLogo = () => moveAlongTunnel(0.86, 3.2, () => {
+            currentStage = 3; setStage(3); setFinalReady(true); flyingRef.current = false; setFlying(false);
           });
           const leaveRoomAndContinue = () => {
             const oldStage = currentStage;
             const exitCurve: any = exitPaths[oldStage];
             const entryCurve: any = roomPaths[oldStage];
             const axes = roomAxes[oldStage];
+            flyingRef.current = true;
             setFlying(true);
             cameraMotionMode = "turn";
             activeCameraPath = entryCurve;
