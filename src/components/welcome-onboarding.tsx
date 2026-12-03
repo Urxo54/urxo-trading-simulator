@@ -1,19 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+/* Three.js is loaded dynamically from a CDN, so its runtime API has no local type declarations. */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 declare global {
   interface Window {
     THREE?: any;
-    gsap?: any;
   }
 }
 
 const THREE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-const GSAP_CDN = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
 
-function loadScript(src: string, globalName: "THREE" | "gsap") {
+function loadScript(src: string, globalName: "THREE") {
   return new Promise<void>((resolve, reject) => {
     if (window[globalName]) return resolve();
     const existing = document.querySelector<HTMLScriptElement>(`script[data-urxo-src="${src}"]`);
@@ -44,7 +45,17 @@ export default function WelcomeOnboarding() {
   const advanceRef = useRef<() => void>(() => {});
   const closingRef = useRef(false);
   const flyingRef = useRef(true);
-  const closeRef = useRef<(destination?: string) => void>(() => {});
+ 
+  const closeIntro = useCallback((destination?: string) => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    setClosing(true);
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("urxo-intro-pending");
+      setVisible(false);
+      if (destination) router.push(destination);
+    }, 720);
+  }, [router]);
 
   useEffect(() => {
     if (!visible || !hostRef.current) return;
@@ -53,30 +64,80 @@ export default function WelcomeOnboarding() {
     let scene: any;
     let camera: any;
     let frame = 0;
-    let timeline: any;
-    let flightTween: any;
-    let fallbackTimer = 0;
     let currentStage = 0;
-    let flightProgress = { value: 0.025 };
+    const flightProgress = { value: 0.025 };
+    let flightFrame = 0;
+    let advanceTimer = 0;
     let path: any;
     let resizeHandler: (() => void) | undefined;
 
+    const featureStops = [0.225, 0.475, 0.725, 0.86];
+    const moveToFeature = (index: number) => {
+      const start = flightProgress.value;
+      const target = featureStops[index];
+      const startedAt = performance.now();
+      const duration = index === 0 ? 5200 : 4100;
+      setFlying(true);
+      flyingRef.current = true;
+
+      const tick = (now: number) => {
+        if (disposed) return;
+        const progress = Math.min(1, (now - startedAt) / duration);
+        const eased = progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        flightProgress.value = start + (target - start) * eased;
+
+        if (progress < 1) {
+          flightFrame = requestAnimationFrame(tick);
+          return;
+        }
+
+        flightFrame = 0;
+        currentStage = index;
+        setStage(index);
+        setTextFading(false);
+        flyingRef.current = false;
+        setFlying(false);
+        if (index === 3) setFinalReady(true);
+      };
+
+      flightFrame = requestAnimationFrame(tick);
+    };
+
+    const installAdvanceHandler = () => {
+      advanceRef.current = () => {
+        if (flyingRef.current || currentStage > 3) return;
+        if (currentStage === 3) {
+          closeIntro("/");
+          return;
+        }
+        setTextFading(true);
+        window.clearTimeout(advanceTimer);
+        advanceTimer = window.setTimeout(() => {
+          if (!disposed) moveToFeature(currentStage + 1);
+        }, 420);
+      };
+    };
+
     const buildScene = async () => {
-      try {
-        await Promise.all([loadScript(THREE_CDN, "THREE"), loadScript(GSAP_CDN, "gsap")]);
-      } catch {
-        // CSS fallback remains animated if a CDN is unavailable.
-      }
+      // Three.js is an enhancement, not a requirement for the intro sequence.
+      // Continue with the CSS tunnel if the CDN is slow or unavailable.
+      await Promise.race([
+        loadScript(THREE_CDN, "THREE").catch(() => undefined),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 2200)),
+      ]);
       if (disposed || !hostRef.current) return;
       const THREE = window.THREE;
       if (THREE) {
         try {
           scene = new THREE.Scene();
-          scene.background = new THREE.Color(0x050705);
+          scene.background = null;
           scene.fog = new THREE.FogExp2(0x050705, 0.027);
           camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 180);
           camera.position.set(0, 0, 9);
-          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+          renderer.setClearColor(0x050705, 0);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
           renderer.setSize(window.innerWidth, window.innerHeight);
           renderer.outputEncoding = THREE.sRGBEncoding;
@@ -245,83 +306,34 @@ export default function WelcomeOnboarding() {
           };
           frame = requestAnimationFrame(render);
 
-          const featureStops = [0.225, 0.475, 0.725, 0.86];
-          const moveToFeature = (index: number) => {
-            const target = featureStops[index];
-            setFlying(true);
-            flyingRef.current = true;
-            flightTween = window.gsap.to(flightProgress, {
-              value: target,
-              duration: index === 0 ? 5.2 : 4.1,
-              ease: "power1.inOut",
-              onComplete: () => {
-                currentStage = index;
-                setStage(index);
-                setTextFading(false);
-                flyingRef.current = false;
-                setFlying(false);
-                if (index === 3) setFinalReady(true);
-              }
-            });
-          };
-          advanceRef.current = () => {
-            if (flyingRef.current || currentStage > 3) return;
-            if (currentStage === 3) { closeRef.current("/"); return; }
-            if (flightTween?.isActive?.()) return;
-            setTextFading(true);
-            window.setTimeout(() => {
-              if (disposed) return;
-              moveToFeature(currentStage + 1);
-            }, 420);
-          };
-          if (window.gsap) {
-            flightProgress.value = 0.025;
-            setFlying(true);
-            moveToFeature(0);
-          } else {
-            setStage(3); setFinalReady(true); setFlying(false);
-          }
+          installAdvanceHandler();
+          moveToFeature(0);
         } catch {
-          setStage(3);
-          setFinalReady(true);
-          setFlying(false);
+          // A WebGL failure must not skip the three feature stops or reveal the logo early.
+          installAdvanceHandler();
+          moveToFeature(0);
         }
       } else {
-        setStage(3);
-        setFinalReady(true);
-        setFlying(false);
+        installAdvanceHandler();
+        moveToFeature(0);
       }
     };
 
     void buildScene();
     return () => {
       disposed = true;
-      window.clearTimeout(fallbackTimer);
-      if (timeline) timeline.kill();
-      if (flightTween) flightTween.kill();
+      window.clearTimeout(advanceTimer);
       advanceRef.current = () => {};
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(flightFrame);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       if (renderer) {
         renderer.dispose();
         renderer.domElement.remove();
       }
     };
-  }, [visible]);
+  }, [visible, closeIntro]);
 
-  const closeIntro = (destination?: string) => {
-    if (closingRef.current) return;
-    closingRef.current = true;
-    setClosing(true);
-    window.setTimeout(() => {
-      document.documentElement.classList.remove("urxo-intro-pending");
-      setVisible(false);
-      if (destination) router.push(destination);
-    }, 720);
-  };
-
-  closeRef.current = closeIntro;
-  flyingRef.current = flying;
   const skip = () => closeIntro();
   const advance = () => advanceRef.current();
 
@@ -330,9 +342,6 @@ export default function WelcomeOnboarding() {
   return (
     <div ref={hostRef} className={`urxo-motion-intro${closing ? " is-closing" : ""}${finalReady ? " final-ready" : ""}`} aria-label="URXO Trading Simulator intro" style={{ position: "fixed", inset: 0, zIndex: 2147483647, overflow: "hidden", background: "#050505", color: "#f4f7ef", isolation: "isolate", opacity: closing ? 0 : 1, pointerEvents: closing ? "none" : "auto" }}>
       <div className="urxo-motion-vignette" aria-hidden="true" />
-      <div className="urxo-motion-hud" aria-hidden="true">
-        <span>URXO / MARKET ENGINE</span><span>LIVE SIMULATION&nbsp;&nbsp;·&nbsp;&nbsp;01</span>
-      </div>
       <button className="urxo-motion-skip" type="button" onClick={skip}>SKIP <span>↗</span></button>
       {!flying && stage < 3 && (
       <div key={stage} className={`urxo-motion-feature${textFading ? " is-fading" : ""}`}>
@@ -342,22 +351,23 @@ export default function WelcomeOnboarding() {
         {!flying && <div className="urxo-motion-hint">НАЖМИ В ЛЮБОМ МЕСТЕ, ЧТОБЫ ПРОДОЛЖИТЬ</div>}
       </div>
       )}
-      <div className={`urxo-motion-center${stage === 3 ? " is-visible" : ""}`} aria-hidden="true">
+      <div className={`urxo-motion-center${stage === 3 ? " is-visible" : ""}`}>
         <div className="urxo-motion-logo">URXO</div>
         <div className="urxo-motion-subtitle">TRADING SIMULATOR</div>
-        <div className="urxo-motion-hint urxo-motion-final-hint">НАЖМИ В ЛЮБОМ МЕСТЕ, ЧТОБЫ ВОЙТИ</div>
-
+        <div className="urxo-motion-hint urxo-motion-final-hint">ТВОЯ ТОРГОВАЯ СРЕДА ГОТОВА</div>
+        <button className="urxo-motion-dashboard" type="button" onClick={() => closeIntro("/")}>
+          <span>ОТКРЫТЬ ДАШБОРД</span><span className="urxo-motion-dashboard-arrow">↗</span>
+        </button>
       </div>
-      <button className="urxo-motion-hitarea" type="button" onClick={advance} aria-label={stage === 3 ? "Войти в дашборд" : "Перейти к следующей функции"} disabled={flying} />
-      <div className="urxo-motion-bottom" aria-hidden="true"><span>MARKET DATA STREAM</span><span>PRECISION · SPEED · DISCIPLINE</span></div>
+      <button className="urxo-motion-hitarea" type="button" onClick={advance} aria-label={stage === 3 ? "Войти в дашборд" : "Перейти к следующей функции"} disabled={flying || stage === 3} />
       <style jsx global>{`
-        .urxo-motion-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#050505;color:#f4f7ef;isolation:isolate;opacity:1;transition:opacity .72s cubic-bezier(.22,1,.36,1)}
-        .urxo-motion-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+        .urxo-motion-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#050705;color:#f4f7ef;isolation:isolate;opacity:1;transition:opacity .72s cubic-bezier(.22,1,.36,1)}
+        .urxo-motion-intro::before{content:"";position:absolute;inset:-22%;z-index:0;pointer-events:none;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 4.4%,rgba(191,255,0,.15) 4.55%,transparent 4.85% 9.2%),radial-gradient(ellipse at center,rgba(92,132,22,.16),transparent 48%),repeating-linear-gradient(90deg,transparent 0 7.5%,rgba(191,255,0,.045) 7.65%,transparent 7.9% 15%);transform:perspective(900px) rotateX(64deg) scale(1.45);animation:urxo-fallback-tunnel 8s linear infinite}
+        @keyframes urxo-fallback-tunnel{0%{transform:perspective(900px) rotateX(64deg) scale(1.4) translateY(2%)}100%{transform:perspective(900px) rotateX(64deg) scale(1.8) translateY(-2%)}}
+        .urxo-motion-intro canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block}
         .urxo-motion-intro.is-closing{opacity:0;pointer-events:none}
-        .urxo-motion-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(112,153,30,.055) 0%,transparent 36%,rgba(0,0,0,.22) 62%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 72%,rgba(0,0,0,.5));animation:urxo-bg-breathe 5.8s ease-in-out infinite alternate}@keyframes urxo-bg-breathe{0%{opacity:.68;transform:scale(1)}100%{opacity:1;transform:scale(1.055)}}
-        .urxo-motion-hud,.urxo-motion-bottom{position:absolute;z-index:3;left:clamp(18px,4vw,54px);right:clamp(18px,4vw,54px);display:flex;justify-content:space-between;gap:16px;color:rgba(207,229,177,.55);font:10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}
-        .urxo-motion-hud{top:clamp(18px,4vh,36px);padding-right:112px}.urxo-motion-bottom{bottom:clamp(18px,4vh,36px);color:rgba(207,229,177,.4)}
-        .urxo-motion-skip{position:absolute;z-index:5;top:clamp(14px,3vh,28px);right:clamp(18px,4vw,54px);display:flex;align-items:center;gap:18px;padding:10px 15px;border:1px solid rgba(191,255,0,.35);border-radius:3px;background:rgba(4,8,2,.52);color:#d8e6c6;font:10px ui-monospace,monospace;letter-spacing:.2em;transition:background .2s,border-color .2s}
+        .urxo-motion-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,rgba(112,153,30,.055) 0%,transparent 36%,rgba(0,0,0,.22) 62%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 72%,rgba(0,0,0,.5));animation:urxo-bg-breathe 5.8s ease-in-out infinite alternate}@keyframes urxo-bg-breathe{0%{opacity:.68;transform:scale(1)}100%{opacity:1;transform:scale(1.055)}}
+         .urxo-motion-skip{position:absolute;z-index:5;top:clamp(14px,3vh,28px);right:clamp(18px,4vw,54px);display:flex;align-items:center;gap:18px;padding:10px 15px;border:1px solid rgba(191,255,0,.35);border-radius:3px;background:rgba(4,8,2,.52);color:#d8e6c6;font:10px ui-monospace,monospace;letter-spacing:.2em;transition:background .2s,border-color .2s}
         .urxo-motion-skip:hover{background:rgba(191,255,0,.12);border-color:#bfff00}.urxo-motion-skip span{color:#bfff00;font-size:15px}
         .urxo-motion-center{position:absolute;z-index:3;left:50%;top:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);pointer-events:none;width:100%;opacity:0;transition:opacity .9s ease}.urxo-motion-center.is-visible{opacity:1}
         .urxo-motion-feature{position:absolute;z-index:4;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(720px,calc(100% - 44px));padding:clamp(22px,4vw,48px);text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:urxo-feature-in .8s cubic-bezier(.16,1,.3,1) both;background:radial-gradient(ellipse at center,rgba(4,9,2,.52),rgba(4,9,2,.12) 68%,transparent 100%);}.urxo-motion-feature.is-hidden{opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}.urxo-motion-feature.is-fading{opacity:0;filter:blur(10px);transform:translate(-50%,-54%);transition:opacity .48s ease,filter .48s ease,transform .48s ease}.urxo-motion-feature-kicker{color:#bfff00;font:10px ui-monospace,monospace;letter-spacing:.24em;margin-bottom:16px}.urxo-motion-feature-title{font:600 clamp(28px,4.4vw,54px)/1.02 Inter,Arial,sans-serif;letter-spacing:-.055em;color:#f4f7ef;text-shadow:0 2px 30px #000}.urxo-motion-feature-copy{max-width:540px;margin:14px auto 0;color:rgba(230,239,218,.72);font:14px/1.7 Inter,Arial,sans-serif}.urxo-motion-hint{margin:22px auto 0;color:rgba(207,229,177,.48);font:9px ui-monospace,monospace;letter-spacing:.15em;animation:urxo-hint-pulse 2.4s ease-in-out infinite}@keyframes urxo-hint-pulse{0%,100%{opacity:.38}50%{opacity:.9}}.urxo-motion-hitarea{position:absolute;z-index:2;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer}.urxo-motion-hitarea:disabled{cursor:default}@keyframes urxo-feature-in{from{opacity:0;transform:translate(-50%,-46%);filter:blur(8px)}to{opacity:1;transform:translate(-50%,-50%);filter:blur(0)}}
@@ -371,7 +381,7 @@ export default function WelcomeOnboarding() {
         .urxo-motion-center.is-visible .urxo-motion-logo{opacity:1;transform:scale(1);filter:blur(0)}
         .urxo-motion-center.is-visible .urxo-motion-subtitle{opacity:.82}.urxo-motion-center.is-visible .urxo-motion-final-hint{opacity:.72}
         .urxo-motion-center.is-visible .urxo-motion-dashboard{opacity:1;transform:translateY(0) scale(1)}
-        @media(max-width:640px){.urxo-motion-hud span:last-child,.urxo-motion-bottom span:first-child{display:none}.urxo-motion-hud,.urxo-motion-bottom{font-size:8px}.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{width:calc(100% - 28px);padding:18px 12px}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
+        @media(max-width:640px){.urxo-motion-subtitle{font-size:9px}.urxo-motion-logo{font-size:clamp(66px,19vw,112px)}.urxo-motion-dashboard{margin-top:27px;padding:14px 17px;font-size:9px}.urxo-motion-feature{width:calc(100% - 28px);padding:18px 12px}.urxo-motion-feature-copy{font-size:12px}.urxo-motion-feature-title{font-size:clamp(29px,8vw,42px)}}
         @media(prefers-reduced-motion:reduce){.urxo-motion-intro{transition-duration:.25s}}
       `}</style>
     </div>
