@@ -1814,14 +1814,14 @@ html[data-theme="light"] .urxo-workspace-page .text-zinc-500 { color:#718075!imp
 html[data-theme="light"] .urxo-workspace-page .text-zinc-600 { color:#849087!important; }
 html[data-theme="light"] .urxo-workspace-page .border-white\/10,
 html[data-theme="light"] .urxo-workspace-page .border-white\/15,
-html[data-theme="light"] .urxo-workspace-page .border-white\/[0.08],
-html[data-theme="light"] .urxo-workspace-page .border-white\/[0.07] { border-color:rgba(31,53,37,.13)!important; }
-html[data-theme="light"] .urxo-workspace-page .bg-white\/[0.02],
-html[data-theme="light"] .urxo-workspace-page .bg-white\/[0.025],
-html[data-theme="light"] .urxo-workspace-page .bg-white\/[0.04],
-html[data-theme="light"] .urxo-workspace-page .bg-white\/[0.05],
-html[data-theme="light"] .urxo-workspace-page .bg-white\/[0.06],
-html[data-theme="light"] .urxo-workspace-page .bg-white\/[0.07] { background:#f7faf6!important; }
+html[data-theme="light"] .urxo-workspace-page [class~="border-white/[0.08]"],
+html[data-theme="light"] .urxo-workspace-page [class~="border-white/[0.07]"] { border-color:rgba(31,53,37,.13)!important; }
+html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.02]"],
+html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.025]"],
+html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.04]"],
+html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.05]"],
+html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.06]"],
+html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.07]"] { background:#f7faf6!important; }
 html[data-theme="light"] .urxo-workspace-page .hover\\:bg-white\/10:hover { background:#edf2eb!important; }
 html[data-theme="light"] .urxo-workspace-page input,
 html[data-theme="light"] .urxo-workspace-page select,
@@ -1837,4 +1837,4 @@ html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-white { color:#
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-300,
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .text-zinc-400 { color:#58685d!important; }
 html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/10,
-html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto .border-white\/[0.08] { border-color:rgba(31,53,37,.13)!important; }
+html[data-theme="light"] .urxo-shell .urxo-topbar+.mx-auto [class~="border-white/[0.08]"] { border-color:rgba(31,53,37,.13)!important; }
