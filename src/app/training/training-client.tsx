@@ -388,15 +388,15 @@ export default function TrainingPage() {
       const light = document.documentElement.dataset.theme === "light";
       return light
         ? {
-            background: "#e5e9e1",
-            text: "#687568",
-            grid: "rgba(32,42,34,0.075)",
-            crosshair: "rgba(32,42,34,0.38)",
-            border: "rgba(37,51,39,0.18)",
-            up: "#8fca62",
-            down: "#080a08",
-            downWick: "#080a08",
-            priceLine: "rgba(120,155,89,0.78)",
+            background: "#ffffff",
+            text: "#68766d",
+            grid: "rgba(32,52,39,0.075)",
+            crosshair: "rgba(32,52,39,0.38)",
+            border: "rgba(37,65,44,0.16)",
+            up: "#9bcf54",
+            down: "#e56d65",
+            downWick: "#d85d55",
+            priceLine: "rgba(132,177,76,0.82)",
           }
         : {
             background: "#101510",
