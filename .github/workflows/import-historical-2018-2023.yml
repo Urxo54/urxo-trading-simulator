@@ -25,7 +25,7 @@ jobs:
           cache: npm
 
       - name: Install Dukascopy downloader
-        run: npm install --no-save dukascopy-node@1.51.1
+        run: npm install --no-save dukascopy-node@1.52.0
 
       - name: Download and assemble 2018-2023 M1 data
         shell: bash
