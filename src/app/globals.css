@@ -1523,7 +1523,7 @@ html[data-theme="light"] .bg-white\/\[0\.02\],
 html[data-theme="light"] .bg-white\/\[0\.025\],
 html[data-theme="light"] .bg-white\/\[0\.04\] { background-color:#f7faf6 !important; }
 html[data-theme="light"] .bg-white\/\[0\.05\],
-html[data-theme="light"] .hover\:bg-white\/10:hover { background-color:#edf2eb !important; }
+html[data-theme="light"] [class~="hover:bg-white/10"]:hover { background-color:#edf2eb !important; }
 html[data-theme="light"] .bg-black\/75 { background-color:rgba(22,31,24,.48) !important; }
 html[data-theme="light"] .bg-\[\#111111\] { background-color:#fff !important; }
 html[data-theme="light"] .bg-\[\#151515\] { background-color:#f7f9f6 !important; }
@@ -1681,7 +1681,7 @@ html[data-theme="light"] .urxo-workspace-page .text-zinc-500{color:#718072!impor
 html[data-theme="light"] .urxo-workspace-page .text-zinc-600{color:#899589!important}
 html[data-theme="light"] .urxo-workspace-page .border-white\/\[0\.08\],html[data-theme="light"] .urxo-workspace-page .border-white\/\[0\.07\],html[data-theme="light"] .urxo-workspace-page .border-white\/10,html[data-theme="light"] .urxo-workspace-page .border-white\/15{border-color:rgba(36,59,39,.12)!important}
 html[data-theme="light"] .urxo-workspace-page .bg-white\/\[0\.02\],html[data-theme="light"] .urxo-workspace-page .bg-white\/\[0\.025\],html[data-theme="light"] .urxo-workspace-page .bg-white\/\[0\.04\],html[data-theme="light"] .urxo-workspace-page .bg-white\/\[0\.06\],html[data-theme="light"] .urxo-workspace-page .bg-white\/\[0\.07\]{background:#f6f9f4!important}
-html[data-theme="light"] .urxo-workspace-page .hover\:bg-white\/10:hover{background:#edf3e9!important}
+html[data-theme="light"] .urxo-workspace-page [class~="hover:bg-white/10"]:hover{background:#edf3e9!important}
 html[data-theme="light"] .urxo-workspace-page .urxo-eyebrow{color:#719a4d}
 html[data-theme="light"] .urxo-workspace-page .urxo-accent{background:#b8d995;color:#24351d}
 html[data-theme="light"] .urxo-workspace-page .urxo-settings-option,html[data-theme="light"] .urxo-workspace-page .urxo-theme-option{background:#fff;border-color:var(--ws-border)}
@@ -1834,7 +1834,7 @@ html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.04]"],
 html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.05]"],
 html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.06]"],
 html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.07]"] { background:#f7faf6!important; }
-html[data-theme="light"] .urxo-workspace-page .hover\:bg-white\/10:hover { background:#edf2eb!important; }
+html[data-theme="light"] .urxo-workspace-page [class~="hover:bg-white/10"]:hover { background:#edf2eb!important; }
 html[data-theme="light"] .urxo-workspace-page input,
 html[data-theme="light"] .urxo-workspace-page select,
 html[data-theme="light"] .urxo-workspace-page textarea { background:#fff;color:#243329;border-color:rgba(31,53,37,.16); }
