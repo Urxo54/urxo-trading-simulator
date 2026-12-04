@@ -1,0 +1,63 @@
+name: Test Dukascopy access
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dukascopy-access-test
+  cancel-in-progress: false
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dukascopy downloader 1.52.0
+        run: npm install --no-save dukascopy-node@1.52.0
+
+      - name: Download one EUR/USD trading day
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/dukascopy-smoke"
+          stem="eurusd-m1-bid-2018-01-05-2018-01-06"
+          mkdir -p "$output_dir"
+
+          npx dukascopy-node \
+            -i eurusd \
+            -from 2018-01-05 \
+            -to 2018-01-06 \
+            -t m1 -f csv \
+            -dir "$output_dir" \
+            -fn "$stem" \
+            --retries 2 \
+            --retry-pause 2000 \
+            --batch-size 5 \
+            --batch-pause 1000
+
+          output_file="$output_dir/$stem.csv"
+          if [[ ! -s "$output_file" ]]; then
+            echo "Smoke test failed: CSV file was not created or is empty." >&2
+            find "$output_dir" -maxdepth 2 -type f -print >&2
+            exit 1
+          fi
+
+          rows=$(($(wc -l < "$output_file") - 1))
+          if [[ "$rows" -lt 1000 ]]; then
+            echo "Smoke test failed: expected at least 1000 candles, got $rows." >&2
+            exit 1
+          fi
+
+          echo "SUCCESS: downloaded $rows EUR/USD M1 candles."
+          ls -lh "$output_file"
