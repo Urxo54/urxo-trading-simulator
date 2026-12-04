@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 
-export const runtime = "nodejs";
 
 const owner = "Urxo54";
 const repository = "urxo-trading-simulator";
