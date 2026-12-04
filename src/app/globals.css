@@ -1834,7 +1834,7 @@ html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.04]"],
 html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.05]"],
 html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.06]"],
 html[data-theme="light"] .urxo-workspace-page [class~="bg-white/[0.07]"] { background:#f7faf6!important; }
-html[data-theme="light"] .urxo-workspace-page .hover\\:bg-white\/10:hover { background:#edf2eb!important; }
+html[data-theme="light"] .urxo-workspace-page .hover\:bg-white\/10:hover { background:#edf2eb!important; }
 html[data-theme="light"] .urxo-workspace-page input,
 html[data-theme="light"] .urxo-workspace-page select,
 html[data-theme="light"] .urxo-workspace-page textarea { background:#fff;color:#243329;border-color:rgba(31,53,37,.16); }
