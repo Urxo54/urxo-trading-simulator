@@ -303,10 +303,14 @@ button:hover,a:hover { transform:none!important;box-shadow:none!important; }
 .urxo-workspace :where(button,input,select,textarea) { border-radius:4px!important; }
 .urxo-terminal button:not(.urxo-primary-button):not(.urxo-accent):not(.urxo-upload-button),
 .urxo-workspace button:not(.urxo-primary-button):not(.urxo-accent):not(.urxo-upload-button) {
-  border-color:#1E232B;color:#8A94A6;
+  background:transparent!important;border:1px solid #1E232B!important;color:#8A94A6!important;
+}
+.urxo-terminal button:not(.urxo-primary-button):not(.urxo-accent):not(.urxo-upload-button):hover,
+.urxo-workspace button:not(.urxo-primary-button):not(.urxo-accent):not(.urxo-upload-button):hover {
+  background:#12151A!important;border-color:#2E3642!important;color:#F0F2F5!important;
 }
 .urxo-shell button:not(.urxo-accent):not(.urxo-primary-button):not(.urxo-upload-button):not(.training-tools-grid button:nth-of-type(6)):not(.training-tools-grid button:nth-of-type(7)):not(.training-tools-grid button.border-white):not(.training-timeframe button.bg-white) {
-  border-color:#1E232B!important;color:#8A94A6!important;box-shadow:none!important;
+  background:transparent!important;border:1px solid #1E232B!important;color:#8A94A6!important;box-shadow:none!important;
 }
 .urxo-terminal :where(input,select,textarea),
 .urxo-shell :where(input,select,textarea),
@@ -325,4 +329,14 @@ button:hover,a:hover { transform:none!important;box-shadow:none!important; }
 }
 .urxo-workspace-actions .absolute,.urxo-workspace-actions .fixed>div {
   border:1px solid #1E232B!important;border-radius:6px!important;background:#12151A!important;box-shadow:none!important;
+}
+
+.urxo-shell button:not(.urxo-accent):not(.urxo-primary-button):not(.urxo-upload-button):not(.training-tools-grid button:nth-of-type(6)):not(.training-tools-grid button:nth-of-type(7)):not(.training-tools-grid button.border-white):not(.training-timeframe button.bg-white):hover {
+  background:#12151A!important;border-color:#2E3642!important;color:#F0F2F5!important;
+}
+.urxo-landing button:not(.landing-primary):not(.landing-nav-cta) {
+  background:transparent!important;border:1px solid #1E232B!important;color:#8A94A6!important;border-radius:4px!important;
+}
+.urxo-landing button:not(.landing-primary):not(.landing-nav-cta):hover {
+  background:#12151A!important;border-color:#2E3642!important;color:#F0F2F5!important;
 }
