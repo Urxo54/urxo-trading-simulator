@@ -384,17 +384,32 @@ export default function TrainingPage() {
     const container = chartContainerRef.current;
     if (!container) return;
 
-    const getChartPalette = () => ({
-      background: "#0B0D10",
-      text: "#8A94A6",
-      grid: "rgba(138,148,166,0.10)",
-      crosshair: "rgba(138,148,166,0.38)",
-      border: "#1E232B",
-      up: "#00C076",
-      down: "#F6465D",
-      downWick: "#F6465D",
-      priceLine: "rgba(0,192,118,0.88)",
-    });
+    const getChartPalette = () => {
+      const light = document.documentElement.dataset.theme === "light";
+      return light
+        ? {
+            background: "#F8FAFC",
+            text: "#667386",
+            grid: "rgba(102,115,134,0.12)",
+            crosshair: "rgba(71,84,103,0.34)",
+            border: "#DCE2EA",
+            up: "#009B63",
+            down: "#D9364F",
+            downWick: "#D9364F",
+            priceLine: "rgba(0,155,99,0.88)",
+          }
+        : {
+            background: "#0B0D10",
+            text: "#8A94A6",
+            grid: "rgba(138,148,166,0.10)",
+            crosshair: "rgba(138,148,166,0.38)",
+            border: "#1E232B",
+            up: "#00C076",
+            down: "#F6465D",
+            downWick: "#F6465D",
+            priceLine: "rgba(0,192,118,0.88)",
+          };
+    };
     const palette = getChartPalette();
     const chart = createChart(container, {
       width: Math.max(container.clientWidth, 320),
