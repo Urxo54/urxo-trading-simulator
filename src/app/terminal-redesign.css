@@ -314,7 +314,10 @@ button:hover,a:hover { transform:none!important;box-shadow:none!important; }
   background:#0B0D10!important;color:#F0F2F5!important;border:1px solid #1E232B!important;
 }
 .urxo-terminal *, .urxo-shell *, .urxo-workspace *, .urxo-landing * {
-  text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.urxo-shell [role="dialog"],.urxo-shell .fixed>div,.urxo-workspace [role="dialog"],.urxo-workspace .fixed>div {
+  border:1px solid #1E232B!important;border-radius:6px!important;background:#12151A!important;box-shadow:none!important;backdrop-filter:none!important;
 }
 .urxo-terminal :where(.urxo-market-card,.urxo-side-card,.urxo-bottom-card,.urxo-chart-placeholder),
 .urxo-workspace :where(.urxo-market-card,.urxo-side-card,.urxo-bottom-card,.urxo-chart-placeholder) {
