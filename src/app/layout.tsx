@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
 import ThemeProvider from "@/components/theme-provider";
-import WelcomeOnboarding from "@/components/welcome-onboarding";
+import IntroSequence from "@/components/IntroSequence";
 import RouteTransition from "@/components/route-transition";
 import "./globals.css";
 import "./terminal-redesign.css";
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("urxo-intro-pending");' }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body><ThemeProvider><div id="urxo-app-content"><RouteTransition>{children}</RouteTransition></div><WelcomeOnboarding /></ThemeProvider></body>
+      <body><ThemeProvider><div id="urxo-app-content"><RouteTransition>{children}</RouteTransition></div><IntroSequence /></ThemeProvider></body>
     </html>
   );
 }
