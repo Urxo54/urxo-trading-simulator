@@ -483,10 +483,10 @@ export default function TrainingPage() {
             const { mark, a, b, active, ghost } = item;
             context.save();
             context.lineWidth = active ? 2.5 : 1.5;
-            context.strokeStyle = active ? "#ffffff" : mark.type === "rectangle" ? "#60a5fa" : mark.type === "long" ? "#22c55e" : mark.type === "short" ? "#ef4444" : "#f472b6";
+            context.strokeStyle = active ? "#ffffff" : mark.type === "rectangle" ? "#8A94A6" : mark.type === "long" ? "#00C076" : mark.type === "short" ? "#F6465D" : "#8A94A6";
             if (ghost) context.setLineDash([5, 4]);
             if (mark.type === "text") {
-              context.font = "13px Arial"; context.lineWidth = 3; context.strokeStyle = isLightChart() ? "#ffffff" : "#080808"; context.strokeText(mark.text ?? "", a.x + 7, a.y - 7);
+              context.font = "13px Arial"; context.lineWidth = 3; context.strokeStyle = isLightChart() ? "#ffffff" : "#0B0D10"; context.strokeText(mark.text ?? "", a.x + 7, a.y - 7);
               context.fillStyle = isLightChart() ? "#18202d" : "#ffffff"; context.fillText(mark.text ?? "", a.x + 7, a.y - 7);
             } else if (b) {
               context.beginPath();
@@ -503,7 +503,7 @@ export default function TrainingPage() {
                   const riskTop = Math.min(a.y, stopY), riskBottom = Math.max(a.y, stopY);
                   context.fillStyle = isLightChart() ? "rgba(22,163,74,0.13)" : "rgba(255,255,255,0.10)"; context.fillRect(left, profitTop, width, Math.max(1, profitBottom - profitTop));
                   context.fillStyle = isLightChart() ? "rgba(220,38,38,0.12)" : "rgba(0,0,0,0.45)"; context.fillRect(left, riskTop, width, Math.max(1, riskBottom - riskTop));
-                  context.strokeStyle = isLightChart() ? (isLong ? "#16a34a" : "#dc2626") : (isLong ? "#ffffff" : "#000000");
+                  context.strokeStyle = isLightChart() ? (isLong ? "#00C076" : "#F6465D") : (isLong ? "#ffffff" : "#000000");
                   context.beginPath(); context.moveTo(left, a.y); context.lineTo(right, a.y); context.stroke();
                   context.beginPath(); context.setLineDash([5, 4]); context.moveTo(left, targetY); context.lineTo(right, targetY); context.moveTo(left, stopY); context.lineTo(right, stopY); context.stroke(); context.setLineDash([]);
                   context.font = "11px Arial"; context.fillStyle = isLightChart() ? "#18202d" : "#ffffff"; context.fillText("orderType" in mark && mark.orderType === "pending" ? (isLong ? "PENDING BUY" : "PENDING SELL") : "orderType" in mark && mark.orderType === "market" ? (isLong ? "LONG · OPEN" : "SHORT · OPEN") : (isLong ? "LONG" : "SHORT"), left + 5, profitTop + 13);
@@ -517,7 +517,7 @@ export default function TrainingPage() {
                     const labelX = mediaSize.width - 10;
                     context.fillStyle = isLightChart() ? "rgba(255,255,255,0.92)" : "rgba(8,8,8,0.88)";
                     context.fillRect(labelX - textWidth - 10, y - 11, textWidth + 10, 17);
-                    context.fillStyle = positive ? (isLightChart() ? "#15803d" : "#86efac") : (isLightChart() ? "#647084" : "#d4d4d8");
+                    context.fillStyle = positive ? (isLightChart() ? "#00C076" : "#00C076") : (isLightChart() ? "#647084" : "#d4d4d8");
                     context.fillText(label, labelX - 5, y + 1);
                     context.textAlign = "left";
                   };
@@ -531,7 +531,7 @@ export default function TrainingPage() {
               const drawHandle = (point: { x: number; y: number }) => {
                 context.beginPath();
                 context.arc(point.x < 0 ? mediaSize.width - 28 : point.x, point.y, 5, 0, Math.PI * 2);
-                context.fillStyle = isLightChart() ? "#ffffff" : "#080808"; context.fill();
+                context.fillStyle = isLightChart() ? "#ffffff" : "#0B0D10"; context.fill();
                 context.lineWidth = 2; context.strokeStyle = isLightChart() ? "#334155" : "#ffffff"; context.stroke();
               };
               if (item.handles.a) drawHandle(item.handles.a);
@@ -1280,7 +1280,7 @@ export default function TrainingPage() {
 
         <aside className="training-sidebar">
           <section className="training-timeframe urxo-panel mb-3 min-w-0 p-3"><p className="urxo-eyebrow mb-2">Таймфрейм</p>
-          <div className="flex w-full min-w-0 items-center gap-1 rounded-xl border border-white/10 bg-[#111111] p-1">
+          <div className="flex w-full min-w-0 items-center gap-1 rounded-xl border border-white/10 bg-[#12151A] p-1">
             {(["MN1", "W1", "D1", "H4", "H1"] as Timeframe[]).map((tf) => (
               <button key={tf} onClick={() => setTimeframe(tf)} className={`min-w-0 flex-1 rounded-lg px-1 py-2 text-xs font-semibold transition ${timeframe === tf ? "bg-white text-black" : "text-zinc-500 hover:text-white"}`}>
                 {tf}
@@ -1400,7 +1400,7 @@ export default function TrainingPage() {
                 <select
                   value={playbackSpeed}
                   onChange={(event) => setPlaybackSpeed(Number(event.target.value))}
-                  className="rounded-lg border border-white/10 bg-[#151515] px-2 py-2 text-xs text-white outline-none"
+                  className="rounded-lg border border-white/10 bg-[#12151A] px-2 py-2 text-xs text-white outline-none"
                 >
                   <option value={1}>1x</option>
                   <option value={2}>2x</option>
@@ -1460,13 +1460,13 @@ export default function TrainingPage() {
             </div>
           </div>
 
-          <div className="training-chart relative min-h-[520px] bg-[#080808]">
+          <div className="training-chart relative min-h-[520px] bg-[#0B0D10]">
 
-            {reviewMode && <div className="absolute left-3 top-3 z-20 rounded-lg border border-white/10 bg-[#111111]/90 px-3 py-2 text-[10px] font-semibold tracking-wider text-zinc-300">РЕЖИМ АНАЛИЗА · РЕДАКТИРОВАНИЕ ОТКЛЮЧЕНО</div>}
-            {!reviewMode && drawingTool !== "cursor" && <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-white/10 bg-[#111111]/90 px-3 py-2 text-[11px] text-zinc-300">{pendingPoint ? "Двигай мышь для размера · второй клик — зафиксировать (Shift — ровная линия)" : "Первый клик — начальная точка"}</div>}
+            {reviewMode && <div className="absolute left-3 top-3 z-20 rounded-lg border border-white/10 bg-[#12151A]/90 px-3 py-2 text-[10px] font-semibold tracking-wider text-zinc-300">РЕЖИМ АНАЛИЗА · РЕДАКТИРОВАНИЕ ОТКЛЮЧЕНО</div>}
+            {!reviewMode && drawingTool !== "cursor" && <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-white/10 bg-[#12151A]/90 px-3 py-2 text-[11px] text-zinc-300">{pendingPoint ? "Двигай мышь для размера · второй клик — зафиксировать (Shift — ровная линия)" : "Первый клик — начальная точка"}</div>}
             <div ref={chartContainerRef} onPointerDownCapture={handleChartPointerDown} onPointerMove={handleChartPointerMove} onPointerUp={handleChartPointerUp} onPointerCancel={handleChartPointerUp} className={`absolute inset-0 w-full transition-opacity ${hasData ? "opacity-100" : "pointer-events-none opacity-0"}`} />
             {loading && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#080808]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#0B0D10]">
                 <LoaderCircle className="animate-spin text-zinc-300" size={30} />
                 <div className="text-center">
                   <p className="text-sm font-medium text-white">Загрузка исторических данных</p>
@@ -1508,7 +1508,7 @@ export default function TrainingPage() {
             { label: "Текущее время (UTC)", value: currentReplayDateLabel },
             { label: "Свечей на графике", value: loading ? "—" : String(candleCount) },
           ].map((item) => (
-            <div key={item.label} className="rounded-xl border border-white/[0.08] bg-[#111111] p-5">
+            <div key={item.label} className="rounded-xl border border-white/[0.08] bg-[#12151A] p-5">
               <p className="text-xs text-zinc-500">{item.label}</p>
               <p className="mt-2 text-sm font-semibold">{item.value}</p>
             </div>
@@ -1518,7 +1518,7 @@ export default function TrainingPage() {
 
       {settingsOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setSettingsOpen(false); }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="chart-settings-title" className="w-full max-w-sm rounded-2xl border border-white/15 bg-[#111111] p-6 shadow-2xl">
+          <div role="dialog" aria-modal="true" aria-labelledby="chart-settings-title" className="w-full max-w-sm rounded-2xl border border-white/15 bg-[#12151A] p-6 shadow-2xl">
             <h3 id="chart-settings-title" className="text-lg font-semibold">Настройки графика</h3>
             <p className="mt-2 text-sm text-zinc-400">Быстрые действия для отображения и инструментов.</p>
             <div className="mt-5 flex flex-col gap-2">
@@ -1531,7 +1531,7 @@ export default function TrainingPage() {
       )}
       {pendingReviewId !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#111111] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#12151A] p-6 shadow-2xl">
             <p className="text-[10px] font-semibold tracking-[0.2em] text-zinc-500">АКТИВАЦИЯ ЛИМИТНОГО ОРДЕРА</p>
             <h3 className="mt-2 text-xl font-semibold">Лимитный ордер исполнен</h3>
             <p className="mt-2 text-sm text-zinc-400">Цена дошла до точки входа. Хочешь изменить тейк-профит и стоп-лосс перед продолжением?</p>
@@ -1553,7 +1553,7 @@ export default function TrainingPage() {
 
       {pendingIdeaPromptId !== null && pendingReviewId === null && tradeResult === null && !reviewMode && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#111111] p-7 text-center shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#12151A] p-7 text-center shadow-2xl">
             <p className="text-[10px] font-semibold tracking-[0.2em] text-zinc-500">PENDING ORDER · CHECK-IN</p>
             <h3 className="mt-2 text-xl font-semibold">Ваша идея ещё актуальна?</h3>
             <p className="mt-2 text-sm text-zinc-400">Цена пока не дошла до уровня входа. Продолжить ожидание лимитного ордера?</p>
@@ -1567,7 +1567,7 @@ export default function TrainingPage() {
 
       {pendingCancelledPrompt && !reviewMode && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#111111] p-7 text-center shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#12151A] p-7 text-center shadow-2xl">
             <p className="text-[10px] font-semibold tracking-[0.2em] text-zinc-500">TRAINING · NEXT STEP</p>
             <h3 className="mt-2 text-xl font-semibold">Лимитный ордер отменён</h3>
             <p className="mt-2 text-sm text-zinc-400">Вы можете продолжить тренировку на этом активе или открыть новый график.</p>
@@ -1582,7 +1582,7 @@ export default function TrainingPage() {
 
       {tradeResult !== null && !reviewMode && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#111111] p-7 text-center shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#12151A] p-7 text-center shadow-2xl">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-xl">{tradeResult === "take-profit" ? "✓" : "×"}</div>
             <p className="mt-4 text-[10px] font-semibold tracking-[0.2em] text-zinc-500">TRADE FINISHED</p>
             <h3 className="mt-2 text-2xl font-semibold">{tradeResult === "take-profit" ? "Успешно!" : "Сработал стоп-лосс"}</h3>
