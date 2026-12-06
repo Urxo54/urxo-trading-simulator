@@ -573,39 +573,6 @@ export default function TrainingPage() {
     };
     series.attachPrimitive(drawingPrimitive as never);
 
-    // Keep Lightweight Charts in sync when the app theme changes without
-    // recreating the chart or disturbing the user's zoom and drawings.
-    const applyChartTheme = () => {
-      const next = getChartPalette();
-      chart.applyOptions({
-        layout: {
-          background: { type: ColorType.Solid, color: next.background },
-          textColor: next.text,
-        },
-        grid: {
-          vertLines: { color: next.grid },
-          horzLines: { color: next.grid },
-        },
-        crosshair: {
-          vertLine: { color: next.crosshair, width: 1, style: 2 },
-          horzLine: { color: next.crosshair, width: 1, style: 2 },
-        },
-        rightPriceScale: { borderColor: next.border },
-        timeScale: { borderColor: next.border },
-      });
-      series.applyOptions({
-        upColor: next.up,
-        downColor: next.down,
-        borderUpColor: next.up,
-        borderDownColor: next.down,
-        wickUpColor: next.up,
-        wickDownColor: next.downWick,
-        priceLineColor: next.priceLine,
-      });
-      drawingPrimitiveRequestRef.current?.();
-    };
-    const themeObserver = new MutationObserver(applyChartTheme);
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     setChartReady(true);
     const refreshOverlay=()=>{setOverlayVersion((value)=>value+1);drawingPrimitiveRequestRef.current?.();};
     chart.timeScale().subscribeVisibleTimeRangeChange(refreshOverlay);
@@ -617,7 +584,6 @@ export default function TrainingPage() {
 
     return () => {
       resizeObserver.disconnect();
-      themeObserver.disconnect();
       chart.timeScale().unsubscribeVisibleTimeRangeChange(refreshOverlay);
       chart.remove();
       chartRef.current = null;
