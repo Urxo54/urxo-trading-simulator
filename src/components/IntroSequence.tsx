@@ -34,11 +34,11 @@ export default function IntroSequence() {
   useEffect(() => {
     document.body.style.overflow = "hidden";
     timers.current = [
-      window.setTimeout(() => setScene("history"), 2200),
-      window.setTimeout(() => setScene("score"), 4400),
-      window.setTimeout(() => setBalance(5295), 5350),
-      window.setTimeout(() => setBalance(5283), 6250),
-      window.setTimeout(() => setScene("brand"), 6800),
+      window.setTimeout(() => setScene("history"), 3000),
+      window.setTimeout(() => setScene("score"), 6000),
+      window.setTimeout(() => setBalance(5295), 7200),
+      window.setTimeout(() => setBalance(5283), 8100),
+      window.setTimeout(() => setScene("brand"), 9600),
     ];
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") continueToWelcome();
@@ -64,7 +64,7 @@ export default function IntroSequence() {
     <div className={`urxo-intro urxo-intro--${scene}${closing ? " is-closing" : ""}`} aria-label="URXO introduction">
       <div className="intro-grid" aria-hidden="true" />
       <div className="intro-topline"><span>URXO / MARKET TRAINING SYSTEM</span><button type="button" onClick={continueToWelcome}>ПРОПУСТИТЬ <kbd>ESC</kbd></button></div>
-      <div className="intro-camera">
+      <div key={scene} className="intro-camera">
         {scene === "market" && <section className="intro-scene intro-market">
           <div className="intro-overline">01 / MARKET DATA <span>PRICE ACTION · M1</span></div>
           <div className="intro-market-screen">
