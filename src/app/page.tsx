@@ -5,7 +5,7 @@ import Link from "next/link";
 import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
 import UrxoHeaderTools from "@/components/urxo-header-tools";
 import {
-  Activity, AlertCircle, BarChart3, CandlestickChart, ChevronDown,
+  Activity, AlertCircle, BarChart3, CandlestickChart,
   ChevronRight, CircleHelp, Clock3, Database, Home as HomeIcon, LoaderCircle,
   Play, Settings, ShieldCheck, TrendingUp, Upload, Wallet,
 } from "lucide-react";
