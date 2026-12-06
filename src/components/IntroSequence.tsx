@@ -34,8 +34,17 @@ export default function IntroSequence() {
   const [tradeStep,setTradeStep]=useState(0);
   const [timeline,setTimeline]=useState(50);
   const timers=useRef<number[]>([]);
+  const balanceFrame=useRef<number|null>(null);
   const closeTimer=useRef<number|null>(null);
   const closed=useRef(false);
+
+  const animateBalance=useCallback((target:number)=>{
+    if(balanceFrame.current!==null)window.cancelAnimationFrame(balanceFrame.current);
+    const from=balance;
+    const started=performance.now();
+    const tick=(now:number)=>{const progress=Math.min(1,(now-started)/850);const eased=1-Math.pow(1-progress,3);setBalance(Math.round(from+(target-from)*eased));if(progress<1)balanceFrame.current=window.requestAnimationFrame(tick);else balanceFrame.current=null;};
+    balanceFrame.current=window.requestAnimationFrame(tick);
+  },[balance]);
 
   const continueToWelcome=useCallback(()=>{
     if(closed.current)return;
@@ -56,15 +65,15 @@ export default function IntroSequence() {
       window.setTimeout(()=>setScene("history"),7000),
       window.setTimeout(()=>setScene("score"),14000),
       window.setTimeout(()=>setTradeStep(1),15800),
-      window.setTimeout(()=>setBalance(5295),17400),
+      window.setTimeout(()=>animateBalance(5295),17400),
       window.setTimeout(()=>setTradeStep(2),19400),
-      window.setTimeout(()=>setBalance(5283),21000),
+      window.setTimeout(()=>animateBalance(5283),21000),
       window.setTimeout(()=>setScene("brand"),24500),
     ];
     const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")continueToWelcome();};
     window.addEventListener("keydown",onKey);
-    return()=>{controller.abort();timers.current.forEach(window.clearTimeout);if(closeTimer.current!==null)window.clearTimeout(closeTimer.current);document.body.style.overflow="";window.removeEventListener("keydown",onKey);};
-  },[continueToWelcome]);
+    return()=>{controller.abort();timers.current.forEach(window.clearTimeout);if(closeTimer.current!==null)window.clearTimeout(closeTimer.current);if(balanceFrame.current!==null)window.cancelAnimationFrame(balanceFrame.current);document.body.style.overflow="";window.removeEventListener("keydown",onKey);};
+  },[continueToWelcome,animateBalance]);
 
   useEffect(()=>{
     if(scene!=="history")return;
