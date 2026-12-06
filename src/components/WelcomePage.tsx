@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import CylinderModule from "@/components/CylinderModule";
 import { ArrowDownRight, ArrowRight, BarChart3, CalendarClock, Crosshair, Database, ShieldCheck, TimerReset, TrendingUp } from "lucide-react";
 
 const sections = [
@@ -12,35 +12,6 @@ const sections = [
 ];
 
 export default function WelcomePage() {
-  const sectionRefs = useRef<HTMLElement[]>([]);
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const center = window.innerHeight * .52;
-        sectionRefs.current.forEach((element) => {
-          if (!element) return;
-          const rect = element.getBoundingClientRect();
-          const distance = (rect.top + rect.height * .5 - center) / (window.innerHeight * .9);
-          const angle = Math.max(-22, Math.min(22, distance * 26));
-          const scale = Math.max(.91, 1 - Math.abs(distance) * .055);
-          const opacity = Math.max(.35, 1 - Math.max(0, Math.abs(distance) - .12) * .7);
-          element.style.transform = `perspective(1200px) rotateX(${angle}deg) scale(${scale})`;
-          element.style.opacity = String(opacity);
-        });
-      });
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
   return <main className="urxo-welcome">
     <header className="welcome-nav">
       <Link href="/" className="welcome-logo">URXO<span>®</span></Link>
@@ -77,17 +48,7 @@ export default function WelcomePage() {
     <section className="welcome-system" id="system">
       <div className="welcome-system-head"><div><span>THE WORKFLOW / 01—04</span><h2>Четыре этапа.<br/><em>Одна система.</em></h2></div><p>Прокручивай страницу. Каждый блок входит в кадр по цилиндрической траектории — как секция механического барабана.</p></div>
       <div className="welcome-cylinder">
-        {sections.map((item,index)=>{const Icon=item.icon;return <article className={`welcome-module module-${index+1}`} key={item.id} ref={(el)=>{if(el)sectionRefs.current[index]=el;}}>
-          <div className="module-index"><span>{item.number} / 04</span><Icon size={18}/></div>
-          <div className="module-copy"><span className="module-label">{item.label}</span><h3>{item.title}</h3><p>{item.body}</p><div className="module-tag">{item.tag}</div></div>
-          <div className="module-visual">
-            {index===0&&<div className="module-data"><div><small>AVAILABLE MARKETS</small><b>03</b></div><div><small>HISTORY RANGE</small><b>2018—2025</b></div><div><small>BASE INTERVAL</small><b>M1 / BID</b></div></div>}
-            {index===1&&<div className="module-timeline"><div className="timeline-years"><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2025</span></div><div className="timeline-rail"><i/><b/></div><div className="timeline-readout"><small>REPLAY POSITION</small><strong>14 OCT 2022 <em>09:42 UTC</em></strong></div></div>}
-            {index===2&&<div className="module-order"><div><span>POSITION</span><b>LONG</b></div><div><span>ENTRY</span><b>1.08426</b></div><div><span>TAKE PROFIT</span><b className="positive">1.08706</b></div><div><span>STOP LOSS</span><b className="negative">1.08306</b></div><div className="order-ratio"><span>RISK / REWARD</span><b>1 : 2.3</b></div></div>}
-            {index===3&&<div className="module-points"><small>ACCOUNT BALANCE</small><strong>5 283 <i>PTS</i></strong><div><span>TAKE PROFIT</span><b className="positive">+28</b></div><div><span>STOP LOSS</span><b className="negative">−12</b></div></div>}
-          </div>
-          <div className="module-corner">URXO / {item.number}</div>
-        </article>;})}
+        {sections.map((item,index)=><CylinderModule item={item} index={index} key={item.id} />)}
       </div>
     </section>
 
