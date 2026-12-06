@@ -1,13 +1,13 @@
 .urxo-intro{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#08090A;color:#F2F4F7;font-family:Inter,"Space Grotesk",Arial,sans-serif;perspective:1200px;isolation:isolate}
 .urxo-intro *{box-sizing:border-box}
-.intro-world-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+ .intro-world-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}
 .intro-topline,.intro-footer{position:absolute;z-index:10;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 34px;color:#7A828E;font:10px "JetBrains Mono",monospace;letter-spacing:.13em}
 .intro-topline{top:0;border-bottom:1px solid #1F2329;background:linear-gradient(180deg,#08090Aee,#08090A00)}
 .intro-footer{bottom:0;border-top:1px solid #1F2329;background:linear-gradient(0deg,#08090Aee,#08090A00)}
 .intro-topline button{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #1F2329;background:#101215;color:#F2F4F7;font:10px "JetBrains Mono",monospace;letter-spacing:.1em;cursor:pointer;transition:background .15s,color .15s}
 .intro-topline button:hover{background:#F2F4F7;color:#08090A}
 .intro-topline kbd{padding:3px 5px;border:1px solid #343a43;color:#7A828E}
-.intro-camera{position:absolute;inset:0;transform-style:preserve-3d;perspective:1200px;animation:intro-camera-enter .9s cubic-bezier(.16,1,.3,1) both}
+ .intro-camera{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;perspective:1200px;animation:intro-camera-enter .9s cubic-bezier(.16,1,.3,1) both}
 .intro-scene{position:absolute;inset:0;display:block;width:100%;height:100%;transform-style:preserve-3d}
 .intro-overline{display:flex;align-items:center;gap:20px;color:#00C875;font:10px "JetBrains Mono",monospace;letter-spacing:.16em}
 .intro-overline span{color:#7A828E}
