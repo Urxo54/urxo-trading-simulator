@@ -1,0 +1,103 @@
+name: Import historical market data 2024-2025
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historical-market-data-import
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Dukascopy downloader
+        run: npm install --no-save dukascopy-node@1.52.0
+
+      - name: Download and assemble 2024-2025 M1 data
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data/historical .dukascopy-cache
+          instruments=(eurusd xauusd usatechidxusd)
+
+          for instrument in "${instruments[@]}"; do
+            for year in 2024 2025; do
+              next_year=$((year + 1))
+              output="data/historical/${instrument}-m1-bid-${year}-01-01-${next_year}-01-01.csv"
+              building="${output}.building"
+              staging=".dukascopy-cache/${instrument}/${year}"
+              mkdir -p "$staging"
+              rm -f "$building"
+              header_written=0
+
+              echo "::group::${instrument} ${year}"
+              for month in $(seq -w 1 12); do
+                month_start="${year}-${month}-01"
+                month_end=$(date -u -d "${month_start} +1 month" +%Y-%m-%d)
+                stem="${instrument}-m1-bid-${month_start}-${month_end}"
+                monthly_file="${staging}/${stem}.csv"
+
+                echo "Downloading ${instrument} ${month_start} to ${month_end}"
+                npx dukascopy-node \
+                  -i "$instrument" \
+                  -from "$month_start" \
+                  -to "$month_end" \
+                  -t m1 -f csv \
+                  -dir "$staging" \
+                  -fn "$stem" \
+                  --retries 5 \
+                  --retry-pause 2000 \
+                  --batch-size 10 \
+                  --batch-pause 1000 \
+                  --cache
+
+                if [[ ! -s "$monthly_file" ]]; then
+                  echo "Expected monthly CSV missing or empty: $monthly_file" >&2
+                  exit 1
+                fi
+
+                if [[ "$header_written" -eq 0 ]]; then
+                  head -n 1 "$monthly_file" > "$building"
+                  header_written=1
+                fi
+                tail -n +2 "$monthly_file" >> "$building"
+                rm -f "$monthly_file"
+              done
+
+              rows=$(($(wc -l < "$building") - 1))
+              if [[ "$rows" -lt 10000 ]]; then
+                echo "Dataset looks incomplete for ${instrument} ${year}: only ${rows} rows" >&2
+                exit 1
+              fi
+
+              mv "$building" "$output"
+              echo "Saved $output with $rows candles ($(du -h "$output" | cut -f1))"
+              echo "::endgroup::"
+            done
+          done
+
+      - name: Commit downloaded datasets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/historical/*.csv
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "data: add historical M1 market data for 2024-2025"
+            git push
+          fi
