@@ -869,3 +869,23 @@ html[data-theme="light"] .training-tools-grid>button:hover { background:rgba(210
 html[data-theme="light"] .urxo-chart-summary .urxo-positive,
 html[data-theme="light"] .urxo-terminal .urxo-positive { color:#819f00!important; }
 html[data-theme="light"] .urxo-workspace-page [stroke="#b8f28b"] { stroke:#a6c900!important; }
+
+
+/* URXO / 2026 redesign foundations */
+:root {
+  --urxo-bg: #08090A;
+  --urxo-panel: #101215;
+  --urxo-border: #1F2329;
+  --urxo-text: #F2F4F7;
+  --urxo-muted: #7A828E;
+  --urxo-green: #00C875;
+  --urxo-red: #F04438;
+  --urxo-amber: #F59E0B;
+  color-scheme: dark;
+}
+html, body { background: #08090A; color: #F2F4F7; font-family: Inter, "Space Grotesk", Arial, sans-serif; }
+body { font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:active, .urxo-welcome a:active { transform: scale(.97); }
+.urxo-welcome, .urxo-intro { font-variant-numeric: tabular-nums; }
