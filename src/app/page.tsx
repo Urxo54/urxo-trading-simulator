@@ -1,255 +1,38 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
-import UrxoHeaderTools from "@/components/urxo-header-tools";
-import {
-  Activity, AlertCircle, BarChart3, CandlestickChart,
-  ChevronRight, CircleHelp, Clock3, Database, Home as HomeIcon, LoaderCircle,
-  Play, Settings, ShieldCheck, TrendingUp, Upload, Wallet,
-} from "lucide-react";
+import { ArrowRight, CandlestickChart, ChevronRight, CirclePlay, Crosshair, Database, Pause, Play, ShieldCheck, SkipForward } from "lucide-react";
+import "./landing.css";
 
-const menu = [
-  { label: "Обзор", href: "/", icon: HomeIcon, active: true },
-  { label: "Тренировка", href: "/training", icon: CandlestickChart },
-  { label: "Статистика", href: "/statistics", icon: BarChart3 },
-  { label: "История", href: "/history", icon: Clock3 },
-  { label: "Настройки", href: "/settings", icon: Settings },
-];
+const candles = [[20,112,96,121,86],[39,96,104,116,88],[58,104,78,111,70],[77,78,84,93,66],[96,84,63,91,55],[115,63,70,79,51],[134,70,48,76,41],[153,48,57,65,39],[172,57,43,66,34],[191,43,51,59,30],[210,51,34,58,27],[229,34,42,52,22],[248,42,25,49,18],[267,25,34,43,14],[286,34,19,45,12],[305,19,28,37,8],[324,28,17,38,10],[343,17,23,31,7]];
 
-type ImportEvent = {
-  type: "progress" | "month-completed" | "log" | "completed" | "done" | "error";
-  instrument?: string; label?: string; current?: number; total?: number;
-  month?: string; monthCurrent?: number; monthTotal?: number;
-  completedUnits?: number; totalUnits?: number; message?: string;
-  count?: number; sizeBytes?: number;
-};
-type MarketDataItem = {
-  id: string; label: string;
-  status: "ready" | "partial" | "missing" | "invalid" | "error";
-  count: number; sizeBytes: number; modifiedAt: string | null;
-};
-function formatBytes(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+function TerminalPreview() {
+  return <div className="landing-terminal">
+    <div className="lt-topbar"><div className="lt-brand"><span className="lt-brand-mark"><CandlestickChart size={17}/></span><b>URXO</b><i/> <span>TRADING WORKSPACE</span></div><div className="lt-topbar-right"><i/> HISTORICAL SESSION <b>U</b></div></div>
+    <div className="lt-toolbar"><div className="lt-market"><b>EUR/USD</b><small>FOREX</small><strong>1.08942</strong><em>+0.12%</em></div><div className="lt-timeframes"><span>1m</span><span>5m</span><span>15m</span><b>1H</b><span>4H</span><span>1D</span></div><span className="lt-tools">⌁ Indicators　 ↗ Compare　 ⋯</span></div>
+    <div className="lt-main"><div className="lt-chart-area"><div className="lt-chart-head"><span>EUR/USD · 1H · BID</span><span>O 1.08814　 H 1.09012　 L 1.08790　 C 1.08942</span></div><div className="lt-chart"><svg viewBox="0 0 430 184" role="img" aria-label="Свечной график EUR/USD">
+      {[25,65,105,145].map(y=><line key={y} x1="0" x2="430" y1={y} y2={y} className="lt-gridline"/>)}{[50,110,170,230,290,350,410].map(x=><line key={x} x1={x} x2={x} y1="0" y2="184" className="lt-gridline vertical"/>)}<line x1="0" x2="430" y1="78" y2="78" className="lt-entry-line"/><line x1="0" x2="430" y1="137" y2="137" className="lt-stop-line"/>
+      {candles.map(([x,o,c,h,l])=><g key={x} className={c<o?"lt-candle-up":"lt-candle-down"}><line x1={x+5} x2={x+5} y1={h} y2={l}/><rect x={x} y={Math.min(o,c)} width="10" height={Math.max(3,Math.abs(c-o))}/></g>)}<line x1="370" x2="370" y1="0" y2="184" className="lt-replay-line"/><rect x="371" y="69" width="57" height="17" className="lt-price-tag"/><text x="399" y="81" textAnchor="middle" className="lt-price-text">1.08942</text><text x="5" y="73" className="lt-level-label">ENTRY</text><text x="5" y="132" className="lt-stop-label">STOP LOSS</text>
+    </svg><div className="lt-y-axis"><span>1.0910</span><span>1.0894</span><span>1.0878</span><span>1.0862</span></div></div><div className="lt-chart-bottom"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div><div className="lt-volume"><span>VOLUME</span><div>{[20,34,25,46,30,54,38,27,42,60,37,49,29,43,58,34,48,62].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div></div></div>
+    <aside className="lt-order-panel"><div className="lt-panel-title">ORDER PANEL <span>•••</span></div><div className="lt-side-switch"><b>BUY / LONG</b><span>SELL / SHORT</span></div><label>ORDER TYPE<strong>Market order</strong></label><label>POSITION SIZE<strong>0.50 <small>LOT</small></strong></label><div className="lt-order-level"><span>ENTRY PRICE</span><b>1.08942</b></div><div className="lt-order-level"><span>STOP LOSS</span><b className="negative">1.08720</b></div><div className="lt-order-level"><span>TAKE PROFIT</span><b className="positive">1.09475</b></div><div className="lt-risk"><span>RISK / REWARD</span><b>1 : 2.4</b></div><div className="lt-submit">POSITION OPEN <ArrowRight size={13}/></div><div className="lt-position"><span>UNREALIZED P&amp;L</span><b>+$124.50</b><small>SIMULATED RESULT</small></div></aside></div>
+    <div className="lt-replay"><div className="lt-replay-label"><span><i/> MARKET REPLAY</span><small>15 OCT 2024 · 14:00 UTC</small></div><div className="lt-replay-controls"><button aria-label="Play"><Play size={13} fill="currentColor"/></button><button aria-label="Pause"><Pause size={13}/></button><button aria-label="Next candle"><SkipForward size={13}/></button><div><i/></div><b>5×</b></div></div>
+    <div className="lt-footer-stats"><div><span>SESSION P&amp;L</span><b className="positive">+$248.60</b></div><div><span>OPEN POSITIONS</span><b>01</b></div><div><span>WIN RATE</span><b>64.2%</b></div><div><span>MAX DRAWDOWN</span><b className="negative">−2.4%</b></div><div className="lt-data-source"><Database size={12}/> HISTORICAL DATA</div></div>
+    <div className="lt-demo-note">DEMONSTRATION INTERFACE · VALUES ARE ILLUSTRATIVE</div>
+  </div>;
 }
 
 export default function Home() {
-  const [importing, setImporting] = useState(false);
-  const [importStatus, setImportStatus] = useState("Готово к загрузке исторических данных 2024–2025.");
-  const [importProgress, setImportProgress] = useState(0);
-  const [importResults, setImportResults] = useState<string[]>([]);
-  const [importFailed, setImportFailed] = useState(false);
-  const [marketData, setMarketData] = useState<MarketDataItem[]>([]);
-  const [marketDataLoading, setMarketDataLoading] = useState(true);
-  const [account, setAccount] = useState<PointsAccount>({ balance: 100, trades: [] });
-
-  useEffect(() => {
-    const refresh = () => setAccount(readPointsAccount());
-    refresh();
-    window.addEventListener("storage", refresh);
-    window.addEventListener("urxo-points-updated", refresh);
-    return () => {
-      window.removeEventListener("storage", refresh);
-      window.removeEventListener("urxo-points-updated", refresh);
-    };
-  }, []);
-
-  const wins = account.trades.filter((trade) => trade.result === "take-profit").length;
-  const winRate = account.trades.length ? Math.round((wins / account.trades.length) * 100) : 0;
-
-  useEffect(() => {
-    let active = true;
-    async function refreshMarketData() {
-      try {
-        const response = await fetch("/api/market-data", { cache: "no-store" });
-        if (!response.ok) throw new Error("Could not inspect local market data.");
-        const result = (await response.json()) as { markets?: MarketDataItem[] };
-        if (active && Array.isArray(result.markets)) setMarketData(result.markets);
-      } catch {
-        if (active) setMarketData([]);
-      } finally {
-        if (active) setMarketDataLoading(false);
-      }
-    }
-    void refreshMarketData();
-    const interval = window.setInterval(refreshMarketData, importing ? 2000 : 60000);
-    return () => { active = false; window.clearInterval(interval); };
-  }, [importing]);
-
-  async function importHistoricalData() {
-    setImporting(true); setImportProgress(0); setImportResults([]);
-    setImportFailed(false); setImportStatus("Подготовка загрузки исторических данных…");
-    let receivedDoneEvent = false;
-    const downloadController = new AbortController();
-    const handleEvent = (rawEvent: string) => {
-      const dataLine = rawEvent.split("\n").find((line) => line.startsWith("data: "));
-      if (!dataLine) return;
-      let data: ImportEvent;
-      try { data = JSON.parse(dataLine.slice(6)) as ImportEvent; }
-      catch { throw new Error("Сервис загрузки отправил некорректное обновление."); }
-      if (data.type === "progress") {
-        const completed = data.completedUnits ?? 0;
-        setImportProgress(Math.min(99, Math.round((completed / (data.totalUnits ?? 72)) * 100)));
-        setImportStatus(data.message ?? "Загружаем исторические свечи…");
-      } else if (data.type === "month-completed") {
-        const completed = data.completedUnits ?? 0;
-        setImportProgress(Math.min(99, Math.round((completed / (data.totalUnits ?? 72)) * 100)));
-        setImportStatus(`${data.label ?? "Рынок"} · ${data.month ?? "Месяц"} проверен · ${completed}/${data.totalUnits ?? 72}`);
-      } else if (data.type === "completed") {
-        setImportResults((previous) => [...previous, `✓ ${data.label}: ${Number(data.count ?? 0).toLocaleString()} свечей · ${formatBytes(data.sizeBytes ?? 0)}`]);
-      } else if (data.type === "done") {
-        receivedDoneEvent = true; setImportProgress(100);
-        setImportStatus(data.message ?? "Загрузка завершена.");
-      } else if (data.type === "error") throw new Error(data.message ?? "Не удалось загрузить исторические данные.");
-    };
-    try {
-      const response = await fetch("/api/import-history", { method: "POST", signal: downloadController.signal });
-      if (!response.ok || !response.body) {
-        const result = await response.json().catch(() => null);
-        throw new Error(result?.error ?? "Не удалось начать загрузку.");
-      }
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const events = buffer.split("\n\n");
-        buffer = events.pop() ?? "";
-        for (const event of events) handleEvent(event);
-      }
-      buffer += decoder.decode();
-      if (buffer.trim()) handleEvent(buffer);
-      if (!receivedDoneEvent) throw new Error("Соединение завершилось до подтверждения загрузки. Проверь данные и попробуй снова.");
-    } catch (error) {
-      downloadController.abort(); setImportFailed(true);
-      setImportStatus(error instanceof Error ? error.message : "Не удалось загрузить данные.");
-    } finally {
-      setImporting(false);
-      try {
-        const response = await fetch("/api/market-data", { cache: "no-store" });
-        const result = (await response.json()) as { markets?: MarketDataItem[] };
-        if (response.ok && Array.isArray(result.markets)) setMarketData(result.markets);
-      } catch { /* periodic refresh will retry */ }
-    }
-  }
-
-  const readyCount = marketData.filter((item) => item.status === "ready").length;
-
-  return (
-    <main className="urxo-terminal min-h-screen">
-      <aside className="urxo-rail">
-        <Link href="/" className="urxo-mark" aria-label="URXO"><CandlestickChart size={23} /></Link>
-        <nav className="urxo-rail-nav" aria-label="Основная навигация">
-          {menu.map((item) => (
-            <Link key={item.href} href={item.href} title={item.label} aria-label={item.label}
-              aria-current={item.active ? "page" : undefined}
-              className={item.active ? "urxo-rail-link is-active" : "urxo-rail-link"}>
-              <item.icon size={19} />
-            </Link>
-          ))}
-        </nav>
-        <div className="urxo-rail-bottom">
-          <Link href="/help" className="urxo-rail-link" title="Помощь"><CircleHelp size={19} /></Link>
-          <Link href="/profile" className="urxo-avatar" title="Мой профиль" aria-label="Мой профиль">U</Link>
-        </div>
-      </aside>
-
-      <section className="urxo-terminal-main">
-        <header className="urxo-terminal-header">
-          <div className="urxo-header-brand">
-            <span className="urxo-brand-dot"><CandlestickChart size={19} /></span>
-            <span>URXO <small>TRADING</small></span>
-          </div>
-          <div className="flex items-center"><UrxoHeaderTools balance={account.balance} /></div>
-          <div className="urxo-header-actions">
-            <span className="urxo-market-status"><i />Симулятор активен</span>
-          </div>
-        </header>
-
-        <div className="urxo-terminal-content">
-          <div className="urxo-page-heading">
-            <div><p className="urxo-overline">РАБОЧЕЕ ПРОСТРАНСТВО / ОБЗОР</p><h1>Торговый терминал</h1></div>
-            <Link href="/training" className="urxo-primary-button"><Play size={15} fill="currentColor" />Открыть тренировку<ChevronRight size={16} /></Link>
-          </div>
-
-          <div className="urxo-terminal-grid">
-            <section className="urxo-market-card">
-              <div className="urxo-card-heading">
-                <div className="urxo-instrument">
-                  <span className="urxo-instrument-icon"><CandlestickChart size={20} /></span>
-                  <div><h2>Рыночная активность</h2><p>Обзор торгового тренажёра</p></div>
-                </div>
-                <Link href="/training" className="urxo-expand-link">Открыть график <ChevronRight size={15} /></Link>
-              </div>
-
-              <div className="urxo-chart-summary">
-                <div><span>Виртуальный баланс</span><strong>{account.balance.toLocaleString("ru-RU")} <small>очков</small></strong><em className="urxo-positive">Ваш учебный счёт</em></div>
-                <div className="urxo-summary-right"><span>Всего сделок</span><strong>{account.trades.length.toLocaleString("ru-RU")}</strong><em>За всё время</em></div>
-              </div>
-
-              <div className="urxo-chart-placeholder">
-                <div className="urxo-chart-label"><span>ГРАФИК ТОРГОВОЙ СЕССИИ</span><span>Данные появятся в тренировке</span></div>
-                <svg viewBox="0 0 900 330" preserveAspectRatio="none" role="img" aria-label="Декоративная сетка графика торговой сессии">
-                  <defs><linearGradient id="urxoArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#c6ff32" stopOpacity=".19"/><stop offset="100%" stopColor="#c6ff32" stopOpacity="0"/></linearGradient></defs>
-                  {[45,105,165,225,285].map((y) => <line key={y} x1="0" x2="900" y1={y} y2={y} stroke="rgba(210,225,190,.09)" strokeDasharray="4 7" />)}
-                  {[90,210,330,450,570,690,810].map((x) => <line key={x} x1={x} x2={x} y1="18" y2="305" stroke="rgba(210,225,190,.055)" />)}
-                  <path d="M0 235 C35 220 45 185 80 202 S130 235 165 185 S220 160 250 177 S305 128 340 145 S390 110 420 130 S470 190 505 164 S560 95 590 120 S635 160 670 135 S715 90 750 112 S800 155 830 125 S870 95 900 110 L900 305 L0 305Z" fill="url(#urxoArea)" />
-                  <path d="M0 235 C35 220 45 185 80 202 S130 235 165 185 S220 160 250 177 S305 128 340 145 S390 110 420 130 S470 190 505 164 S560 95 590 120 S635 160 670 135 S715 90 750 112 S800 155 830 125 S870 95 900 110" fill="none" stroke="#c6ff32" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
-                  <path d="M0 250 C110 220 145 220 235 205 S360 175 450 182 S600 168 700 150 S820 148 900 135" fill="none" stroke="#e8e9df" strokeOpacity=".36" strokeWidth="1.2" strokeDasharray="5 6" vectorEffect="non-scaling-stroke" />
-                </svg>
-                <div className="urxo-chart-axis"><span>Начало сессии</span><span>Исторические котировки</span><span>Текущий момент</span></div>
-                <div className="urxo-chart-note">Это визуальный макет. Реальные котировки и свечи отображаются в разделе «Тренировка».</div>
-              </div>
-
-              <div className="urxo-metric-strip">
-                <div><span>Прибыльные сделки</span><b>{account.trades.length ? wins : "—"}</b></div>
-                <div><span>Процент побед</span><b>{account.trades.length ? `${winRate}%` : "—"}</b></div>
-                <div><span>Всего сделок</span><b>{account.trades.length}</b></div>
-              </div>
-            </section>
-
-            <aside className="urxo-side-card">
-              <div className="urxo-card-heading">
-                <div className="urxo-instrument"><span className="urxo-instrument-icon pale"><Database size={19} /></span><div><h2>Рыночные данные</h2><p>Локальные исторические котировки</p></div></div>
-                <span className="urxo-live-dot" />
-              </div>
-              <div className="urxo-data-total"><div><span>Готовые наборы</span><strong>{marketDataLoading ? "…" : `${readyCount} / 3`}</strong></div><div className="urxo-data-total-icon"><Database size={22} /></div></div>
-              <div className="urxo-data-progress"><span style={{ width: `${Math.min(100, readyCount / 3 * 100)}%` }} /></div>
-              <div className="urxo-data-list">
-                {marketData.map((item) => (
-                  <div className="urxo-data-row" key={item.id}>
-                    <div className="urxo-data-row-main"><span className="urxo-data-symbol">{item.label.slice(0, 3).toUpperCase()}</span><div><b>{item.label}</b><small>{item.count.toLocaleString("ru-RU")} свечей · {formatBytes(item.sizeBytes)}</small></div></div>
-                    <span className={`urxo-status status-${item.status}`}>{item.status === "ready" ? "Готово" : item.status === "partial" ? "Частично" : item.status === "invalid" ? "Повреждён" : item.status === "error" ? "Ошибка" : "Нет данных"}</span>
-                  </div>
-                ))}
-                {marketDataLoading && marketData.length === 0 && <p className="urxo-empty-state">Проверяем локальные наборы…</p>}
-                {!marketDataLoading && marketData.length === 0 && <p className="urxo-empty-state">Не удалось получить состояние наборов данных.</p>}
-              </div>
-              <button onClick={importHistoricalData} disabled={importing} className="urxo-upload-button">
-                {importing ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />}
-                {importing ? "Загрузка котировок…" : "Загрузить котировки"}
-              </button>
-              {(importing || importProgress > 0) && <div className="urxo-import-progress"><span style={{ width: `${importProgress}%` }} /></div>}
-              <p className={importFailed ? "urxo-import-message is-error" : "urxo-import-message"}>{importFailed && <AlertCircle size={13} />}{importStatus}</p>
-              {importResults.length > 0 && <div className="urxo-import-results">{importResults.map((result, index) => <p key={index}>{result}</p>)}</div>}
-              <div className="urxo-side-footer"><ShieldCheck size={15} />Только симуляция · без реальных средств</div>
-            </aside>
-          </div>
-
-          <section className="urxo-bottom-grid">
-            <div className="urxo-bottom-card"><div className="urxo-bottom-icon"><Activity size={18} /></div><div><span>Торговая активность</span><b>{account.trades.length} <small>сделок</small></b><p>Количество завершённых сделок</p></div></div>
-            <div className="urxo-bottom-card"><div className="urxo-bottom-icon"><TrendingUp size={18} /></div><div><span>Результативность</span><b>{account.trades.length ? `${winRate}%` : "—"}</b><p>Доля сделок, закрытых по тейк-профиту</p></div></div>
-            <div className="urxo-bottom-card"><div className="urxo-bottom-icon"><Wallet size={18} /></div><div><span>Баланс симулятора</span><b>{account.balance.toLocaleString("ru-RU")} <small>очков</small></b><p>Текущий виртуальный счёт</p></div></div>
-          </section>
-
-          <footer className="urxo-terminal-footer"><span>URXO TRADING LAB</span><span>УЧЕБНЫЙ ТОРГОВЫЙ ТЕРМИНАЛ · 2026</span></footer>
-        </div>
-      </section>
-    </main>
-  );
+  return <main className="urxo-landing">
+    <header className="landing-nav"><Link href="/" className="landing-logo"><span><CandlestickChart size={21}/></span>URXO<span className="landing-logo-dot">.</span></Link><nav><a href="#workflow">Как это работает</a><a href="#replay">Replay</a><a href="#analytics">Аналитика</a></nav><div className="landing-nav-actions"><Link href="/dashboard" className="landing-login">Рабочее пространство <ArrowRight size={14}/></Link><Link href="/training" className="landing-nav-cta">Запустить симулятор <ChevronRight size={15}/></Link></div></header>
+    <section className="landing-hero"><div className="landing-hero-copy"><div className="landing-eyebrow"><i/> HISTORICAL MARKET SIMULATOR <span/> URXO / 01</div><h1>Торгуй историю.<br/><span>Проверяй свои решения.</span></h1><p>Воспроизводи реальные исторические котировки, открывай позиции, управляй риском и анализируй статистику сделок. Практикуй торговлю на рынке прошлого — без риска для реального депозита.</p><div className="landing-hero-actions"><Link href="/training" className="landing-primary">Запустить симулятор <ArrowRight size={16}/></Link><span><ShieldCheck size={15}/> Только виртуальные средства</span></div><div className="landing-hero-meta"><span>01 — ВЫБЕРИ ИНСТРУМЕНТ</span><span>02 — ЗАПУСТИ REPLAY</span><span>03 — АНАЛИЗИРУЙ СДЕЛКИ</span></div></div><div className="landing-hero-visual"><div className="landing-visual-caption"><span>URXO / TRADING TERMINAL</span><span>FIG. 01 — SESSION PREVIEW</span></div><TerminalPreview/><div className="landing-visual-foot"><span>EUR/USD · H1 · HISTORICAL SESSION</span><span>DEMO VALUES · NOT LIVE MARKET DATA</span></div></div></section>
+    <div className="landing-ticker"><span>MARKET REPLAY</span><i/> <span>HISTORICAL QUOTES</span><i/> <span>TRADE EXECUTION</span><i/> <span>RISK MANAGEMENT</span><i/> <span>PERFORMANCE ANALYTICS</span></div>
+    <section className="landing-section" id="workflow"><div className="landing-section-heading"><div><span className="landing-kicker">01 / WORKFLOW</span><h2>От исторического графика<br/>до разбора каждой сделки.</h2></div><p>Полный цикл торговой тренировки в одном рабочем пространстве. Выбирай рынок, принимай решения и оценивай результат на данных прошлого.</p></div><div className="workflow-grid">
+      <article className="workflow-card"><div className="workflow-card-top"><span>01 / MARKET</span><Database size={17}/></div><h3>Выбери рынок<br/>и период</h3><p>Работай с историческими котировками EUR/USD, XAU/USD и USATECHIDXUSD. Выбирай таймфрейм и момент старта.</p><div className="market-chips"><b>EUR/USD</b><b>XAU/USD</b><b>USATECHIDXUSD</b></div><div className="workflow-date">2018 — 2025 <span>HISTORICAL DATA</span></div></article>
+      <article className="workflow-card"><div className="workflow-card-top"><span>02 / EXECUTION</span><Crosshair size={17}/></div><h3>Открывай позиции<br/>по своему плану</h3><p>Выбирай направление сделки, задавай объём, Entry, Stop Loss и Take Profit. Контролируй R:R до открытия позиции.</p><div className="execution-mini"><div><span>ENTRY</span><b>1.08942</b></div><div><span>STOP LOSS</span><b className="negative">1.08720</b></div><div><span>TAKE PROFIT</span><b className="positive">1.09475</b></div></div></article>
+      <article className="workflow-card" id="replay"><div className="workflow-card-top"><span>03 / REPLAY</span><CirclePlay size={17}/></div><h3>Управляй<br/>рыночным временем</h3><p>Ставь воспроизведение на паузу, переходи к следующей свече или ускоряй историю. Будущие свечи остаются скрытыми.</p><div className="replay-mini"><button><Play size={13} fill="currentColor"/></button><button><SkipForward size={13}/></button><div><i/></div><b>5×</b></div></article>
+    </div></section>
+    <section className="landing-feature-band"><div className="feature-band-copy"><span className="landing-kicker">02 / CONTROL THE PROCESS</span><h2>Рынок движется.<br/><span>Ты принимаешь решения.</span></h2><p>Историческая симуляция воспроизводит рыночную последовательность во времени. Ты видишь уже сформированные свечи, выбираешь момент входа и наблюдаешь, как развивается позиция.</p><div className="feature-points"><span>Пошаговое продвижение свечей</span><span>Управление скоростью Replay</span><span>Контроль открытой позиции</span></div><Link href="/training" className="feature-link">Перейти к тренировке <ArrowRight size={15}/></Link></div><div className="feature-timeline"><div className="timeline-head"><span>HISTORICAL PLAYBACK</span><span>H1 · 15 OCT 2024</span></div><div className="timeline-chart"><svg viewBox="0 0 540 210" role="img" aria-label="Схема продвижения исторического графика"><defs><linearGradient id="timelineFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00C076" stopOpacity=".15"/><stop offset="1" stopColor="#00C076" stopOpacity="0"/></linearGradient></defs><path d="M0 160 C35 142 55 154 82 125 S135 132 165 103 S218 119 248 84 S300 95 330 64 S385 92 410 56 S470 62 540 28" fill="none" stroke="#00C076" strokeWidth="2"/><path d="M0 160 C35 142 55 154 82 125 S135 132 165 103 S218 119 248 84 S300 95 330 64 S385 92 410 56 S470 62 540 28 L540 210 L0 210Z" fill="url(#timelineFill)"/><line x1="330" x2="330" y1="0" y2="210" stroke="#e6b15c" strokeDasharray="4 5"/></svg><span>SIMULATION NOW</span></div><div className="timeline-controls"><span>09:00</span><div><i/></div><span>15:00</span><b>5× SPEED</b></div></div></section>
+    <section className="landing-section analytics-section" id="analytics"><div className="landing-section-heading"><div><span className="landing-kicker">03 / PERFORMANCE</span><h2>Оценивай стратегию<br/>по цифрам, а не ощущениям.</h2></div><p>Статистика помогает увидеть закономерности, сравнить результаты и определить, где торговый план работает, а где требует пересмотра.</p></div><div className="analytics-layout"><div className="analytics-main"><div className="analytics-top"><span>SESSION PERFORMANCE / SAMPLE</span><span>DEMO METRICS</span></div><div className="analytics-big"><div><small>NET P&amp;L</small><strong>+$1,284.60</strong><em>+4.82% SESSION RETURN</em></div><div className="analytics-bars">{[40,62,47,78,55,92,60,73,48,82,57,90,68,100].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div></div><div className="analytics-metrics"><div><span>WIN RATE</span><b>64.2%</b></div><div><span>PROFIT FACTOR</span><b>1.86</b></div><div><span>MAX DRAWDOWN</span><b className="negative">−2.4%</b></div><div><span>AVG. R:R</span><b>1 : 2.1</b></div></div></div><div className="analytics-side"><div className="analytics-side-head"><span>TRADE LOG</span><span>RECENT EXECUTIONS</span></div><div className="trade-row"><b className="trade-long">LONG</b><span>EUR/USD</span><span>1.08420 → 1.08780</span><strong className="positive">+$180.00</strong></div><div className="trade-row"><b className="trade-short">SHORT</b><span>XAU/USD</span><span>2,342.10 → 2,336.80</span><strong className="positive">+$265.00</strong></div><div className="trade-row"><b className="trade-long">LONG</b><span>EUR/USD</span><span>1.09110 → 1.08990</span><strong className="negative">−$60.00</strong></div><div className="trade-row"><b className="trade-short">SHORT</b><span>US100</span><span>18,420 → 18,365</span><strong className="positive">+$275.00</strong></div><p className="analytics-disclaimer">Демонстрационные показатели. Не являются прогнозом или обещанием результата.</p></div></div></section>
+    <section className="landing-risk"><div className="risk-icon"><ShieldCheck size={22}/></div><div><span className="landing-kicker">04 / RISK-FREE PRACTICE</span><h2>Практика без риска для реального капитала.</h2><p>Все сделки совершаются в симуляции с виртуальными средствами. URXO предназначен для обучения и тестирования торговых решений, а не для исполнения реальных ордеров.</p></div><div className="risk-tag">SIMULATED EXECUTION ONLY</div></section>
+    <section className="landing-final"><div><span className="landing-kicker">URXO / START SESSION</span><h2>Следующая сделка —<br/><span>только после проверки.</span></h2><p>Выбери исторический рынок и начни тренировочную сессию.</p></div><Link href="/training" className="landing-primary">Запустить симулятор <ArrowRight size={16}/></Link></section>
+    <footer className="landing-footer"><Link href="/" className="landing-logo"><span><CandlestickChart size={19}/></span>URXO<span className="landing-logo-dot">.</span></Link><span>HISTORICAL TRADING SIMULATOR</span><div><Link href="/dashboard">Рабочее пространство</Link><Link href="/help">Помощь</Link></div><small>© 2026 URXO. Все торговые операции в симуляторе являются виртуальными.</small></footer>
+  </main>;
 }
