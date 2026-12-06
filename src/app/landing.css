@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 .urxo-welcome{--wbg:#08090A;--wpanel:#101215;--wline:#1F2329;--wtext:#F2F4F7;--wmuted:#7A828E;--wgreen:#00C875;--wred:#F04438;min-height:100vh;background:var(--wbg);color:var(--wtext);font-family:Inter,Arial,sans-serif;letter-spacing:-.02em;overflow:clip}
 .urxo-welcome *{box-sizing:border-box}.urxo-welcome a{color:inherit;text-decoration:none}
 .welcome-nav{height:72px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--wline)}
