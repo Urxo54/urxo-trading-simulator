@@ -114,8 +114,8 @@ export default function IntroSequence() {
           </div>
           <div className="urxo-intro-caption"><b>ТОЛЬКО ЦИФРЫ И ДИСЦИПЛИНА</b><span>Результат стратегии — в статистике, а не в обещаниях.</span></div>
         </section>
+        <div className="urxo-intro-brand"><div>URXO</div><p>HISTORICAL TRADING SIMULATOR</p><button type="button" onClick={enter}>ОТКРЫТЬ ТЕРМИНАЛ <span>→</span></button><small>PRESS ENTER TO CONTINUE</small></div>
       </div>
-      <div className="urxo-intro-brand"><div>URXO</div><p>HISTORICAL TRADING SIMULATOR</p><button type="button" onClick={enter}>ОТКРЫТЬ ТЕРМИНАЛ <span>→</span></button><small>PRESS ENTER TO CONTINUE</small></div>
       <div className="urxo-intro-footer"><span>URXO / MARKET SIMULATION</span><span>HISTORICAL DATA · CONTROLLED EXECUTION</span><span>EST. 2026</span></div>
     </main>
   );
