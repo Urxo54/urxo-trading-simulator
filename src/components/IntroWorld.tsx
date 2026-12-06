@@ -31,12 +31,24 @@ export default function IntroWorld() {
     // Endless floor grid, converging into the flight path.
     for(let z=-700;z<3900;z+=130){world.push(line({x:-1300,y:-230,z},{x:1300,y:-230,z},"#202a32",.7))}
     for(let x=-1300;x<=1300;x+=130)world.push(line({x,y:-230,z:-700},{x,y:-230,z:3900},"#1a242c",.7));
-    // Four dimensional installations placed along one continuous camera flight.
-    for(let i=0;i<42;i++){
-      const z=i*47-120,base=-225,hh=55+((i*37)%145),x=-430+i*21;
-      const col=i%5===1||i%5===2?"#f04438":"#00c875";
-      world.push(line({x,y:base,z},{x,y:base+hh,z},col,2.1));
-      world.push(line({x:x-7,y:base+hh*.72,z},{x:x+7,y:base+hh*.72,z},col,3));
+    // A real 3D candlestick field: separate high/low wicks and solid-looking bodies,
+    // with alternating bullish/bearish candles at different depths.
+    for(let i=0;i<64;i++){
+      const x=-520+(i%16)*69;
+      const z=-90+Math.floor(i/16)*205;
+      const base=-225;
+      const wave=Math.sin(i*1.71)*58+Math.cos(i*.43)*36;
+      const open=base+95+wave;
+      const close=open+(Math.sin(i*2.37)*58);
+      const high=Math.max(open,close)+24+(i%5)*8;
+      const low=Math.min(open,close)-22-(i%4)*7;
+      const color=close>=open?"#00e08a":"#ff5148";
+      world.push(line({x,y:low,z},{x,y:high,z},color,1.35));
+      world.push(line({x:x-10,y:open,z},{x:x+10,y:open,z},color,1));
+      world.push(line({x,y:open,z},{x,y:close,z},color,11));
+      // Fine edge highlights give each body a readable rectangular silhouette.
+      world.push(line({x:x-10,y:Math.min(open,close),z},{x:x+10,y:Math.min(open,close),z},color,1.1));
+      world.push(line({x:x-10,y:Math.max(open,close),z},{x:x+10,y:Math.max(open,close),z},color,1.1));
     }
     // Historical timeline: a huge floating instrument rail.
     for(let i=0;i<9;i++){
@@ -69,7 +81,7 @@ export default function IntroWorld() {
     for(let i=0;i<18;i++)world.push(line({x:-520+i*61,y:-225,z:2800},{x:-520+i*61,y:225,z:2800},"#26323a",.8));
     const render=(now:number)=>{
       if(!start)start=now;const t=(now-start)/1000;
-      const duration=12.8,progress=Math.min(t/duration,1);
+      const duration=28,progress=Math.min(t/duration,1);
       const ease=(v:number)=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
       const zcam=-520+ease(progress)*3440;
       const c={x:Math.sin(t*.75)*42,y:Math.sin(t*.53)*24,z:zcam};
