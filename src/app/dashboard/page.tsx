@@ -195,10 +195,10 @@ export default function Home() {
               <div className="urxo-chart-placeholder">
                 <div className="urxo-chart-label"><span>ГРАФИК ТОРГОВОЙ СЕССИИ</span><span>Данные появятся в тренировке</span></div>
                 <svg viewBox="0 0 900 330" preserveAspectRatio="none" role="img" aria-label="Декоративная сетка графика торговой сессии">
-                  <defs><linearGradient id="urxoArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#00C076" stopOpacity=".19"/><stop offset="100%" stopColor="#00C076" stopOpacity="0"/></linearGradient></defs>
+                  
                   {[45,105,165,225,285].map((y) => <line key={y} x1="0" x2="900" y1={y} y2={y} stroke="rgba(210,225,190,.09)" strokeDasharray="4 7" />)}
                   {[90,210,330,450,570,690,810].map((x) => <line key={x} x1={x} x2={x} y1="18" y2="305" stroke="rgba(210,225,190,.055)" />)}
-                  <path d="M0 235 C35 220 45 185 80 202 S130 235 165 185 S220 160 250 177 S305 128 340 145 S390 110 420 130 S470 190 505 164 S560 95 590 120 S635 160 670 135 S715 90 750 112 S800 155 830 125 S870 95 900 110 L900 305 L0 305Z" fill="url(#urxoArea)" />
+                  <path d="M0 235 C35 220 45 185 80 202 S130 235 165 185 S220 160 250 177 S305 128 340 145 S390 110 420 130 S470 190 505 164 S560 95 590 120 S635 160 670 135 S715 90 750 112 S800 155 830 125 S870 95 900 110 L900 305 L0 305Z" fill="#00C076" fillOpacity=".10" />
                   <path d="M0 235 C35 220 45 185 80 202 S130 235 165 185 S220 160 250 177 S305 128 340 145 S390 110 420 130 S470 190 505 164 S560 95 590 120 S635 160 670 135 S715 90 750 112 S800 155 830 125 S870 95 900 110" fill="none" stroke="#00C076" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
                   <path d="M0 250 C110 220 145 220 235 205 S360 175 450 182 S600 168 700 150 S820 148 900 135" fill="none" stroke="#e8e9df" strokeOpacity=".36" strokeWidth="1.2" strokeDasharray="5 6" vectorEffect="non-scaling-stroke" />
                 </svg>
