@@ -12,13 +12,12 @@ export const metadata: Metadata = {
   description: "Практика торговли на исторических рыночных данных. Анализируй графики, тренируй стратегии и управляй риском без реальных денег.",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("urxo-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})()`;
+const themeScript = `document.documentElement.dataset.theme="dark";`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("urxo-intro-pending");' }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body><ThemeProvider><div id="urxo-app-content"><RouteTransition>{children}</RouteTransition></div><IntroSequence /></ThemeProvider></body>
