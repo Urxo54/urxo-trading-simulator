@@ -124,7 +124,7 @@ export default function UrxoHeaderTools({ balance }: { balance?: number }) {
           <div className="border-b border-white/[0.07] px-3 py-3"><b className="block truncate text-xs text-zinc-100">{profileName}</b><span className="text-[10px] text-zinc-500">Учебный аккаунт URXO</span></div>
           <Link href="/profile" onClick={() => setProfileOpen(false)} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-300 hover:bg-white/[0.06]"><UserRound size={15}/>Мой профиль</Link>
           <Link href="/settings" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-300 hover:bg-white/[0.06]"><Settings size={15}/>Настройки</Link>
-          <button type="button" onClick={() => go("/dashboard"} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-400 hover:bg-white/[0.06]"><Home size={15}/>На главную</button>
+          <button type="button" onClick={() => go("/dashboard")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-400 hover:bg-white/[0.06]"><Home size={15}/>На главную</button>
         </div>}
       </div>
 
