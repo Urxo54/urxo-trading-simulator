@@ -27,9 +27,6 @@ export default function WelcomeOnboarding() {
 
   useEffect(() => {
     // Every mount starts at scene 1. Cleanup makes the sequence StrictMode-safe.
-    setPhase("history");
-    setClosing(false);
-    closed.current = false;
     timers.current = [
       window.setTimeout(() => setPhase("execution"), 2200),
       window.setTimeout(() => setPhase("analytics"), 4500),
