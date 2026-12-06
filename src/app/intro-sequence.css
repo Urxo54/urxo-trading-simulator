@@ -72,10 +72,11 @@
 .intro-brand button:hover{background:#00C875;border-color:#00C875}
 .intro-brand small{margin-top:14px;font-size:8px}
 .urxo-intro.is-closing{animation:intro-close .52s ease both}
-.intro-camera--market .intro-copy,.intro-camera--market .intro-market-screen{animation:market-in 7s ease both}
-.intro-camera--history .intro-copy,.intro-camera--history .intro-time-panel{animation:history-in 7s ease both}
-.intro-camera--score .intro-score-main,.intro-camera--score .intro-score-copy{animation:score-in 10.5s ease both}
-.intro-camera--brand .intro-brand{animation:brand-scene 1.4s cubic-bezier(.16,1,.3,1) both}
+.intro-camera--market .intro-scene{animation:scene-arrive .95s cubic-bezier(.16,1,.3,1) both}
+.intro-camera--history .intro-scene{animation:scene-arrive .95s cubic-bezier(.16,1,.3,1) both}
+.intro-camera--score .intro-scene{animation:scene-arrive .95s cubic-bezier(.16,1,.3,1) both}
+.intro-camera--brand .intro-scene{animation:scene-arrive .95s cubic-bezier(.16,1,.3,1) both}
+.intro-copy,.intro-market-screen,.intro-time-panel,.intro-score-main,.intro-score-copy,.intro-brand{opacity:1}
 .welcome-cylinder{perspective:1200px;transform-style:preserve-3d}
 .welcome-module{transform-origin:50% 50%;backface-visibility:hidden;transform-style:preserve-3d;border-radius:2px!important}
 .welcome-system{overflow:visible}
@@ -83,6 +84,7 @@
 .welcome-module{will-change:transform,opacity}
 .welcome-module .module-visual,.welcome-module .module-copy{transform:translateZ(28px)}
 .welcome-nav,.welcome-module,.welcome-hero-visual,.welcome-principles{border-radius:2px!important;box-shadow:none!important;backdrop-filter:none!important}
+@keyframes scene-arrive{from{opacity:1;transform:translate3d(0,34px,-180px) rotateY(-8deg) scale(.94)}to{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1)}}
 @keyframes intro-camera-enter{from{opacity:0;transform:translate3d(0,0,-100px) rotateY(-5deg)}to{opacity:1;transform:translate3d(0,0,0) rotateY(0)}}
 @keyframes market-in{0%{opacity:0;transform:translate3d(0,60px,-120px) rotateY(-9deg)}13%,80%{opacity:1;transform:translate3d(0,0,0) rotateY(0)}100%{opacity:0;transform:translate3d(-40px,-20px,-80px) rotateY(5deg)}}
 @keyframes history-in{0%{opacity:0;transform:translate3d(70px,20px,-100px) rotateY(12deg)}13%,82%{opacity:1;transform:translate3d(0,0,0) rotateY(0)}100%{opacity:0;transform:translate3d(-50px,-10px,-80px) rotateY(-6deg)}}
