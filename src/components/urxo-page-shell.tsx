@@ -13,7 +13,7 @@ const navigation = [
   { label: "История", href: "/history", Icon: Clock3 },
 ];
 const secondary = [
-  { label: "Рыночные данные", href: "/#market-data", Icon: Database },
+  { label: "Рыночные данные", href: "/dashboard#market-data", Icon: Database },
   { label: "Настройки", href: "/settings", Icon: Settings },
   { label: "Помощь", href: "/help", Icon: CircleHelp },
 ];
