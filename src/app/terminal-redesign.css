@@ -2,13 +2,14 @@
 :root {
   --terminal-bg:#0B0D10;
   --terminal-panel:#12151A;
-  --terminal-panel-raised:#171B22;
+  --terminal-panel-raised:#12151A;
   --terminal-border:#1E232B;
   --terminal-text:#F0F2F5;
   --terminal-muted:#8A94A6;
   --terminal-green:#00C076;
   --terminal-red:#F6465D;
   --terminal-action:#F0F2F5;
+  --terminal-border-hover:#2E3642;
 }
 .urxo-terminal,.urxo-shell,.urxo-workspace {
   background:var(--terminal-bg)!important;
@@ -19,13 +20,13 @@
 }
 .urxo-terminal *, .urxo-shell *, .urxo-workspace * { border-radius:3px; }
 .urxo-terminal-rail,.urxo-rail,.urxo-workspace-rail {
-  background:#0D1014!important;
+  background:#12151A!important;
   border-color:var(--terminal-border)!important;
   box-shadow:none!important;
 }
 .urxo-mark,.urxo-workspace-brand {
   width:40px;height:40px;border:1px solid #3a424e!important;
-  background:#171C23!important;color:var(--terminal-text)!important;
+  background:#12151A!important;color:var(--terminal-text)!important;
   box-shadow:none!important;
 }
 .urxo-rail-link,.urxo-workspace-navlink { color:#778293!important; }
@@ -36,14 +37,14 @@
 }
 .urxo-terminal-header,.urxo-workspace-topbar,.urxo-shell .urxo-topbar {
   min-height:58px!important;height:58px!important;padding-left:22px!important;padding-right:22px!important;
-  background:#0D1014!important;border-color:var(--terminal-border)!important;
+  background:#12151A!important;border-color:var(--terminal-border)!important;
   box-shadow:none!important;backdrop-filter:none!important;
 }
 .urxo-header-brand,.urxo-workspace-wordmark,.urxo-shell .urxo-topbar h1 { color:var(--terminal-text)!important; }
 .urxo-header-brand small,.urxo-workspace-wordmark small { color:var(--terminal-muted)!important; }
 .urxo-workspace-wordmark:before { content:none!important; }
 .urxo-market-status,.urxo-workspace-balance,.urxo-workspace-safe {
-  border:1px solid var(--terminal-border)!important;border-radius:3px!important;
+  border:1px solid var(--terminal-border)!important;border-radius:6px!important;
   background:#12151A!important;color:var(--terminal-muted)!important;
 }
 .urxo-market-status i,.urxo-live-dot { background:var(--terminal-green)!important;box-shadow:none!important; }
@@ -199,45 +200,71 @@
   .urxo-terminal *, .urxo-shell *, .urxo-workspace * { transition:none!important;animation:none!important; }
 }
 
-/* Optional light appearance keeps the same exchange semantics and geometry. */
-html[data-theme="light"] {
-  --terminal-bg:#F4F6F9;--terminal-panel:#FFFFFF;--terminal-panel-raised:#F7F9FC;
-  --terminal-border:#DCE2EA;--terminal-text:#202A36;--terminal-muted:#667386;
-  --terminal-green:#009B63;--terminal-red:#D9364F;--terminal-action:#202A36;
+
+
+/* URXO design QA: one graphite system across every screen. */
+:root {
+  color-scheme: dark;
+  --terminal-bg:#0B0D10;
+  --terminal-panel:#12151A;
+  --terminal-panel-raised:#12151A;
+  --terminal-border:#1E232B;
+  --terminal-border-hover:#2E3642;
+  --terminal-text:#F0F2F5;
+  --terminal-muted:#8A94A6;
+  --terminal-green:#00C076;
+  --terminal-red:#F6465D;
+  --terminal-action:#F0F2F5;
 }
-html[data-theme="light"] .urxo-terminal,html[data-theme="light"] .urxo-shell,html[data-theme="light"] .urxo-workspace {
-  background:#F4F6F9!important;color:#202A36!important;background-image:none!important;
+html,body { min-height:100%;background:#0B0D10!important;color:#F0F2F5!important; }
+body { font-variant-numeric:tabular-nums; }
+.urxo-landing,.urxo-workspace,.urxo-shell,.urxo-terminal { background:#0B0D10!important;color:#F0F2F5!important; }
+.urxo-landing *, .urxo-workspace *, .urxo-shell *, .urxo-terminal *, .urxo-intro-scene * { font-variant-numeric:tabular-nums; }
+.urxo-workspace-rail,.urxo-workspace-topbar,.urxo-terminal-rail,.urxo-rail,.urxo-shell .urxo-topbar { background:#12151A!important;border-color:#1E232B!important; }
+.urxo-workspace-brand,.urxo-mark,.urxo-workspace-navlink,.urxo-rail-link { border-radius:4px!important; }
+:where(.urxo-panel,.urxo-stat-card,.urxo-market-card,.urxo-side-card,.urxo-bottom-card,.urxo-chart-placeholder,.urxo-settings-panel,.landing-terminal,.workflow-card,.analytics-main,.analytics-side,.landing-risk,.feature-timeline,.urxo-intro-panel,.urxo-intro-stat,.urxo-intro-equity,[role="dialog"]) {
+  border:1px solid #1E232B!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
 }
-html[data-theme="light"] .urxo-terminal-rail,html[data-theme="light"] .urxo-rail,html[data-theme="light"] .urxo-workspace-rail,
-html[data-theme="light"] .urxo-terminal-header,html[data-theme="light"] .urxo-workspace-topbar,html[data-theme="light"] .urxo-shell .urxo-topbar {
-  background:#FFFFFF!important;border-color:var(--terminal-border)!important;
+:where(.urxo-panel,.urxo-stat-card,.urxo-market-card,.urxo-side-card,.urxo-bottom-card,.urxo-settings-panel,.workflow-card,.analytics-main,.analytics-side,.landing-risk,.feature-timeline,[role="dialog"]) {
+  background-color:#12151A!important;
 }
-html[data-theme="light"] .urxo-mark,html[data-theme="light"] .urxo-workspace-brand { background:#F1F4F8!important;color:#202A36!important;border-color:var(--terminal-border)!important; }
-html[data-theme="light"] .urxo-market-card,html[data-theme="light"] .urxo-side-card,html[data-theme="light"] .urxo-bottom-card,
-html[data-theme="light"] .urxo-panel,html[data-theme="light"] .urxo-workspace-page .urxo-panel,html[data-theme="light"] .urxo-workspace-page .urxo-stat-card,
-html[data-theme="light"] .urxo-shell .training-sidebar .urxo-panel,html[data-theme="light"] .urxo-shell .training-review {
-  background:#FFFFFF!important;border-color:var(--terminal-border)!important;box-shadow:none!important;
+:where(button,input,select,textarea) { border-radius:4px!important;box-shadow:none!important; }
+button,a { transition-duration:.18s!important;transition-timing-function:cubic-bezier(.16,1,.3,1)!important; }
+button:hover,a:hover { transform:none!important;box-shadow:none!important; }
+.urxo-primary-button,.urxo-accent,.urxo-upload-button,.landing-primary,.landing-nav-cta,.urxo-intro-brand button {
+  border:1px solid #F0F2F5!important;
+  border-radius:4px!important;
+  background:#F0F2F5!important;
+  color:#0B0D10!important;
+  box-shadow:none!important;
+  font-weight:600!important;
 }
-html[data-theme="light"] .urxo-terminal .urxo-chart-placeholder,html[data-theme="light"] .urxo-shell .training-chart { background:#F8FAFC!important; }
-html[data-theme="light"] .urxo-chart-placeholder svg line { stroke:rgba(102,115,134,.16)!important; }
-html[data-theme="light"] .urxo-shell .training-chart-panel>div:first-child { background:#FFFFFF!important; }
-html[data-theme="light"] .urxo-shell .training-timeframe>div,html[data-theme="light"] .urxo-shell .training-playback select,
-html[data-theme="light"] .urxo-shell input { background:#F7F9FC!important;color:#202A36!important;border-color:var(--terminal-border)!important; }
-html[data-theme="light"] .urxo-shell .training-tools-grid>button,
-html[data-theme="light"] .urxo-shell .training-playback button,html[data-theme="light"] .urxo-shell .training-review button {
-  background:#F7F9FC!important;color:#475467!important;border-color:var(--terminal-border)!important;
+.urxo-primary-button:hover,.urxo-accent:hover,.urxo-upload-button:hover:not(:disabled),.landing-primary:hover,.landing-nav-cta:hover,.urxo-intro-brand button:hover {
+  background:#DCE1E7!important;color:#0B0D10!important;
 }
-html[data-theme="light"] .urxo-shell .training-tools-grid>button:nth-of-type(6) { background:rgba(0,155,99,.09)!important;color:#008456!important;border-color:rgba(0,155,99,.28)!important; }
-html[data-theme="light"] .urxo-shell .training-tools-grid>button:nth-of-type(7) { background:rgba(217,54,79,.08)!important;color:#C52F47!important;border-color:rgba(217,54,79,.25)!important; }
-html[data-theme="light"] .urxo-shell .training-tools-grid>button.border-white { background:#202A36!important;color:#FFFFFF!important; }
-html[data-theme="light"] .urxo-shell .training-playback button.urxo-accent,html[data-theme="light"] .urxo-shell .training-review a.urxo-accent,
-html[data-theme="light"] .urxo-primary-button,html[data-theme="light"] .urxo-upload-button {
-  background:#202A36!important;color:#FFFFFF!important;border-color:#202A36!important;
+.urxo-intro-skip,.urxo-header-tools button,.urxo-workspace-actions button {
+  border-radius:4px!important;
 }
-html[data-theme="light"] .urxo-shell .training-metrics>div { background:#FFFFFF!important;border-color:var(--terminal-border)!important; }
-html[data-theme="light"] .urxo-shell .training-metrics>div p:last-child { color:#202A36!important; }
-html[data-theme="light"] .urxo-shell .training-chart-panel .text-white { color:#202A36!important; }
-html[data-theme="light"] .urxo-shell .training-chart-panel .text-zinc-300 { color:#475467!important; }
-html[data-theme="light"] .urxo-shell [role="dialog"],html[data-theme="light"] .urxo-shell .fixed>div { background:#FFFFFF!important;border-color:var(--terminal-border)!important; }
-html[data-theme="light"] .urxo-shell .fixed h3 { color:#202A36!important; }
-html[data-theme="light"] .urxo-shell .fixed button.bg-white { background:#202A36!important;color:#FFFFFF!important; }
+.urxo-workspace-page :where(.urxo-panel,.urxo-stat-card,.urxo-market-card,.urxo-side-card,.urxo-bottom-card) { border-color:#1E232B!important; }
+.urxo-workspace-page :where(.urxo-panel,.urxo-stat-card,.urxo-market-card,.urxo-side-card,.urxo-bottom-card):hover { border-color:#2E3642!important; }
+.urxo-workspace-page :where(input,select,textarea) {
+  border:1px solid #1E232B!important;border-radius:4px!important;
+  background:#0B0D10!important;color:#F0F2F5!important;
+}
+.urxo-workspace-page :where(input,select,textarea):focus { border-color:#2E3642!important;outline:none!important; }
+.urxo-workspace-page :where(p,small,label,.text-zinc-400,.text-zinc-500,.text-zinc-600) { color:#8A94A6; }
+.urxo-workspace-page :where(h1,h2,h3,h4,strong,b,.text-white,.text-zinc-100,.text-zinc-200) { color:#F0F2F5; }
+.urxo-positive,.positive,.urxo-status.status-ready { color:#00C076!important; }
+.urxo-negative,.negative,.urxo-status.status-error,.urxo-status.status-invalid { color:#F6465D!important; }
+.urxo-workspace-page :where(.urxo-chart-summary strong,.urxo-metric-strip b,.urxo-data-total strong,.urxo-bottom-card b,.urxo-workspace-balance,.training-metrics b) {
+  font-family:"JetBrains Mono",ui-monospace,monospace!important;font-variant-numeric:tabular-nums!important;
+}
+.urxo-intro-panel,.urxo-intro-stat,.urxo-intro-equity { background:#12151A!important;border-color:#1E232B!important; }
+.urxo-intro-camera,.urxo-intro-layer,.urxo-intro-brand,.urxo-intro-spotlight { animation-timing-function:cubic-bezier(.16,1,.3,1)!important; }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important;animation-iteration-count:1!important; }
+}
