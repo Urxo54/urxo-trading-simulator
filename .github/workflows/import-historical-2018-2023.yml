@@ -63,7 +63,6 @@ jobs:
                   --retry-pause 2000 \
                   --batch-size 10 \
                   --batch-pause 1000 \
-                  --retry-on-empty \
                   --cache
 
                 if [[ ! -s "$monthly_file" ]]; then
