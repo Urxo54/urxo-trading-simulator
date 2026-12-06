@@ -2,121 +2,104 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 
-type Phase = "history" | "execution" | "analytics" | "brand";
-const candles = [[30,112,96,124,84],[66,96,105,116,88],[102,105,80,113,72],[138,80,88,98,65],[174,88,62,95,54],[210,62,72,83,49],[246,72,48,80,40],[282,48,57,69,34],[318,57,39,67,28],[354,39,48,60,22],[390,48,29,57,17],[426,29,38,51,12],[462,38,20,49,8],[498,20,29,40,5]] as const;
+type Scene = "market" | "history" | "score" | "brand";
+const bars = [38,52,45,68,57,76,61,83,70,91,73,102,88,112,96,124,104,132,115,142,126,150,132,161];
 
 export default function IntroSequence() {
   const router = useRouter();
-  const [phase, setPhase] = useState<Phase>("history");
+  const [scene, setScene] = useState<Scene>("market");
+  const [balance, setBalance] = useState(5267);
   const [closing, setClosing] = useState(false);
-  const [transitioning, setTransitioning] = useState(false);
-  const closed = useRef(false);
+  const [visible, setVisible] = useState(true);
   const timers = useRef<number[]>([]);
-  const exitTimer = useRef<number | null>(null);
-  const previousBodyOverflow = useRef<string | null>(null);
+  const closeTimer = useRef<number | null>(null);
+  const closed = useRef(false);
 
-  const enter = useCallback(() => {
+  const continueToWelcome = useCallback(() => {
     if (closed.current) return;
     closed.current = true;
-    timers.current.forEach((timer) => window.clearTimeout(timer));
-    timers.current = [];
+    timers.current.forEach(window.clearTimeout);
     setClosing(true);
-    exitTimer.current = window.setTimeout(() => {
-      if (previousBodyOverflow.current !== null) {
-        document.body.style.overflow = previousBodyOverflow.current;
-        previousBodyOverflow.current = null;
-      }
-      router.push("/dashboard");
-    }, 520);
+    closeTimer.current = window.setTimeout(() => {
+      setVisible(false);
+      router.push("/");
+    }, 480);
   }, [router]);
 
   useEffect(() => {
-    // Every mount starts at scene 1. Cleanup makes the sequence StrictMode-safe.
-    previousBodyOverflow.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     timers.current = [
-      window.setTimeout(() => setTransitioning(true), 1850),
-      window.setTimeout(() => { setPhase("execution"); setTransitioning(false); }, 2200),
-      window.setTimeout(() => setTransitioning(true), 4150),
-      window.setTimeout(() => { setPhase("analytics"); setTransitioning(false); }, 4500),
-      window.setTimeout(() => setTransitioning(true), 6150),
-      window.setTimeout(() => { setPhase("brand"); setTransitioning(false); }, 6500),
+      window.setTimeout(() => setScene("history"), 2200),
+      window.setTimeout(() => setScene("score"), 4400),
+      window.setTimeout(() => setBalance(5295), 5350),
+      window.setTimeout(() => setBalance(5283), 6250),
+      window.setTimeout(() => setScene("brand"), 6800),
     ];
-    const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" || event.key === "Enter") {
-        event.preventDefault();
-        enter();
-      }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") continueToWelcome();
     };
-    window.addEventListener("keydown", keydown);
+    window.addEventListener("keydown", onKey);
     return () => {
-      timers.current.forEach((timer) => window.clearTimeout(timer));
-      timers.current = [];
-      if (exitTimer.current !== null) window.clearTimeout(exitTimer.current);
-      if (previousBodyOverflow.current !== null) {
-        document.body.style.overflow = previousBodyOverflow.current;
-        previousBodyOverflow.current = null;
-      }
-      window.removeEventListener("keydown", keydown);
+      timers.current.forEach(window.clearTimeout);
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-  }, [enter]);
+  }, [continueToWelcome]);
+
+  if (!visible) return null;
 
   return (
-    <main className={`urxo-intro-scene phase-${phase}${transitioning ? " is-transitioning" : ""}${closing ? " is-closing" : ""}`} aria-label="URXO intro">
-      <div className="urxo-intro-grid" /><div className="urxo-intro-vignette" /><div className="urxo-intro-spotlight" />
-      <button className="urxo-intro-skip" onClick={enter} type="button">ПРОПУСТИТЬ ИНТРО <kbd>ESC</kbd></button>
-      <div className="urxo-intro-camera">
-        <section className="urxo-intro-layer urxo-intro-history">
-          <div className="urxo-intro-kicker"><span>01 / HISTORICAL DATA</span><span>EURUSD · M1 · BID</span></div>
-          <div className="urxo-intro-panel">
-            <header><b>EUR / USD</b><span>HISTORICAL PRICE ACTION</span><strong>1.08426 <i>+0.42%</i></strong></header>
-            <svg className="urxo-intro-candles" viewBox="0 0 540 150" preserveAspectRatio="none">
-              {[30,70,110].map(y=><line key={y} x1="0" x2="540" y1={y} y2={y}/>)}
-              {candles.map(([x,o,c,h,l])=><g key={x} className={c<o?"up":"down"}><line x1={x+6} x2={x+6} y1={h} y2={l}/><rect x={x} y={Math.min(o,c)} width="12" height={Math.max(4,Math.abs(c-o))}/></g>)}
-              <line className="price" x1="0" x2="540" y1="25" y2="25"/>
-            </svg>
-            <footer><span>2020.03.12</span><b>→</b><span>2022.11.08</span><b>→</b><span>2024.05.20</span><em>REPLAY SOURCE</em></footer>
+    <div className={`urxo-intro urxo-intro--${scene}${closing ? " is-closing" : ""}`} aria-label="URXO introduction">
+      <div className="intro-grid" aria-hidden="true" />
+      <div className="intro-topline"><span>URXO / MARKET TRAINING SYSTEM</span><button type="button" onClick={continueToWelcome}>ПРОПУСТИТЬ <kbd>ESC</kbd></button></div>
+      <div className="intro-camera">
+        {scene === "market" && <section className="intro-scene intro-market">
+          <div className="intro-overline">01 / MARKET DATA <span>PRICE ACTION · M1</span></div>
+          <div className="intro-market-screen">
+            <div className="intro-screen-head"><b>MARKET / STREAM</b><span>SIMULATED FEED <i /></span><strong>1.08426 <em>+0.42%</em></strong></div>
+            <div className="intro-candles">{bars.map((h, i) => <i key={i} style={{height: h, animationDelay: `${i * 34}ms`}} className={i % 5 === 1 || i % 5 === 2 ? "is-red" : ""} />)}</div>
+            <div className="intro-axis"><span>09:00:00</span><span>09:14:00</span><span>09:28:00</span><span>09:42:00</span><span>09:56:00</span></div>
           </div>
-          <div className="urxo-intro-caption"><b>РЕАЛЬНАЯ ИСТОРИЯ РЫНКА</b><span>Исторические котировки. Без синтетических сценариев.</span></div>
-        </section>
-
-        <section className="urxo-intro-layer urxo-intro-execution">
-          <div className="urxo-intro-kicker"><span>02 / REPLAY & EXECUTION</span><span>SIMULATED ORDER FLOW</span></div>
-          <div className="urxo-intro-exec-grid">
-            <div className="urxo-intro-panel urxo-intro-replay">
-              <header><b>EURUSD <small>· 5M</small></b><em>● REPLAY</em></header>
-              <svg viewBox="0 0 500 170" preserveAspectRatio="none">
-                {[35,75,115,155].map(y=><line key={y} x1="0" x2="500" y1={y} y2={y}/>)}
-                {candles.slice(0,12).map(([x,o,c,h,l])=><g key={x} className={c<o?"up":"down"}><line x1={x*.9} x2={x*.9} y1={h*.9} y2={l*.9}/><rect x={x*.9-5} y={Math.min(o,c)*.9} width="10" height={Math.max(4,Math.abs(c-o)*.9)}/></g>)}
-                <line className="replay-cursor" x1="345" x2="345" y1="0" y2="170"/>
-              </svg>
-              <footer className="replay-controls"><b>Ⅱ　REPLAY</b><div><i/></div><span>1.0×</span></footer>
-            </div>
-            <div className="urxo-intro-panel urxo-intro-ticket">
-              <header><b>ORDER TICKET</b><span>MARKET</span></header>
-              <small>ENTRY PRICE</small><strong className="entry">1.08426</strong>
-              <div className="order-buttons"><b>LONG <small>BUY</small></b><b>SHORT <small>SELL</small></b></div>
-              <p><span>STOP LOSS</span><b className="red">1.08290</b></p><p><span>TAKE PROFIT</span><b className="green">1.08888</b></p><p><span>RISK / REWARD</span><b>1 : 3.4</b></p>
-            </div>
+          <h1>реальный рынок<span> / 01</span></h1>
+          <p>PRICE DISCOVERY · MARKET STRUCTURE · EXECUTION</p>
+        </section>}
+        {scene === "history" && <section className="intro-scene intro-history">
+          <div className="intro-overline">02 / HISTORICAL REPLAY <span>TIME CONTROL</span></div>
+          <div className="intro-time-panel">
+            <div className="intro-screen-head"><b>HISTORICAL TIMELINE</b><span>REPLAY CURSOR / ACTIVE</span></div>
+            <div className="intro-time-track"><div className="intro-track-line"><i /><b /></div><div className="intro-pointer"><span /><small>CURSOR</small></div></div>
+            <div className="intro-years"><b>2018</b><b>2020</b><b>2022</b><b>2024</b><b>2025</b></div>
+            <div className="intro-date-readout"><span>SELECTED HISTORY</span><strong>14 OCT 2022 <i>09:42:00 UTC</i></strong></div>
           </div>
-          <div className="urxo-intro-caption"><b>ОТРАБОТКА БЕЗ РИСКА</b><span>Перемотка времени. Сделки и риск под контролем.</span></div>
-        </section>
-
-        <section className="urxo-intro-layer urxo-intro-analytics">
-          <div className="urxo-intro-kicker"><span>03 / PERFORMANCE</span><span>SESSION REPORT · 0248</span></div>
-          <div className="urxo-intro-bento">
-            <div className="urxo-intro-stat"><small>WIN RATE</small><b>64.2<span>%</span></b><em>+4.8% vs previous</em></div>
-            <div className="urxo-intro-stat"><small>PROFIT FACTOR</small><b>2.18</b><em>248 closed trades</em></div>
-            <div className="urxo-intro-equity"><header><small>EQUITY CURVE</small><b>+18.64%</b></header>
-              <svg viewBox="0 0 600 150" preserveAspectRatio="none"><path d="M0 125 L38 118 72 122 108 94 145 102 180 81 218 91 250 65 288 73 322 52 360 64 398 34 435 45 470 28 505 35 550 12 600 8 L600 150 L0 150Z" fill="#00C076" fillOpacity=".10"/><path d="M0 125 L38 118 72 122 108 94 145 102 180 81 218 91 250 65 288 73 322 52 360 64 398 34 435 45 470 28 505 35 550 12 600 8" fill="none" stroke="#00C076" strokeWidth="2.5"/></svg>
+          <h1>исторические данные<span> / 02</span></h1>
+          <p>REPLAY THE MARKET. STUDY THE DECISION. CONTROL THE TIMELINE.</p>
+        </section>}
+        {scene === "score" && <section className="intro-scene intro-score">
+          <div className="intro-overline">03 / PERFORMANCE SYSTEM <span>VIRTUAL POINTS · NO DEPOSIT RISK</span></div>
+          <div className="intro-score-layout">
+            <div className="intro-score-main">
+              <div className="intro-screen-head"><b>ACCOUNT BALANCE</b><span>TRAINING ACCOUNT / 001</span></div>
+              <strong className="intro-balance">{balance.toLocaleString("ru-RU")} <small>ОЧКОВ</small></strong>
+              <div className="intro-trades">
+                <div className="intro-trade intro-trade--loss"><span className="intro-trade-type">STOP LOSS <small>SHORT · CLOSED</small></span><b className="intro-points">−12</b><span className="intro-trade-meta">US100 · M15 <small>09:44:12 UTC</small></span></div>
+                <div className="intro-trade intro-trade--profit"><span className="intro-trade-type">TAKE PROFIT <small>LONG · CLOSED</small></span><b className="intro-points">+28</b><span className="intro-trade-meta">EURUSD · H1 <small>09:31:06 UTC</small></span></div>
+              </div>
             </div>
+            <div className="intro-score-copy"><span>POINTS ENGINE / 03</span><h1>система очков.<br/><i>Нет риска</i></h1><p>Результат тренировки измеряется очками. Реальный капитал не участвует.</p></div>
           </div>
-          <div className="urxo-intro-caption"><b>ТОЛЬКО ЦИФРЫ И ДИСЦИПЛИНА</b><span>Результат стратегии — в статистике, а не в обещаниях.</span></div>
-        </section>
-        <div className="urxo-intro-brand"><div>URXO</div><p>HISTORICAL TRADING SIMULATOR</p><button type="button" onClick={enter}>ОТКРЫТЬ ТЕРМИНАЛ <span>→</span></button><small>PRESS ENTER TO CONTINUE</small></div>
+        </section>}
+        {scene === "brand" && <section className="intro-scene intro-brand">
+          <div className="intro-brand-mark">URXO<span>®</span></div>
+          <div className="intro-brand-rule" />
+          <p>HISTORICAL MARKET TRAINING SYSTEM</p>
+          <button type="button" onClick={continueToWelcome}>ПРОДОЛЖИТЬ <ArrowRight size={16}/></button>
+          <small>PRESS ENTER TO CONTINUE</small>
+        </section>}
       </div>
-      <div className="urxo-intro-footer"><span>URXO / MARKET SIMULATION</span><span>HISTORICAL DATA · CONTROLLED EXECUTION</span><span>EST. 2026</span></div>
-    </main>
+      <div className="intro-footer"><span>URXO / 2026</span><span>MARKET DATA IS HISTORICAL · EXECUTION IS SIMULATED</span><span>01—04</span></div>
+    </div>
   );
 }
