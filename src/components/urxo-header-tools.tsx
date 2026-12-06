@@ -13,7 +13,7 @@ const destinations = [
   { title: "Статистика", detail: "Результаты, процент побед и баланс", href: "/statistics", keywords: "аналитика результаты winrate" },
   { title: "История сделок", detail: "Закрытые позиции и разбор сделок", href: "/history", keywords: "журнал сделки история" },
   { title: "Профиль", detail: "Имя и данные демо-аккаунта", href: "/profile", keywords: "аккаунт пользователь профиль" },
-  { title: "Настройки", detail: "Тема и параметры интерфейса", href: "/settings", keywords: "тема светлая тёмная настройки" },
+  { title: "Настройки", detail: "Тема и параметры интерфейса", href: "/settings", keywords: "оформление интерфейс настройки" },
   { title: "Центр помощи", detail: "Инструкции по работе с URXO", href: "/help", keywords: "помощь инструкция обучение" },
 ];
 
