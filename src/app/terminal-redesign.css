@@ -198,3 +198,46 @@
 @media(prefers-reduced-motion:reduce) {
   .urxo-terminal *, .urxo-shell *, .urxo-workspace * { transition:none!important;animation:none!important; }
 }
+
+/* Optional light appearance keeps the same exchange semantics and geometry. */
+html[data-theme="light"] {
+  --terminal-bg:#F4F6F9;--terminal-panel:#FFFFFF;--terminal-panel-raised:#F7F9FC;
+  --terminal-border:#DCE2EA;--terminal-text:#202A36;--terminal-muted:#667386;
+  --terminal-green:#009B63;--terminal-red:#D9364F;--terminal-action:#202A36;
+}
+html[data-theme="light"] .urxo-terminal,html[data-theme="light"] .urxo-shell,html[data-theme="light"] .urxo-workspace {
+  background:#F4F6F9!important;color:#202A36!important;background-image:none!important;
+}
+html[data-theme="light"] .urxo-terminal-rail,html[data-theme="light"] .urxo-rail,html[data-theme="light"] .urxo-workspace-rail,
+html[data-theme="light"] .urxo-terminal-header,html[data-theme="light"] .urxo-workspace-topbar,html[data-theme="light"] .urxo-shell .urxo-topbar {
+  background:#FFFFFF!important;border-color:var(--terminal-border)!important;
+}
+html[data-theme="light"] .urxo-mark,html[data-theme="light"] .urxo-workspace-brand { background:#F1F4F8!important;color:#202A36!important;border-color:var(--terminal-border)!important; }
+html[data-theme="light"] .urxo-market-card,html[data-theme="light"] .urxo-side-card,html[data-theme="light"] .urxo-bottom-card,
+html[data-theme="light"] .urxo-panel,html[data-theme="light"] .urxo-workspace-page .urxo-panel,html[data-theme="light"] .urxo-workspace-page .urxo-stat-card,
+html[data-theme="light"] .urxo-shell .training-sidebar .urxo-panel,html[data-theme="light"] .urxo-shell .training-review {
+  background:#FFFFFF!important;border-color:var(--terminal-border)!important;box-shadow:none!important;
+}
+html[data-theme="light"] .urxo-terminal .urxo-chart-placeholder,html[data-theme="light"] .urxo-shell .training-chart { background:#F8FAFC!important; }
+html[data-theme="light"] .urxo-chart-placeholder svg line { stroke:rgba(102,115,134,.16)!important; }
+html[data-theme="light"] .urxo-shell .training-chart-panel>div:first-child { background:#FFFFFF!important; }
+html[data-theme="light"] .urxo-shell .training-timeframe>div,html[data-theme="light"] .urxo-shell .training-playback select,
+html[data-theme="light"] .urxo-shell input { background:#F7F9FC!important;color:#202A36!important;border-color:var(--terminal-border)!important; }
+html[data-theme="light"] .urxo-shell .training-tools-grid>button,
+html[data-theme="light"] .urxo-shell .training-playback button,html[data-theme="light"] .urxo-shell .training-review button {
+  background:#F7F9FC!important;color:#475467!important;border-color:var(--terminal-border)!important;
+}
+html[data-theme="light"] .urxo-shell .training-tools-grid>button:nth-of-type(6) { background:rgba(0,155,99,.09)!important;color:#008456!important;border-color:rgba(0,155,99,.28)!important; }
+html[data-theme="light"] .urxo-shell .training-tools-grid>button:nth-of-type(7) { background:rgba(217,54,79,.08)!important;color:#C52F47!important;border-color:rgba(217,54,79,.25)!important; }
+html[data-theme="light"] .urxo-shell .training-tools-grid>button.border-white { background:#202A36!important;color:#FFFFFF!important; }
+html[data-theme="light"] .urxo-shell .training-playback button.urxo-accent,html[data-theme="light"] .urxo-shell .training-review a.urxo-accent,
+html[data-theme="light"] .urxo-primary-button,html[data-theme="light"] .urxo-upload-button {
+  background:#202A36!important;color:#FFFFFF!important;border-color:#202A36!important;
+}
+html[data-theme="light"] .urxo-shell .training-metrics>div { background:#FFFFFF!important;border-color:var(--terminal-border)!important; }
+html[data-theme="light"] .urxo-shell .training-metrics>div p:last-child { color:#202A36!important; }
+html[data-theme="light"] .urxo-shell .training-chart-panel .text-white { color:#202A36!important; }
+html[data-theme="light"] .urxo-shell .training-chart-panel .text-zinc-300 { color:#475467!important; }
+html[data-theme="light"] .urxo-shell [role="dialog"],html[data-theme="light"] .urxo-shell .fixed>div { background:#FFFFFF!important;border-color:var(--terminal-border)!important; }
+html[data-theme="light"] .urxo-shell .fixed h3 { color:#202A36!important; }
+html[data-theme="light"] .urxo-shell .fixed button.bg-white { background:#202A36!important;color:#FFFFFF!important; }
