@@ -1,0 +1,33 @@
+name: Install Framer Motion dependency
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/install-framer-motion.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Framer Motion
+        run: npm install framer-motion
+      - name: Commit dependency manifest and lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Install Framer Motion for welcome page motion system"
+            git push
+          fi
