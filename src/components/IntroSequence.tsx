@@ -63,6 +63,7 @@ export default function IntroSequence() {
 
   return (
     <div className={`urxo-intro urxo-intro--${scene}${closing ? " is-closing" : ""}`} aria-label="URXO introduction">
+      <IntroWorld />
       <div className="intro-grid" aria-hidden="true" />
       <div className="intro-topline"><span>URXO / MARKET TRAINING SYSTEM</span><button type="button" onClick={continueToWelcome}>ПРОПУСТИТЬ <kbd>ESC</kbd></button></div>
       <div key={scene} className="intro-camera">
