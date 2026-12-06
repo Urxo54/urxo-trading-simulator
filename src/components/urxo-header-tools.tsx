@@ -7,7 +7,7 @@ import { Bell, Search, UserRound, Settings, Home, X, Command, ArrowUpRight, Chec
 import { readPointsAccount, type PointsAccount } from "@/lib/points-account";
 
 const destinations = [
-  { title: "Обзор", detail: "Главная панель и состояние счёта", href: "/", keywords: "главная дашборд обзор" },
+  { title: "Обзор", detail: "Главная панель и состояние счёта", href: "/dashboard", keywords: "главная дашборд обзор" },
   { title: "Тренировка", detail: "Открыть график и торговую сессию", href: "/training", keywords: "график торговля свечи рынок" },
   { title: "EUR/USD", detail: "Валютный инструмент · открыть график", href: "/training", keywords: "eurusd евро доллар форекс валютная пара" },
   { title: "Статистика", detail: "Результаты, процент побед и баланс", href: "/statistics", keywords: "аналитика результаты winrate" },
@@ -124,7 +124,7 @@ export default function UrxoHeaderTools({ balance }: { balance?: number }) {
           <div className="border-b border-white/[0.07] px-3 py-3"><b className="block truncate text-xs text-zinc-100">{profileName}</b><span className="text-[10px] text-zinc-500">Учебный аккаунт URXO</span></div>
           <Link href="/profile" onClick={() => setProfileOpen(false)} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-300 hover:bg-white/[0.06]"><UserRound size={15}/>Мой профиль</Link>
           <Link href="/settings" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-300 hover:bg-white/[0.06]"><Settings size={15}/>Настройки</Link>
-          <button type="button" onClick={() => go("/")} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-400 hover:bg-white/[0.06]"><Home size={15}/>На главную</button>
+          <button type="button" onClick={() => go("/dashboard"} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-xs text-zinc-400 hover:bg-white/[0.06]"><Home size={15}/>На главную</button>
         </div>}
       </div>
 
