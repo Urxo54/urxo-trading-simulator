@@ -94,7 +94,7 @@ export default function WelcomeOnboarding() {
             <div className="urxo-intro-stat"><small>WIN RATE</small><b>64.2<span>%</span></b><em>+4.8% vs previous</em></div>
             <div className="urxo-intro-stat"><small>PROFIT FACTOR</small><b>2.18</b><em>248 closed trades</em></div>
             <div className="urxo-intro-equity"><header><small>EQUITY CURVE</small><b>+18.64%</b></header>
-              <svg viewBox="0 0 600 150" preserveAspectRatio="none"><defs><linearGradient id="urxoIntroFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#00C076" stopOpacity=".22"/><stop offset="1" stopColor="#00C076" stopOpacity="0"/></linearGradient></defs><path d="M0 125 L38 118 72 122 108 94 145 102 180 81 218 91 250 65 288 73 322 52 360 64 398 34 435 45 470 28 505 35 550 12 600 8 L600 150 L0 150Z" fill="url(#urxoIntroFill)"/><path d="M0 125 L38 118 72 122 108 94 145 102 180 81 218 91 250 65 288 73 322 52 360 64 398 34 435 45 470 28 505 35 550 12 600 8" fill="none" stroke="#00C076" strokeWidth="2.5"/></svg>
+              <svg viewBox="0 0 600 150" preserveAspectRatio="none"><path d="M0 125 L38 118 72 122 108 94 145 102 180 81 218 91 250 65 288 73 322 52 360 64 398 34 435 45 470 28 505 35 550 12 600 8 L600 150 L0 150Z" fill="#00C076" fillOpacity=".10"/><path d="M0 125 L38 118 72 122 108 94 145 102 180 81 218 91 250 65 288 73 322 52 360 64 398 34 435 45 470 28 505 35 550 12 600 8" fill="none" stroke="#00C076" strokeWidth="2.5"/></svg>
             </div>
           </div>
           <div className="urxo-intro-caption"><b>ТОЛЬКО ЦИФРЫ И ДИСЦИПЛИНА</b><span>Результат стратегии — в статистике, а не в обещаниях.</span></div>
