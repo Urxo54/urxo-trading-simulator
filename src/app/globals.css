@@ -47,19 +47,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .urxo-muted { color: var(--urxo-muted); }
 .urxo-nav-active { background: rgba(184,242,139,.10); color: var(--urxo-accent); }
 .urxo-stat-card { background:#12151A;border:1px solid var(--urxo-border);border-radius:6px;box-shadow:none; }
-.urxo-hero {
-  position: relative; overflow: hidden; border: 1px solid rgba(184,242,139,.18);
-  border-radius: 22px; background:
-    radial-gradient(ellipse at 86% 20%, rgba(184,242,139,.12), transparent 34%),
-    linear-gradient(125deg, #192629 0%, #11191c 60%, #121b1d 100%);
-}
-.urxo-hero::after {
-  content: ""; position: absolute; right: 7%; top: 16%; width: 220px; height: 150px;
-  opacity: .20; pointer-events: none;
-  background: repeating-linear-gradient(90deg, transparent 0 17px, rgba(184,242,139,.28) 18px 19px, transparent 20px 34px);
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-  transform: skewY(-18deg);
-}
+.urxo-hero { position:relative;overflow:hidden;border:1px solid #1E232B;border-radius:6px;background:#12151A;box-shadow:none; }
+.urxo-hero::after { display:none; }
 html[data-theme="light"] {
   --urxo-bg: #f2f5f2; --urxo-surface: #ffffff; --urxo-surface-raised: #f7faf7;
   --urxo-border: rgba(24, 43, 34, .11); --urxo-text: #17231d; --urxo-muted: #68776e;
@@ -70,7 +59,7 @@ html[data-theme="light"] .urxo-panel, html[data-theme="light"] .urxo-stat-card {
 html[data-theme="light"] .urxo-hero { background:radial-gradient(ellipse at 86% 20%, rgba(115,170,83,.13), transparent 34%), linear-gradient(125deg,#eaf2e8,#fff 68%,#f2f7ef); }
 html[data-theme="light"] .urxo-hero h2, html[data-theme="light"] .urxo-hero p { color:#17231d; }
 
-/* URXO terminal dashboard — dark graphite and acid-lime trading workstation. */
+/* URXO terminal dashboard — graphite surfaces and functional market accents. */
 .urxo-terminal {
   --terminal-bg:#080a07; --terminal-panel:rgba(5,7,5,.88); --terminal-border:rgba(226,237,211,.11);
   --terminal-muted:#858b7c; --terminal-text:#f2f4eb; --terminal-lime:#d2ff24;
@@ -801,7 +790,7 @@ html[data-theme="light"] .urxo-workspace-page [class~="bg-[#d2ff24]/10"] { backg
 html[data-theme="light"] .urxo-workspace-page [class~="hover:border-[#b8f28b]/30"]:hover { border-color:rgba(108,157,72,.28)!important; }
 
 
-/* Final palette cleanup: keep the signature acid lime; remove legacy sage/olive greens. */
+/* Final palette cleanup: functional green/red accents only. */
 :root {
   --urxo-accent:#d2ff24;
   --urxo-accent-ink:#172008;
