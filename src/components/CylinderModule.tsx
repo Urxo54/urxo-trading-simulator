@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
 type ModuleData = {
@@ -16,13 +15,34 @@ type ModuleData = {
 
 export default function CylinderModule({ item, index }: { item: ModuleData; index: number }) {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const rotateX = useTransform(scrollYProgress, [0, .5, 1], [20, 0, -20]);
-  const scale = useTransform(scrollYProgress, [0, .5, 1], [.94, 1, .94]);
-  const opacity = useTransform(scrollYProgress, [0, .16, .84, 1], [.4, 1, 1, .4]);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = element.getBoundingClientRect();
+        const distance = (rect.top + rect.height * .5 - window.innerHeight * .52) / (window.innerHeight * .9);
+        const angle = Math.max(-22, Math.min(22, distance * 26));
+        const scale = Math.max(.91, 1 - Math.abs(distance) * .055);
+        const opacity = Math.max(.35, 1 - Math.max(0, Math.abs(distance) - .12) * .7);
+        element.style.transform = `perspective(1200px) rotateX(${angle}deg) scale(${scale})`;
+        element.style.opacity = String(opacity);
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const Icon = item.icon;
 
-  return <motion.article ref={ref} style={{ rotateX, scale, opacity }} className={`welcome-module module-${index+1}`}>
+  return <article ref={ref} className={`welcome-module module-${index+1}`}>
     <div className="module-index"><span>{item.number} / 04</span><Icon size={18}/></div>
     <div className="module-copy"><span className="module-label">{item.label}</span><h3>{item.title}</h3><p>{item.body}</p><div className="module-tag">{item.tag}</div></div>
     <div className="module-visual">
@@ -32,5 +52,5 @@ export default function CylinderModule({ item, index }: { item: ModuleData; inde
       {index===3&&<div className="module-points"><small>ACCOUNT BALANCE</small><strong>5 283 <i>PTS</i></strong><div><span>TAKE PROFIT</span><b className="positive">+28</b></div><div><span>STOP LOSS</span><b className="negative">−12</b></div></div>}
     </div>
     <div className="module-corner">URXO / {item.number}</div>
-  </motion.article>;
+  </article>;
 }
