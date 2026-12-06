@@ -384,32 +384,17 @@ export default function TrainingPage() {
     const container = chartContainerRef.current;
     if (!container) return;
 
-    const getChartPalette = () => {
-      const light = document.documentElement.dataset.theme === "light";
-      return light
-        ? {
-            background: "#fbfcfa",
-            text: "#687568",
-            grid: "rgba(37,58,39,0.075)",
-            crosshair: "rgba(37,58,39,0.34)",
-            border: "rgba(37,58,39,0.14)",
-            up: "#d2ff24",
-            down: "#c5cbc1",
-            downWick: "#9ca69a",
-            priceLine: "rgba(166,201,0,0.88)",
-          }
-        : {
-            background: "#0b100b",
-            text: "#9aa493",
-            grid: "rgba(220,240,215,0.065)",
-            crosshair: "rgba(220,240,215,0.34)",
-            border: "rgba(220,240,215,0.14)",
-            up: "#d2ff24",
-            down: "#c5cbc1",
-            downWick: "#8e9988",
-            priceLine: "rgba(210,255,36,0.78)",
-          };
-    };
+    const getChartPalette = () => ({
+      background: "#0B0D10",
+      text: "#8A94A6",
+      grid: "rgba(138,148,166,0.10)",
+      crosshair: "rgba(138,148,166,0.38)",
+      border: "#1E232B",
+      up: "#00C076",
+      down: "#F6465D",
+      downWick: "#F6465D",
+      priceLine: "rgba(0,192,118,0.88)",
+    });
     const palette = getChartPalette();
     const chart = createChart(container, {
       width: Math.max(container.clientWidth, 320),
@@ -417,7 +402,7 @@ export default function TrainingPage() {
       layout: {
         background: { type: ColorType.Solid, color: palette.background },
         textColor: palette.text,
-        fontFamily: "Arial, sans-serif",
+        fontFamily: "JetBrains Mono, ui-monospace, monospace",
       },
       grid: {
         vertLines: { color: palette.grid },
