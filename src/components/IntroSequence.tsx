@@ -11,18 +11,26 @@ export default function WelcomeOnboarding() {
   const [phase, setPhase] = useState<Phase>("history");
   const [closing, setClosing] = useState(false);
   const closed = useRef(false);
+  const timers = useRef<number[]>([]);
+  const exitTimer = useRef<number | null>(null);
+
   const enter = useCallback(() => {
     if (closed.current) return;
     closed.current = true;
+    timers.current.forEach((timer) => window.clearTimeout(timer));
+    timers.current = [];
     setClosing(true);
-    window.setTimeout(() => {
-      document.documentElement.classList.remove("urxo-intro-pending");
+    exitTimer.current = window.setTimeout(() => {
       router.push("/dashboard");
     }, 520);
   }, [router]);
 
   useEffect(() => {
-    const timers = [
+    // Every mount starts at scene 1. Cleanup makes the sequence StrictMode-safe.
+    setPhase("history");
+    setClosing(false);
+    closed.current = false;
+    timers.current = [
       window.setTimeout(() => setPhase("execution"), 2200),
       window.setTimeout(() => setPhase("analytics"), 4500),
       window.setTimeout(() => setPhase("brand"), 6500),
@@ -34,7 +42,12 @@ export default function WelcomeOnboarding() {
       }
     };
     window.addEventListener("keydown", keydown);
-    return () => { timers.forEach(window.clearTimeout); window.removeEventListener("keydown", keydown); };
+    return () => {
+      timers.current.forEach((timer) => window.clearTimeout(timer));
+      timers.current = [];
+      if (exitTimer.current !== null) window.clearTimeout(exitTimer.current);
+      window.removeEventListener("keydown", keydown);
+    };
   }, [enter]);
 
   return (
