@@ -36,8 +36,9 @@ export default function IntroWorld({scene}:{scene:Scene}) {
       for(let z=-700;z<4100;z+=120){segment({x:-1300,y:-250,z},{x:1300,y:-250,z},"#1F2329",.8);}
       for(let x=-1300;x<=1300;x+=130){segment({x,y:-250,z:-700},{x,y:-250,z:4100},"#1a2027",.7);}
       // Scene 1: a dense, spatial candlestick field built from the repository's OHLC series.
-      const source=candles.length?candles:Array.from({length:90},(_,i)=>{const o=1.08+Math.sin(i*.32)*.008+i*.00006,c=o+Math.sin(i*1.7)*.003;return {open:o,close:c,high:Math.max(o,c)+.002,low:Math.min(o,c)-.002};});
-      const data=source.slice(-88),lo=Math.min(...data.map(c=>c.low)),hi=Math.max(...data.map(c=>c.high)),range=hi-lo||1;
+      const data=candles.slice(-88);
+      if(data.length){
+      const lo=Math.min(...data.map(c=>c.low)),hi=Math.max(...data.map(c=>c.high)),range=hi-lo||1;
       data.forEach((c,i)=>{
         const x=(i-data.length/2)*23,z=(i-data.length/2)*7;
         const yy=(v:number)=>-20+(v-lo)/range*420;
@@ -47,6 +48,7 @@ export default function IntroWorld({scene}:{scene:Scene}) {
         const bw=Math.max(4,12*open.scale),top=Math.min(open.y,close.y),bh=Math.max(3,Math.abs(close.y-open.y));
         ctx.fillStyle=color;ctx.fillRect(open.x-bw/2,top,bw,bh);
       });
+      }
       // Scene 2: timeline track, ticks and a moving cursor in its own depth plane.
       const tz=1350,ty=80;
       segment({x:-680,y:ty,z:tz},{x:680,y:ty,z:tz},"#59636E",2);
