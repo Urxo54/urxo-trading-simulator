@@ -28,7 +28,8 @@ const intervals: Record<Timeframe, number> = {
   H1: 60 * 60,
 };
 
-const years = [2018, 2019, 2020, 2021, 2022, 2023] as const;
+const baseYears = [2018, 2019, 2020, 2021, 2022, 2023] as const;
+const extensionYears = [2024, 2025] as const;
 const legacyFileStart = "2024-01-01-2026-01-01";
 const candleCache = new Map<string, { signature: string; candles: Candle[]; dateRange: string }>();
 const inFlight = new Map<string, Promise<{ candles: Candle[]; dateRange: string }>>();
@@ -58,23 +59,34 @@ function bucketStart(timestamp: number, timeframe: Timeframe): number {
 async function resolveDataFiles(instrument: Instrument): Promise<{ paths: string[]; dateRange: string }> {
   const directory = path.join(process.cwd(), "data", "historical");
   const entries = new Set(await readdir(directory));
-  const annualNames = years.map((year) => annualFileName(instrument, year));
-  const presentAnnual = annualNames.filter((name) => entries.has(name));
+  const baseNames = baseYears.map((year) => annualFileName(instrument, year));
+  const extensionNames = extensionYears.map((year) => annualFileName(instrument, year));
+  const presentBase = baseNames.filter((name) => entries.has(name));
+  const presentExtension = extensionNames.filter((name) => entries.has(name));
   const legacyName = legacyFileName(instrument);
   const hasLegacy = entries.has(legacyName);
 
-  if (presentAnnual.length > 0 && presentAnnual.length !== years.length) {
-    const missing = annualNames.filter((name) => !entries.has(name));
+  if (presentBase.length > 0 && presentBase.length !== baseYears.length) {
+    const missing = baseNames.filter((name) => !entries.has(name));
     throw new Error(`Historical archive is incomplete. Missing: ${missing.join(", ")}`);
   }
 
-  if (presentAnnual.length === years.length) {
-    const paths = annualNames.map((name) => path.join(directory, name));
-    if (hasLegacy) paths.push(path.join(directory, legacyName));
-    return {
-      paths,
-      dateRange: hasLegacy ? "2018-01-01 to 2026-01-01" : "2018-01-01 to 2024-01-01",
-    };
+  if (presentExtension.length > 0 && presentExtension.length !== extensionYears.length) {
+    const missing = extensionNames.filter((name) => !entries.has(name));
+    throw new Error(`Historical archive is incomplete. Missing: ${missing.join(", ")}`);
+  }
+
+  if (presentBase.length === baseYears.length) {
+    const paths = baseNames.map((name) => path.join(directory, name));
+    if (presentExtension.length === extensionYears.length) {
+      paths.push(...extensionNames.map((name) => path.join(directory, name)));
+      return { paths, dateRange: "2018-01-01 to 2026-01-01" };
+    }
+    if (hasLegacy) {
+      paths.push(path.join(directory, legacyName));
+      return { paths, dateRange: "2018-01-01 to 2026-01-01" };
+    }
+    return { paths, dateRange: "2018-01-01 to 2024-01-01" };
   }
 
   if (hasLegacy) {
