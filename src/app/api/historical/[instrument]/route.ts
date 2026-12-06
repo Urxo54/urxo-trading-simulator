@@ -1,4 +1,6 @@
-import { readFile, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { readdir, stat } from "node:fs/promises";
+import { createInterface } from "node:readline";
 import path from "node:path";
 
 type Instrument = "eurusd" | "xauusd" | "usatechidxusd";
@@ -13,9 +15,9 @@ type Candle = {
 };
 
 const instruments: Record<Instrument, string> = {
-  eurusd: "eurusd-m1-bid-2024-01-01-2026-01-01.csv",
-  xauusd: "xauusd-m1-bid-2024-01-01-2026-01-01.csv",
-  usatechidxusd: "usatechidxusd-m1-bid-2024-01-01-2026-01-01.csv",
+  eurusd: "eurusd",
+  xauusd: "xauusd",
+  usatechidxusd: "usatechidxusd",
 };
 
 const intervals: Record<Timeframe, number> = {
@@ -26,10 +28,18 @@ const intervals: Record<Timeframe, number> = {
   H1: 60 * 60,
 };
 
-// Keep parsed candle arrays between requests. A promise cache also prevents
-// simultaneous requests from parsing the same large CSV more than once.
-const candleCache = new Map<string, { signature: string; candles: Candle[] }>();
-const inFlight = new Map<string, Promise<Candle[]>>();
+const years = [2018, 2019, 2020, 2021, 2022, 2023] as const;
+const legacyFileStart = "2024-01-01-2026-01-01";
+const candleCache = new Map<string, { signature: string; candles: Candle[]; dateRange: string }>();
+const inFlight = new Map<string, Promise<{ candles: Candle[]; dateRange: string }>>();
+
+function annualFileName(instrument: Instrument, year: number): string {
+  return `${instruments[instrument]}-m1-bid-${year}-01-01-${year + 1}-01-01.csv`;
+}
+
+function legacyFileName(instrument: Instrument): string {
+  return `${instruments[instrument]}-m1-bid-${legacyFileStart}.csv`;
+}
 
 function bucketStart(timestamp: number, timeframe: Timeframe): number {
   const date = new Date(timestamp * 1000);
@@ -45,67 +55,112 @@ function bucketStart(timestamp: number, timeframe: Timeframe): number {
   return Math.floor(timestamp / intervals[timeframe]) * intervals[timeframe];
 }
 
-// Dukascopy files are chronological, so buckets can be aggregated in one pass.
-// This avoids allocating a Map and sorting every candle on every page visit.
-function aggregateCandles(csv: string, timeframe: Timeframe): Candle[] {
-  const lines = csv.split(/\r?\n/);
+async function resolveDataFiles(instrument: Instrument): Promise<{ paths: string[]; dateRange: string }> {
+  const directory = path.join(process.cwd(), "data", "historical");
+  const entries = new Set(await readdir(directory));
+  const annualNames = years.map((year) => annualFileName(instrument, year));
+  const presentAnnual = annualNames.filter((name) => entries.has(name));
+  const legacyName = legacyFileName(instrument);
+  const hasLegacy = entries.has(legacyName);
+
+  if (presentAnnual.length > 0 && presentAnnual.length !== years.length) {
+    const missing = annualNames.filter((name) => !entries.has(name));
+    throw new Error(`Historical archive is incomplete. Missing: ${missing.join(", ")}`);
+  }
+
+  if (presentAnnual.length === years.length) {
+    const paths = annualNames.map((name) => path.join(directory, name));
+    if (hasLegacy) paths.push(path.join(directory, legacyName));
+    return {
+      paths,
+      dateRange: hasLegacy ? "2018-01-01 to 2026-01-01" : "2018-01-01 to 2024-01-01",
+    };
+  }
+
+  if (hasLegacy) {
+    return {
+      paths: [path.join(directory, legacyName)],
+      dateRange: "2024-01-01 to 2026-01-01",
+    };
+  }
+
+  throw new Error("No historical CSV files were found for this instrument.");
+}
+
+async function loadCandles(paths: string[], timeframe: Timeframe): Promise<Candle[]> {
   const candles: Candle[] = [];
   let current: Candle | null = null;
   let currentBucket = -1;
 
-  for (let index = 1; index < lines.length; index += 1) {
-    const row = lines[index];
-    if (!row) continue;
-    const columns = row.split(",");
-    if (columns.length < 5) continue;
+  for (const filePath of paths) {
+    const lines = createInterface({
+      input: createReadStream(filePath, { encoding: "utf8" }),
+      crlfDelay: Infinity,
+    });
 
-    const timestampMs = Number(columns[0]);
-    const open = Number(columns[1]);
-    const high = Number(columns[2]);
-    const low = Number(columns[3]);
-    const close = Number(columns[4]);
+    for await (const row of lines) {
+      if (!row || row.startsWith("timestamp,")) continue;
+      const columns = row.split(",");
+      if (columns.length < 5) continue;
 
-    if (
-      !Number.isFinite(timestampMs) ||
-      !Number.isFinite(open) ||
-      !Number.isFinite(high) ||
-      !Number.isFinite(low) ||
-      !Number.isFinite(close)
-    ) continue;
+      const timestampMs = Number(columns[0]);
+      const open = Number(columns[1]);
+      const high = Number(columns[2]);
+      const low = Number(columns[3]);
+      const close = Number(columns[4]);
 
-    const timestamp = Math.floor(timestampMs / 1000);
-    const bucket = bucketStart(timestamp, timeframe);
+      if (
+        !Number.isSafeInteger(timestampMs) ||
+        timestampMs <= 0 ||
+        !Number.isFinite(open) ||
+        !Number.isFinite(high) ||
+        !Number.isFinite(low) ||
+        !Number.isFinite(close) ||
+        open <= 0 ||
+        high <= 0 ||
+        low <= 0 ||
+        close <= 0 ||
+        high < low ||
+        high < Math.max(open, close) ||
+        low > Math.min(open, close)
+      ) continue;
 
-    if (bucket !== currentBucket) {
-      current = { time: bucket, open, high, low, close };
-      candles.push(current);
-      currentBucket = bucket;
-    } else if (current) {
-      current.high = Math.max(current.high, high);
-      current.low = Math.min(current.low, low);
-      current.close = close;
+      const timestamp = Math.floor(timestampMs / 1000);
+      const bucket = bucketStart(timestamp, timeframe);
+
+      if (bucket !== currentBucket) {
+        current = { time: bucket, open, high, low, close };
+        candles.push(current);
+        currentBucket = bucket;
+      } else if (current) {
+        current.high = Math.max(current.high, high);
+        current.low = Math.min(current.low, low);
+        current.close = close;
+      }
     }
   }
 
   return candles;
 }
 
-async function getCandles(instrument: Instrument, timeframe: Timeframe): Promise<Candle[]> {
+async function getCandles(instrument: Instrument, timeframe: Timeframe): Promise<{ candles: Candle[]; dateRange: string }> {
   const key = `${instrument}:${timeframe}`;
-  const filePath = path.join(process.cwd(), "data", "historical", instruments[instrument]);
-  const fileStats = await stat(filePath);
-  const signature = `${fileStats.size}:${fileStats.mtimeMs}`;
+  const resolved = await resolveDataFiles(instrument);
+  const fileStats = await Promise.all(resolved.paths.map((filePath) => stat(filePath)));
+  const signature = fileStats.map((item) => `${item.size}:${item.mtimeMs}`).join("|");
   const cached = candleCache.get(key);
 
-  if (cached?.signature === signature) return cached.candles;
+  if (cached?.signature === signature) {
+    return { candles: cached.candles, dateRange: cached.dateRange };
+  }
 
   const pending = inFlight.get(key);
   if (pending) return pending;
 
-  const task = readFile(filePath, "utf8").then((csv) => {
-    const candles = aggregateCandles(csv, timeframe);
-    candleCache.set(key, { signature, candles });
-    return candles;
+  const task = loadCandles(resolved.paths, timeframe).then((candles) => {
+    const result = { candles, dateRange: resolved.dateRange };
+    candleCache.set(key, { signature, ...result });
+    return result;
   }).finally(() => {
     inFlight.delete(key);
   });
@@ -132,22 +187,20 @@ export async function GET(
     return Response.json({ error: "Unknown timeframe." }, { status: 400 });
   }
 
-  const timeframe = requestedTimeframe as Timeframe;
-
   try {
-    const candles = await getCandles(instrument, timeframe);
+    const { candles, dateRange } = await getCandles(instrument, requestedTimeframe as Timeframe);
     if (candles.length === 0) {
       return Response.json(
-        { error: "The historical file contains no valid candles." },
+        { error: "The historical files contain no valid candles." },
         { status: 422 },
       );
     }
 
     return Response.json({
       instrument,
-      timeframe,
+      timeframe: requestedTimeframe,
       source: "Dukascopy",
-      dateRange: "2024-01-01 to 2026-01-01",
+      dateRange,
       count: candles.length,
       candles,
     }, {
@@ -158,7 +211,7 @@ export async function GET(
   } catch (error) {
     console.error("Historical data load failed:", error);
     return Response.json(
-      { error: "Historical data file could not be read." },
+      { error: error instanceof Error ? error.message : "Historical data files could not be read." },
       { status: 500 },
     );
   }
