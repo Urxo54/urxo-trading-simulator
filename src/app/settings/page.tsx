@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Monitor, Download, LoaderCircle, ExternalLink } from "lucide-react";
 import UrxoPageShell from "@/components/urxo-page-shell";
-import { applyTheme } from "@/components/theme-provider";
 
 export default function SettingsPage() {
   const [importKey, setImportKey] = useState("");
@@ -38,7 +37,7 @@ export default function SettingsPage() {
       <section className="urxo-settings-intro">
         <p className="urxo-eyebrow mb-3">Персонализация</p>
         <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Рабочее пространство под тебя.</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">Настрой внешний вид тренажёра. Выбор сохраняется на этом устройстве и применяется ко всем разделам.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">Единая графитовая тема применяется ко всем разделам рабочего пространства.</p>
       </section>
 
       <section className="urxo-panel urxo-settings-panel max-w-4xl p-6 md:p-8">
