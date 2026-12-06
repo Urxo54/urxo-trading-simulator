@@ -1230,7 +1230,7 @@ export default function TrainingPage() {
     <main className="urxo-shell min-h-screen">
       <header className="urxo-topbar flex h-[70px] items-center justify-between border-b border-white/[0.08] px-5 md:px-8">
         <div className="flex items-center gap-4">
-          <Link href="/" aria-label="Вернуться к обзору" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition hover:bg-white/10 hover:text-white">
+          <Link href="/dashboard" aria-label="Вернуться к обзору" className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition hover:bg-white/10 hover:text-white">
             <ArrowLeft size={18} />
           </Link>
           <div>
@@ -1407,7 +1407,7 @@ export default function TrainingPage() {
               </div>
             </div>
           </section>}
-        {reviewMode && <section className="training-review urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Достигнут тейк-профит" : "Сделка закрыта по стоп-лоссу"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
+        {reviewMode && <section className="training-review urxo-panel mt-4 p-5"><p className="text-xs font-semibold tracking-wider text-zinc-400">РЕЗУЛЬТАТ СДЕЛКИ</p><p className="mt-2 text-lg font-semibold">{tradeResult === "take-profit" ? "Достигнут тейк-профит" : "Сделка закрыта по стоп-лоссу"}</p><p className="mt-1 text-xs text-zinc-500">Можно менять масштаб, прокручивать график и переключать таймфреймы. Создание и редактирование пометок отключено.</p><div className="mt-4 flex flex-wrap gap-2"><button onClick={() => startNextChart()} className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10">Новая тренировка</button><Link href="/dashboard" className="urxo-accent rounded-lg px-4 py-2 text-xs font-semibold">В дашборд</Link></div></section>}
         </aside>
         <section className="training-chart-panel urxo-panel overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
@@ -1557,7 +1557,7 @@ export default function TrainingPage() {
             <div className="mt-6 flex flex-col gap-2">
               <button onClick={() => setPendingCancelledPrompt(false)} className="w-full rounded-lg bg-white px-4 py-3 text-xs font-bold text-black hover:bg-zinc-200">Продолжить на этом активе</button>
               <button onClick={() => startNextChart()} className="w-full rounded-lg border border-white/15 px-4 py-3 text-xs font-semibold text-zinc-300 hover:bg-white/10">Открыть новый график</button>
-              <Link href="/" className="w-full rounded-lg border border-white/15 px-4 py-3 text-xs font-semibold text-zinc-400 hover:bg-white/10">В меню</Link>
+              <Link href="/dashboard" className="w-full rounded-lg border border-white/15 px-4 py-3 text-xs font-semibold text-zinc-400 hover:bg-white/10">В меню</Link>
             </div>
           </div>
         </div>
@@ -1591,7 +1591,7 @@ export default function TrainingPage() {
                 }
               }} className="flex-1 rounded-lg border border-white/20 px-4 py-3 text-xs font-semibold text-white hover:bg-white/10">Проанализировать</button>
               <button onClick={() => startNextChart()} className="flex-1 rounded-lg bg-white px-4 py-3 text-xs font-bold text-black hover:bg-zinc-200">Следующий график</button>
-              <Link href="/" className="flex-1 rounded-lg border border-white/15 px-4 py-3 text-xs font-semibold text-zinc-300 hover:bg-white/10">Главное меню</Link>
+              <Link href="/dashboard" className="flex-1 rounded-lg border border-white/15 px-4 py-3 text-xs font-semibold text-zinc-300 hover:bg-white/10">Главное меню</Link>
             </div>
           </div>
         </div>
