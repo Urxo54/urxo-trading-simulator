@@ -18,7 +18,7 @@
   font-family:Geist,Inter,Arial,sans-serif;
   font-variant-numeric:tabular-nums;
 }
-.urxo-terminal *, .urxo-shell *, .urxo-workspace * { border-radius:3px; }
+.urxo-terminal *, .urxo-shell *, .urxo-workspace * { border-radius:0; }
 .urxo-terminal-rail,.urxo-rail,.urxo-workspace-rail {
   background:#12151A!important;
   border-color:var(--terminal-border)!important;
@@ -33,7 +33,7 @@
 .urxo-rail-link:hover,.urxo-workspace-navlink:hover { background:#171C23!important;color:var(--terminal-text)!important; }
 .urxo-rail-link.is-active,.urxo-workspace-navlink.is-active {
   background:#1A222B!important;color:var(--terminal-text)!important;
-  box-shadow:inset 2px 0 0 var(--terminal-green)!important;
+  border-left:2px solid var(--terminal-green)!important;box-shadow:none!important;
 }
 .urxo-terminal-header,.urxo-workspace-topbar,.urxo-shell .urxo-topbar {
   min-height:58px!important;height:58px!important;padding-left:22px!important;padding-right:22px!important;
@@ -267,4 +267,59 @@ button:hover,a:hover { transform:none!important;box-shadow:none!important; }
 .urxo-intro-camera,.urxo-intro-layer,.urxo-intro-brand,.urxo-intro-spotlight { animation-timing-function:cubic-bezier(.16,1,.3,1)!important; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;transition-duration:0.01ms!important;animation-duration:0.01ms!important;animation-iteration-count:1!important; }
+}
+
+
+/* Legacy tokens now resolve to the same graphite palette. */
+:root {
+  --urxo-bg:#0B0D10;
+  --urxo-surface:#12151A;
+  --urxo-surface-raised:#12151A;
+  --urxo-border:#1E232B;
+  --urxo-text:#F0F2F5;
+  --urxo-muted:#8A94A6;
+  --urxo-accent:#00C076;
+  --urxo-accent-ink:#0B0D10;
+}
+::selection { background:rgba(0,192,118,.2)!important;color:#F0F2F5!important; }
+::-webkit-scrollbar-track { background:#0B0D10!important; }
+::-webkit-scrollbar-thumb { background:#2E3642!important;border-radius:4px!important; }
+::-webkit-scrollbar-thumb:hover { background:#8A94A6!important; }
+.urxo-terminal .urxo-panel,.urxo-terminal .urxo-stat-card,
+.urxo-shell .urxo-panel,.urxo-shell .urxo-stat-card,
+.urxo-workspace .urxo-panel,.urxo-workspace .urxo-stat-card,
+.urxo-workspace-page .urxo-panel,.urxo-workspace-page .urxo-stat-card {
+  background:#12151A!important;background-image:none!important;
+  border:1px solid #1E232B!important;border-radius:6px!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+.urxo-terminal .urxo-panel:hover,.urxo-terminal .urxo-stat-card:hover,
+.urxo-shell .urxo-panel:hover,.urxo-shell .urxo-stat-card:hover,
+.urxo-workspace .urxo-panel:hover,.urxo-workspace .urxo-stat-card:hover {
+  border-color:#2E3642!important;
+}
+.urxo-terminal :where(button,input,select,textarea),
+.urxo-shell :where(button,input,select,textarea),
+.urxo-workspace :where(button,input,select,textarea) { border-radius:4px!important; }
+.urxo-terminal button:not(.urxo-primary-button):not(.urxo-accent):not(.urxo-upload-button),
+.urxo-workspace button:not(.urxo-primary-button):not(.urxo-accent):not(.urxo-upload-button) {
+  border-color:#1E232B;color:#8A94A6;
+}
+.urxo-shell button:not(.urxo-accent):not(.urxo-primary-button):not(.urxo-upload-button):not(.training-tools-grid button:nth-of-type(6)):not(.training-tools-grid button:nth-of-type(7)):not(.training-tools-grid button.border-white):not(.training-timeframe button.bg-white) {
+  border-color:#1E232B!important;color:#8A94A6!important;box-shadow:none!important;
+}
+.urxo-terminal :where(input,select,textarea),
+.urxo-shell :where(input,select,textarea),
+.urxo-workspace :where(input,select,textarea) {
+  background:#0B0D10!important;color:#F0F2F5!important;border:1px solid #1E232B!important;
+}
+.urxo-terminal *, .urxo-shell *, .urxo-workspace *, .urxo-landing * {
+  text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.urxo-terminal :where(.urxo-market-card,.urxo-side-card,.urxo-bottom-card,.urxo-chart-placeholder),
+.urxo-workspace :where(.urxo-market-card,.urxo-side-card,.urxo-bottom-card,.urxo-chart-placeholder) {
+  border:1px solid #1E232B!important;border-radius:6px!important;box-shadow:none!important;
+}
+.urxo-workspace-actions .absolute,.urxo-workspace-actions .fixed>div {
+  border:1px solid #1E232B!important;border-radius:6px!important;background:#12151A!important;box-shadow:none!important;
 }
