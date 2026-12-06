@@ -35,16 +35,17 @@ export default function IntroSequence() {
   const [timeline,setTimeline]=useState(50);
   const timers=useRef<number[]>([]);
   const balanceFrame=useRef<number|null>(null);
+  const balanceRef=useRef(5267);
   const closeTimer=useRef<number|null>(null);
   const closed=useRef(false);
 
   const animateBalance=useCallback((target:number)=>{
     if(balanceFrame.current!==null)window.cancelAnimationFrame(balanceFrame.current);
-    const from=balance;
+    const from=balanceRef.current;
     const started=performance.now();
-    const tick=(now:number)=>{const progress=Math.min(1,(now-started)/850);const eased=1-Math.pow(1-progress,3);setBalance(Math.round(from+(target-from)*eased));if(progress<1)balanceFrame.current=window.requestAnimationFrame(tick);else balanceFrame.current=null;};
+    const tick=(now:number)=>{const progress=Math.min(1,(now-started)/850);const eased=1-Math.pow(1-progress,3);const next=Math.round(from+(target-from)*eased);balanceRef.current=next;setBalance(next);if(progress<1)balanceFrame.current=window.requestAnimationFrame(tick);else balanceFrame.current=null;};
     balanceFrame.current=window.requestAnimationFrame(tick);
-  },[balance]);
+  },[]);
 
   const continueToWelcome=useCallback(()=>{
     if(closed.current)return;
