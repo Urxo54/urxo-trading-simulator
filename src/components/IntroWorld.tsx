@@ -6,7 +6,7 @@ type Scene="market"|"history"|"score"|"brand";
 type Candle={open:number;high:number;low:number;close:number};
 export default function IntroWorld({scene}:{scene:Scene}) {
   const ref=useRef<HTMLCanvasElement>(null),sceneRef=useRef(scene);
-  sceneRef.current=scene;
+  useEffect(()=>{sceneRef.current=scene;},[scene]);
   useEffect(()=>{
     const canvas=ref.current,ctx=canvas?.getContext("2d");if(!canvas||!ctx)return;
     let raf=0,w=0,h=0,dpr=1,candles:Candle[]=[];
