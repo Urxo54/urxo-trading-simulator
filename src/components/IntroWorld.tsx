@@ -4,76 +4,133 @@ import { useEffect, useRef } from "react";
 
 type Scene="market"|"history"|"score"|"brand";
 type Candle={open:number;high:number;low:number;close:number};
+
 export default function IntroWorld({scene}:{scene:Scene}) {
-  const ref=useRef<HTMLCanvasElement>(null),sceneRef=useRef(scene);
+  const ref=useRef<HTMLCanvasElement>(null);
+  const sceneRef=useRef(scene);
   useEffect(()=>{sceneRef.current=scene;},[scene]);
+
   useEffect(()=>{
-    const canvas=ref.current,ctx=canvas?.getContext("2d");if(!canvas||!ctx)return;
+    const canvas=ref.current,ctx=canvas?.getContext("2d");
+    if(!canvas||!ctx)return;
     let raf=0,w=0,h=0,dpr=1,candles:Candle[]=[];
-    const camera={z:-620,yaw:-.12,pitch:-.13};
-    const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
-    resize();addEventListener("resize",resize);
-    fetch("/api/historical/eurusd?timeframe=H1").then(r=>r.ok?r.json():null).then(data=>{
-      if(data?.candles)candles=data.candles.slice(-100).map((c:Candle)=>({open:c.open,high:c.high,low:c.low,close:c.close}));
-    }).catch(()=>{});
+    const camera={x:-180,y:35,z:-1480,yaw:-.34,pitch:-.20,roll:-.025};
+    const resize=()=>{
+      dpr=Math.min(window.devicePixelRatio||1,2);
+      w=window.innerWidth;h=window.innerHeight;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      canvas.style.width=w+"px";canvas.style.height=h+"px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    resize();window.addEventListener("resize",resize);
+    const controller=new AbortController();
+    fetch("/api/historical/eurusd?timeframe=H1",{signal:controller.signal})
+      .then(r=>r.ok?r.json():null)
+      .then(data=>{if(Array.isArray(data?.candles))candles=data.candles.slice(-110);})
+      .catch(()=>{});
+
     const project=(x:number,y:number,z:number)=>{
-      const dz=z-camera.z,rx=x*Math.cos(camera.yaw)-dz*Math.sin(camera.yaw),rz=x*Math.sin(camera.yaw)+dz*Math.cos(camera.yaw);
-      const ry=y*Math.cos(camera.pitch)-rz*Math.sin(camera.pitch),depth=1250+rz*Math.cos(camera.pitch)+y*Math.sin(camera.pitch);
-      const scale=1250/Math.max(100,depth);
-      return {x:w*.5+rx*scale,y:h*.51-ry*scale,scale};
+      const dx=x-camera.x,dy=y-camera.y,dz=z-camera.z;
+      const rx=dx*Math.cos(camera.yaw)-dz*Math.sin(camera.yaw);
+      const rz=dx*Math.sin(camera.yaw)+dz*Math.cos(camera.yaw);
+      const ry=dy*Math.cos(camera.pitch)-rz*Math.sin(camera.pitch);
+      const depth=1450+rz*Math.cos(camera.pitch)+dy*Math.sin(camera.pitch);
+      const scale=1450/Math.max(90,depth);
+      const sx=rx*scale,sy=-ry*scale;
+      const cr=Math.cos(camera.roll),sr=Math.sin(camera.roll);
+      return {x:w*.5+sx*cr-sy*sr,y:h*.51+sx*sr+sy*cr,scale};
     };
     const segment=(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number},color:string,width=1)=>{
-      const p=project(a.x,a.y,a.z),q=project(b.x,b.y,b.z);if(p.scale<=0||q.scale<=0)return;
-      ctx.strokeStyle=color;ctx.lineWidth=Math.max(.5,width*(p.scale+q.scale)*.5);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+      const p=project(a.x,a.y,a.z),q=project(b.x,b.y,b.z);
+      if(p.scale<=0||q.scale<=0)return;
+      ctx.strokeStyle=color;ctx.lineWidth=Math.max(.45,width*(p.scale+q.scale)*.5);
+      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
     };
-    const render=()=>{
+    const render=(now:number)=>{
       const active=sceneRef.current;
-      const targets:Record<Scene,{z:number;yaw:number;pitch:number}>={market:{z:-620,yaw:-.12,pitch:-.13},history:{z:650,yaw:.13,pitch:-.04},score:{z:1900,yaw:-.10,pitch:-.08},brand:{z:3150,yaw:0,pitch:0}};
+      const targets:Record<Scene,{x:number;y:number;z:number;yaw:number;pitch:number;roll:number}>={
+        market:{x:0,y:0,z:-620,yaw:-.12,pitch:-.13,roll:0},
+        history:{x:95,y:45,z:650,yaw:.16,pitch:-.08,roll:.018},
+        score:{x:-90,y:-35,z:1900,yaw:-.13,pitch:-.11,roll:-.012},
+        brand:{x:0,y:0,z:3150,yaw:0,pitch:0,roll:0}
+      };
       const target=targets[active];
-      camera.z+=(target.z-camera.z)*.035;camera.yaw+=(target.yaw-camera.yaw)*.035;camera.pitch+=(target.pitch-camera.pitch)*.035;
+      const ease=.026;
+      camera.x+=(target.x-camera.x)*ease;
+      camera.y+=(target.y-camera.y)*ease;
+      camera.z+=(target.z-camera.z)*ease;
+      camera.yaw+=(target.yaw-camera.yaw)*ease;
+      camera.pitch+=(target.pitch-camera.pitch)*ease;
+      camera.roll+=(target.roll-camera.roll)*ease;
+      // Subtle handheld crane drift continues even while the camera is travelling.
+      camera.x+=Math.sin(now*.00042)*.34;
+      camera.y+=Math.sin(now*.00031)*.22;
       ctx.fillStyle="#08090A";ctx.fillRect(0,0,w,h);
-      // Continuous perspective grid beneath the entire sequence.
-      for(let z=-700;z<4100;z+=120){segment({x:-1300,y:-250,z},{x:1300,y:-250,z},"#1F2329",.8);}
-      for(let x=-1300;x<=1300;x+=130){segment({x,y:-250,z:-700},{x,y:-250,z:4100},"#1a2027",.7);}
-      // Scene 1: a dense, spatial candlestick field built from the repository's OHLC series.
-      const data=candles.slice(-88);
+
+      // Perspective floor and long vanishing-point rails make forward travel legible.
+      for(let z=-900;z<4300;z+=105)segment({x:-1650,y:-250,z},{x:1650,y:-250,z},"#242a32",.9);
+      for(let x=-1650;x<=1650;x+=115)segment({x,y:-250,z:-900},{x,y:-250,z:4300},"#1b222a",.8);
+      segment({x:-1650,y:-250,z:-900},{x:0,y:-250,z:4300},"#343d48",1.3);
+      segment({x:1650,y:-250,z:-900},{x:0,y:-250,z:4300},"#343d48",1.3);
+
+      // A spatial field of real EURUSD OHLC candles.
+      const data=candles.slice(-100);
       if(data.length){
-      const lo=Math.min(...data.map(c=>c.low)),hi=Math.max(...data.map(c=>c.high)),range=hi-lo||1;
-      data.forEach((c,i)=>{
-        const x=(i-data.length/2)*23,z=(i-data.length/2)*7;
-        const yy=(v:number)=>-20+(v-lo)/range*420;
-        const high=project(x,yy(c.high),z),low=project(x,yy(c.low),z),open=project(x,yy(c.open),z),close=project(x,yy(c.close),z);
-        const color=c.close>=c.open?"#00C875":"#F04438";
-        ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.2,2.4*open.scale);ctx.beginPath();ctx.moveTo(high.x,high.y);ctx.lineTo(low.x,low.y);ctx.stroke();
-        const bw=Math.max(4,12*open.scale),top=Math.min(open.y,close.y),bh=Math.max(3,Math.abs(close.y-open.y));
-        ctx.fillStyle=color;ctx.fillRect(open.x-bw/2,top,bw,bh);
-      });
+        const lo=Math.min(...data.map(c=>c.low)),hi=Math.max(...data.map(c=>c.high)),range=hi-lo||1;
+        data.forEach((c,i)=>{
+          const x=(i-data.length/2)*25,z=(i-data.length/2)*11;
+          const yy=(v:number)=>-15+(v-lo)/range*470;
+          const high=project(x,yy(c.high),z),low=project(x,yy(c.low),z);
+          const open=project(x,yy(c.open),z),close=project(x,yy(c.close),z);
+          const color=c.close>=c.open?"#00C875":"#F04438";
+          ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.1,2.1*open.scale);
+          ctx.beginPath();ctx.moveTo(high.x,high.y);ctx.lineTo(low.x,low.y);ctx.stroke();
+          const bw=Math.max(2.5,13*open.scale),top=Math.min(open.y,close.y),bh=Math.max(2,Math.abs(close.y-open.y));
+          ctx.fillStyle=color;ctx.fillRect(open.x-bw/2,top,bw,bh);
+        });
       }
-      // Scene 2: timeline track, ticks and a moving cursor in its own depth plane.
+
+      // Historical replay control plane.
       const tz=1350,ty=80;
-      segment({x:-680,y:ty,z:tz},{x:680,y:ty,z:tz},"#59636E",2);
-      for(let i=0;i<9;i++){const x=-680+i*170;segment({x,y:ty-34,z:tz},{x,y:ty+34,z:tz},"#7A828E",1.3);}
-      const cursorX=Math.sin(performance.now()/850)*530;
-      segment({x:cursorX,y:ty-150,z:tz},{x:cursorX,y:ty+150,z:tz},"#F59E0B",2.4);
-      // Scene 3: a spatial points ledger with TP/SL bars and an equity path.
+      segment({x:-760,y:ty,z:tz},{x:760,y:ty,z:tz},"#7A828E",2);
+      for(let i=0;i<11;i++){const x=-760+i*152;segment({x,y:ty-42,z:tz},{x,y:ty+42,z:tz},"#7A828E",1.4);}
+      const cursorX=Math.sin(now/850)*590;
+      segment({x:cursorX,y:ty-190,z:tz},{x:cursorX,y:ty+190,z:tz},"#F59E0B",3);
+
+      // Performance ledger and equity path.
       const sz=2600;
-      segment({x:-620,y:180,z:sz},{x:620,y:180,z:sz},"#59636E",1.5);
-      for(let i=0;i<18;i++){const x=-570+i*67,y=80+Math.sin(i*.8)*95;segment({x,y:-220,z:sz},{x,y,z:sz},"#26313A",1);segment({x,y,z:sz},{x:x+35,y:y+Math.sin((i+1)*.8)*95,z:sz+5},i%4===0?"#F04438":"#00C875",2.2);}
-      // Scene 4: monumental portal around the URXO wordmark.
-      const bz=3850,bw=780,bh=440;
-      segment({x:-bw/2,y:-bh/2,z:bz},{x:bw/2,y:-bh/2,z:bz},"#59636E",2);
-      segment({x:bw/2,y:-bh/2,z:bz},{x:bw/2,y:bh/2,z:bz},"#59636E",2);
-      segment({x:bw/2,y:bh/2,z:bz},{x:-bw/2,y:bh/2,z:bz},"#59636E",2);
-      segment({x:-bw/2,y:bh/2,z:bz},{x:-bw/2,y:-bh/2,z:bz},"#59636E",2);
-      for(let i=0;i<18;i++)segment({x:-620+i*73,y:-bh/2,z:bz-55},{x:-620+i*73,y:bh/2,z:bz-55},"#26313A",.7);
-      // Camera parallax streaks reinforce forward movement without glow effects.
-      ctx.globalAlpha=.12;ctx.strokeStyle="#7A828E";ctx.lineWidth=1;
-      for(let i=0;i<22;i++){const x=(i*113+performance.now()*.018)%w;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+(x-w/2)*.025,h);ctx.stroke();}
+      segment({x:-700,y:180,z:sz},{x:700,y:180,z:sz},"#59636E",1.8);
+      for(let i=0;i<20;i++){
+        const x=-640+i*67,y=80+Math.sin(i*.8)*105;
+        segment({x,y:-250,z:sz},{x,y,z:sz},"#26313A",1.1);
+        segment({x,y,z:sz},{x:x+34,y:y+Math.sin((i+1)*.8)*105,z:sz+8},i%4===0?"#F04438":"#00C875",2.5);
+      }
+
+      // Final monolithic frame.
+      const bz=3850,bw=900,bh=510;
+      segment({x:-bw/2,y:-bh/2,z:bz},{x:bw/2,y:-bh/2,z:bz},"#7A828E",2.2);
+      segment({x:bw/2,y:-bh/2,z:bz},{x:bw/2,y:bh/2,z:bz},"#7A828E",2.2);
+      segment({x:bw/2,y:bh/2,z:bz},{x:-bw/2,y:bh/2,z:bz},"#7A828E",2.2);
+      segment({x:-bw/2,y:bh/2,z:bz},{x:-bw/2,y:-bh/2,z:bz},"#7A828E",2.2);
+      for(let i=0;i<20;i++)segment({x:-700+i*73,y:-bh/2,z:bz-65},{x:-700+i*73,y:bh/2,z:bz-65},"#26313A",.8);
+
+      // Motion streaks intensify with camera travel and recede at the final mark.
+      const travel=Math.abs(target.z-camera.z);
+      ctx.globalAlpha=Math.min(.24,.06+travel/9000);
+      ctx.strokeStyle="#AAB3BE";ctx.lineWidth=1;
+      for(let i=0;i<28;i++){
+        const x=(i*137+now*(.035+travel*.000008))%w;
+        ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+(x-w/2)*.07,h);ctx.stroke();
+      }
       ctx.globalAlpha=1;
-      raf=requestAnimationFrame(render);
+      raf=window.requestAnimationFrame(render);
     };
-    raf=requestAnimationFrame(render);
-    return()=>{cancelAnimationFrame(raf);removeEventListener("resize",resize);};
+    raf=window.requestAnimationFrame(render);
+    return()=>{
+      controller.abort();window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize",resize);
+    };
   },[]);
+
   return <canvas ref={ref} className="intro-world-canvas" aria-hidden="true"/>;
 }
