@@ -64,7 +64,7 @@
   background:var(--terminal-panel)!important;box-shadow:none!important;
 }
 .urxo-market-card:hover,.urxo-side-card:hover,.urxo-bottom-card:hover,.urxo-workspace-page .urxo-stat-card:hover {
-  transform:none!important;border-color:#303844!important;
+  transform:none!important;border-color:#2E3642!important;
 }
 .urxo-chart-placeholder { border:1px solid var(--terminal-border)!important;border-radius:3px!important;background:#0B0D10!important; }
 .urxo-chart-placeholder svg { background-image:linear-gradient(to bottom,transparent 59px,#1E232B 60px),linear-gradient(to right,transparent 119px,#1E232B 120px); }
@@ -77,17 +77,17 @@
 .urxo-negative,.negative { color:var(--terminal-red)!important; }
 .urxo-instrument-icon,.urxo-bottom-icon,.urxo-data-total-icon {
   border:1px solid var(--terminal-border)!important;border-radius:3px!important;
-  background:#171D25!important;color:#B5BFCC!important;
+  background:#12151A!important;color:#8A94A6!important;
 }
 .urxo-data-row,.urxo-metric-strip>div { border-color:var(--terminal-border)!important; }
-.urxo-data-symbol { border-radius:3px!important;background:#171D25!important;color:var(--terminal-text)!important; }
+.urxo-data-symbol { border-radius:3px!important;background:#12151A!important;color:var(--terminal-text)!important; }
 .urxo-status.status-ready { color:var(--terminal-green)!important; }
-.urxo-status.status-partial { color:#D6A85C!important; }
+.urxo-status.status-partial { color:#8A94A6!important; }
 .urxo-status.status-invalid,.urxo-status.status-error { color:var(--terminal-red)!important; }
-.urxo-data-progress,.urxo-import-progress { background:#252B34!important;border-radius:2px!important; }
+.urxo-data-progress,.urxo-import-progress { background:#1E232B!important;border-radius:2px!important; }
 .urxo-data-progress span,.urxo-import-progress span { background:var(--terminal-green)!important; }
 .urxo-side-footer { border-color:var(--terminal-border)!important;color:var(--terminal-muted)!important; }
-.urxo-terminal-footer,.urxo-workspace-footer { border-color:var(--terminal-border)!important;color:#667181!important; }
+.urxo-terminal-footer,.urxo-workspace-footer { border-color:var(--terminal-border)!important;color:#8A94A6!important; }
 
 /* Historical simulator workspace */
 .urxo-shell { min-height:100vh;background:#0B0D10!important; }
@@ -357,3 +357,12 @@ button:hover,a:hover { transform:none!important;box-shadow:none!important; }
 .urxo-landing :is(.landing-terminal,.workflow-card,.analytics-main,.analytics-side,.feature-timeline,.landing-risk) { border-radius:6px!important; }
 .urxo-terminal :is(button,input,select,textarea),.urxo-shell :is(button,input,select,textarea),.urxo-workspace :is(button,input,select,textarea),.urxo-landing :is(button,input,select,textarea) { border-radius:4px!important; }
 .urxo-terminal .urxo-live-dot,.urxo-terminal .urxo-market-status i,.urxo-workspace .urxo-live-dot,.urxo-workspace .urxo-workspace-wordmark:before { border-radius:50%!important; }
+
+.urxo-shell .training-tools-panel {
+  background:#12151A!important;background-image:none!important;
+  border:1px solid #1E232B!important;border-radius:6px!important;box-shadow:none!important;
+}
+.urxo-shell .training-review,.urxo-shell .training-sidebar .urxo-panel {
+  background:#12151A!important;background-image:none!important;
+  border:1px solid #1E232B!important;border-radius:6px!important;box-shadow:none!important;
+}
