@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import IntroWorld from "./IntroWorld";
 
 type Scene = "market" | "history" | "score" | "brand";
 const bars = [38,52,45,68,57,76,61,83,70,91,73,102,88,112,96,124,104,132,115,142,126,150,132,161];
