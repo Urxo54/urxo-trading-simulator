@@ -366,3 +366,15 @@ button:hover,a:hover { transform:none!important;box-shadow:none!important; }
   background:#12151A!important;background-image:none!important;
   border:1px solid #1E232B!important;border-radius:6px!important;box-shadow:none!important;
 }
+
+.urxo-panel-soft { background:#12151A!important;border:1px solid #1E232B!important; }
+.urxo-terminal [class*="border-white"],.urxo-shell [class*="border-white"],.urxo-workspace [class*="border-white"] { border-color:#1E232B!important; }
+.urxo-terminal [class*="border-white"]:hover,.urxo-shell [class*="border-white"]:hover,.urxo-workspace [class*="border-white"]:hover { border-color:#2E3642!important; }
+.urxo-terminal :where(.text-zinc-400,.text-zinc-500,.text-zinc-600,.text-zinc-700),
+.urxo-shell :where(.text-zinc-400,.text-zinc-500,.text-zinc-600,.text-zinc-700),
+.urxo-workspace :where(.text-zinc-400,.text-zinc-500,.text-zinc-600,.text-zinc-700) { color:#8A94A6!important; }
+.urxo-terminal :where(.text-zinc-100,.text-zinc-200,.text-zinc-300,.text-white),
+.urxo-shell :where(.text-zinc-100,.text-zinc-200,.text-zinc-300,.text-white),
+.urxo-workspace :where(.text-zinc-100,.text-zinc-200,.text-zinc-300,.text-white) { color:#F0F2F5!important; }
+.urxo-terminal .text-green-400,.urxo-shell .text-green-400,.urxo-workspace .text-green-400 { color:#00C076!important; }
+.urxo-terminal .text-red-400,.urxo-shell .text-red-400,.urxo-workspace .text-red-400 { color:#F6465D!important; }
