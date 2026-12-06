@@ -1,31 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Moon, Sun, Monitor, Check, Download, LoaderCircle, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { Monitor, Download, LoaderCircle, ExternalLink } from "lucide-react";
 import UrxoPageShell from "@/components/urxo-page-shell";
 import { applyTheme } from "@/components/theme-provider";
 
-type Theme = "dark" | "light";
-
 export default function SettingsPage() {
-  const [theme, setTheme] = useState<Theme>("dark");
   const [importKey, setImportKey] = useState("");
   const [importState, setImportState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [importMessage, setImportMessage] = useState("");
   const [workflowUrl, setWorkflowUrl] = useState("");
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const current = document.documentElement.dataset.theme;
-      setTheme(current === "light" ? "light" : "dark");
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  function choose(value: Theme) {
-    applyTheme(value);
-    setTheme(value);
-  }
 
   async function startHistoricalImport() {
     if (!importKey.trim() || importState === "loading") return;
@@ -59,22 +43,18 @@ export default function SettingsPage() {
 
       <section className="urxo-panel urxo-settings-panel max-w-4xl p-6 md:p-8">
         <div className="flex items-start gap-3">
-          <div className="urxo-settings-icon rounded-xl bg-[#d2ff24]/10 p-3 text-[#d2ff24]"><Monitor size={20} /></div>
-          <div><h3 className="font-semibold">Тема оформления</h3><p className="mt-1 text-sm text-zinc-500">Выбери комфортный режим интерфейса.</p></div>
+          <div className="urxo-settings-icon rounded p-3"><Monitor size={20} /></div>
+          <div>
+            <h3 className="font-semibold">Единая тема терминала</h3>
+            <p className="mt-1 text-sm text-zinc-500">Тёмная графитовая палитра URXO применяется ко всем разделам интерфейса.</p>
+          </div>
         </div>
-        <div className="mt-7 grid gap-4 sm:grid-cols-2">
-          <button type="button" aria-pressed={theme === "dark"} onClick={() => choose("dark")} className={`urxo-theme-option rounded-2xl border p-5 text-left transition ${theme === "dark" ? "is-selected" : ""}`}>
-            <div className="mb-5 flex items-center justify-between"><Moon size={21} className="text-[#d2ff24]" />{theme === "dark" && <Check size={18} className="text-[#d2ff24]" />}</div>
-            <b className="text-sm">Тёмная</b><p className="mt-1 text-xs text-zinc-500">Графитовая рабочая среда</p>
-            <div className="urxo-theme-preview is-dark mt-5 flex h-20 overflow-hidden rounded-xl border p-2"><div className="preview-sidebar w-1/4 rounded-lg" /><div className="preview-content ml-2 flex-1 rounded-lg" /></div>
-          </button>
-          <button type="button" aria-pressed={theme === "light"} onClick={() => choose("light")} className={`urxo-theme-option rounded-2xl border p-5 text-left transition ${theme === "light" ? "is-selected" : ""}`}>
-            <div className="mb-5 flex items-center justify-between"><Sun size={21} className="text-[#d2ff24]" />{theme === "light" && <Check size={18} className="text-[#d2ff24]" />}</div>
-            <b className="text-sm">Светлая</b><p className="mt-1 text-xs text-zinc-500">Чистая светлая рабочая среда</p>
-            <div className="urxo-theme-preview is-light mt-5 flex h-20 overflow-hidden rounded-xl border p-2"><div className="preview-sidebar w-1/4 rounded-lg" /><div className="preview-content ml-2 flex-1 rounded-lg" /></div>
-          </button>
+        <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+          <span className="h-8 w-8 border border-[#1E232B] bg-[#0B0D10]" />
+          <span className="h-8 w-8 border border-[#1E232B] bg-[#12151A]" />
+          <span className="h-8 w-8 border border-[#1E232B] bg-[#F0F2F5]" />
+          <span className="text-xs text-zinc-500">Canvas · Panel · Text</span>
         </div>
-        <p className="mt-5 text-xs text-zinc-500">Тема хранится локально в браузере. Настройка не влияет на торговые данные и результаты.</p>
       </section>
 
       <section className="urxo-panel urxo-settings-panel max-w-4xl p-6 md:p-8">
@@ -116,7 +96,7 @@ export default function SettingsPage() {
               Открыть статус загрузки на GitHub <ExternalLink size={14} />
             </a>
           )}
-          <p className="mt-4 text-xs leading-5 text-zinc-500">Загрузка выполняется в GitHub Actions. Не закрывай страницу не обязательно — после запуска задача продолжится на сервере GitHub.</p>
+          <p className="mt-4 text-xs leading-5 text-zinc-500">Загрузка выполняется в GitHub Actions. После запуска задача продолжится на серверах GitHub, даже если закрыть страницу.</p>
         </div>
       </section>
     </UrxoPageShell>
