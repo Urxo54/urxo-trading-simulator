@@ -1,8 +1,6 @@
 
 import type { Metadata } from "next";
-import ThemeProvider from "@/components/theme-provider";
 import IntroSequence from "@/components/IntroSequence";
-import RouteTransition from "@/components/route-transition";
 import "./globals.css";
 import "./terminal-redesign.css";
 import "./intro-sequence.css";
@@ -20,7 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body><ThemeProvider><div id="urxo-app-content"><RouteTransition>{children}</RouteTransition></div><IntroSequence /></ThemeProvider></body>
+      <body><div id="urxo-app-content">{children}</div><IntroSequence /></body>
     </html>
   );
 }
