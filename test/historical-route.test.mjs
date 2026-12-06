@@ -180,7 +180,7 @@ test("extends the annual archive through 2025 when both extension years exist", 
     const csv = [
       "timestamp,open,high,low,close",
       `${timestamp},1.1000,1.1200,1.0900,1.1100`,
-    ].join("\\n");
+    ].join("\n");
     await writeFile(path.join(dataDirectory, name), csv, "utf8");
   }
 
