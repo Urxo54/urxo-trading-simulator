@@ -18,7 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body><div id="urxo-app-content">{children}</div><IntroSequence /></body>
+      <body>{children}<IntroSequence /></body>
     </html>
   );
 }
