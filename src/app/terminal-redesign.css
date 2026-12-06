@@ -25,11 +25,11 @@
   box-shadow:none!important;
 }
 .urxo-mark,.urxo-workspace-brand {
-  width:40px;height:40px;border:1px solid #3a424e!important;
+  width:40px;height:40px;border:1px solid #1E232B!important;
   background:#12151A!important;color:var(--terminal-text)!important;
   box-shadow:none!important;
 }
-.urxo-rail-link,.urxo-workspace-navlink { color:#778293!important; }
+.urxo-rail-link,.urxo-workspace-navlink { color:#8A94A6!important; }
 .urxo-rail-link:hover,.urxo-workspace-navlink:hover { background:#171C23!important;color:var(--terminal-text)!important; }
 .urxo-rail-link.is-active,.urxo-workspace-navlink.is-active {
   background:#1A222B!important;color:var(--terminal-text)!important;
@@ -57,7 +57,7 @@
   font-weight:650!important;
 }
 .urxo-primary-button:hover,.urxo-accent:hover,.urxo-upload-button:hover:not(:disabled) {
-  background:#fff!important;color:#0B0D10!important;transform:translateY(-1px);
+  background:#F0F2F5!important;color:#0B0D10!important;transform:translateY(-1px);
 }
 .urxo-market-card,.urxo-side-card,.urxo-bottom-card,.urxo-panel,.urxo-workspace-page .urxo-panel,.urxo-workspace-page .urxo-stat-card {
   border:1px solid var(--terminal-border)!important;border-radius:3px!important;
@@ -68,7 +68,7 @@
 }
 .urxo-chart-placeholder { border:1px solid var(--terminal-border)!important;border-radius:3px!important;background:#0B0D10!important; }
 .urxo-chart-placeholder svg { background-image:linear-gradient(to bottom,transparent 59px,#1E232B 60px),linear-gradient(to right,transparent 119px,#1E232B 120px); }
-.urxo-chart-placeholder svg path[stroke="#c6ff32"] { stroke:var(--terminal-green)!important; }
+.urxo-chart-placeholder svg path[stroke="#00C076"] { stroke:var(--terminal-green)!important; }
 .urxo-chart-placeholder #urxoArea stop:first-child { stop-color:var(--terminal-green)!important;stop-opacity:.12!important; }
 .urxo-chart-summary strong,.urxo-metric-strip b,.urxo-data-total strong,.urxo-bottom-card b {
   color:var(--terminal-text)!important;font-family:"JetBrains Mono",monospace!important;font-variant-numeric:tabular-nums;
@@ -93,7 +93,7 @@
 .urxo-shell { min-height:100vh;background:#0B0D10!important; }
 .urxo-shell .urxo-topbar { position:sticky;top:0;z-index:40; }
 .urxo-shell .urxo-topbar a { border-radius:3px!important;border-color:var(--terminal-border)!important;color:var(--terminal-muted)!important; }
-.urxo-shell .urxo-topbar a:hover,.urxo-shell .urxo-topbar button:hover { background:#171D25!important;color:var(--terminal-text)!important; }
+.urxo-shell .urxo-topbar a:hover,.urxo-shell .urxo-topbar button:hover { background:#12151A!important;color:var(--terminal-text)!important; }
 .urxo-shell .urxo-topbar h1 { font-family:Geist,Arial,sans-serif!important;letter-spacing:.08em!important; }
 .urxo-shell .urxo-topbar p { color:var(--terminal-muted)!important;font-family:"JetBrains Mono",monospace!important; }
 .urxo-shell .training-layout {
@@ -127,9 +127,9 @@
 .urxo-shell .training-tools-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important; }
 .urxo-shell .training-tools-grid>button {
   min-height:38px;border:1px solid var(--terminal-border)!important;border-radius:3px!important;
-  background:#171B22!important;color:#AEB8C5!important;font:9px "JetBrains Mono",monospace!important;
+  background:#12151A!important;color:#8A94A6!important;font:9px "JetBrains Mono",monospace!important;
 }
-.urxo-shell .training-tools-grid>button:hover { border-color:#46515F!important;background:#202731!important;color:var(--terminal-text)!important; }
+.urxo-shell .training-tools-grid>button:hover { border-color:#2E3642!important;background:#12151A!important;color:var(--terminal-text)!important; }
 .urxo-shell .training-tools-grid>button.border-white { background:#F0F2F5!important;color:#0B0D10!important;border-color:#F0F2F5!important; }
 .urxo-shell .training-tools-grid>button:nth-of-type(6) { background:rgba(0,192,118,.10)!important;border-color:rgba(0,192,118,.38)!important;color:var(--terminal-green)!important; }
 .urxo-shell .training-tools-grid>button:nth-of-type(7) { background:rgba(246,70,93,.10)!important;border-color:rgba(246,70,93,.38)!important;color:var(--terminal-red)!important; }
@@ -139,7 +139,7 @@
 .urxo-shell .training-playback p,.urxo-shell .training-playback label,.urxo-shell .training-review p { color:var(--terminal-muted)!important; }
 .urxo-shell .training-playback button,.urxo-shell .training-review button,.urxo-shell .training-review a {
   border-radius:3px!important;border-color:var(--terminal-border)!important;
-  background:#171B22!important;color:#C4CCD6!important;
+  background:#12151A!important;color:#8A94A6!important;
   font:9px "JetBrains Mono",monospace!important;
 }
 .urxo-shell .training-playback button.urxo-accent,.urxo-shell .training-review a.urxo-accent {
@@ -151,7 +151,7 @@
   font:10px "JetBrains Mono",monospace!important;
 }
 .urxo-shell .training-playback [class*="rounded-full"] { border-radius:2px!important; }
-.urxo-shell .training-playback [class*="bg-white/10"] { background:#252B34!important; }
+.urxo-shell .training-playback [class*="bg-white/10"] { background:#1E232B!important; }
 .urxo-shell .training-playback [class*="bg-white/65"] { background:var(--terminal-green)!important; }
 .urxo-shell .training-metrics { grid-column:1/-1;grid-row:3;gap:8px!important; }
 .urxo-shell .training-metrics>div {
@@ -163,7 +163,7 @@
 .urxo-shell .training-chart-panel .border-b,.urxo-shell .training-chart-panel .border-t { border-color:var(--terminal-border)!important; }
 .urxo-shell .training-chart-panel .text-zinc-500,.urxo-shell .training-chart-panel .text-zinc-600 { color:var(--terminal-muted)!important; }
 .urxo-shell .training-chart-panel .text-white { color:var(--terminal-text)!important; }
-.urxo-shell .training-chart-panel .text-zinc-300 { color:#C4CCD6!important; }
+.urxo-shell .training-chart-panel .text-zinc-300 { color:#8A94A6!important; }
 .urxo-shell [role="dialog"],.urxo-shell .fixed>div {
   border-radius:3px!important;border-color:var(--terminal-border)!important;background:var(--terminal-panel)!important;box-shadow:0 20px 70px #0009!important;
 }
