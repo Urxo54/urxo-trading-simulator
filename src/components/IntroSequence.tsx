@@ -14,6 +14,7 @@ export default function IntroSequence() {
   const closed = useRef(false);
   const timers = useRef<number[]>([]);
   const exitTimer = useRef<number | null>(null);
+  const previousBodyOverflow = useRef<string | null>(null);
 
   const enter = useCallback(() => {
     if (closed.current) return;
@@ -21,6 +22,10 @@ export default function IntroSequence() {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current = [];
     setClosing(true);
+    if (previousBodyOverflow.current !== null) {
+      document.body.style.overflow = previousBodyOverflow.current;
+      previousBodyOverflow.current = null;
+    }
     exitTimer.current = window.setTimeout(() => {
       router.push("/dashboard");
     }, 520);
@@ -28,6 +33,8 @@ export default function IntroSequence() {
 
   useEffect(() => {
     // Every mount starts at scene 1. Cleanup makes the sequence StrictMode-safe.
+    previousBodyOverflow.current = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     timers.current = [
       window.setTimeout(() => setTransitioning(true), 1850),
       window.setTimeout(() => { setPhase("execution"); setTransitioning(false); }, 2200),
@@ -47,6 +54,10 @@ export default function IntroSequence() {
       timers.current.forEach((timer) => window.clearTimeout(timer));
       timers.current = [];
       if (exitTimer.current !== null) window.clearTimeout(exitTimer.current);
+      if (previousBodyOverflow.current !== null) {
+        document.body.style.overflow = previousBodyOverflow.current;
+        previousBodyOverflow.current = null;
+      }
       window.removeEventListener("keydown", keydown);
     };
   }, [enter]);
