@@ -4,6 +4,7 @@ import ThemeProvider from "@/components/theme-provider";
 import WelcomeOnboarding from "@/components/welcome-onboarding";
 import RouteTransition from "@/components/route-transition";
 import "./globals.css";
+import "./terminal-redesign.css";
 
 export const metadata: Metadata = {
   title: "URXO — Trading Simulator",
