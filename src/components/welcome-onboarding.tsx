@@ -28,14 +28,14 @@ export default function WelcomeOnboarding() {
       window.setTimeout(() => setPhase("brand"), 6500),
     ];
     const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" || (event.key === "Enter" && phase === "brand")) {
+      if (event.key === "Escape" || event.key === "Enter") {
         event.preventDefault();
         enter();
       }
     };
     window.addEventListener("keydown", keydown);
     return () => { timers.forEach(window.clearTimeout); window.removeEventListener("keydown", keydown); };
-  }, [enter, phase]);
+  }, [enter]);
 
   return (
     <main className={`urxo-intro-scene phase-${phase}${closing ? " is-closing" : ""}`} aria-label="URXO intro">
