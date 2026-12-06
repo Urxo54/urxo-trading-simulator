@@ -122,7 +122,7 @@ test("returns 422 when the historical CSV has no valid candles", async (t) => {
   const response = await GET(request("H1"), params());
   assert.equal(response.status, 422);
   assert.deepEqual(await response.json(), {
-    error: "The historical file contains no valid candles.",
+    error: "The historical files contain no valid candles.",
   });
 });
 
@@ -140,7 +140,7 @@ test("loads all six annual archive files from 2018 through 2023", async (t) => {
     const csv = [
       "timestamp,open,high,low,close",
       `${timestamp},1.1000,1.1200,1.0900,1.1100`,
-    ].join("\\n");
+    ].join("\n");
     await writeFile(path.join(dataDirectory, name), csv, "utf8");
   }
 
