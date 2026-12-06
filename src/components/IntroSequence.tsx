@@ -20,9 +20,10 @@ export default function IntroSequence() {
   const continueToWelcome = useCallback(() => {
     if (closed.current) return;
     closed.current = true;
-    timers.current.forEach(window.clearTimeout);
+    timers.current.forEach((timer) => window.clearTimeout(timer));
     setClosing(true);
     closeTimer.current = window.setTimeout(() => {
+      document.body.style.overflow = "";
       setVisible(false);
       router.push("/");
     }, 480);
