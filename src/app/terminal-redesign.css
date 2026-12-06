@@ -340,3 +340,7 @@ button:hover,a:hover { transform:none!important;box-shadow:none!important; }
 .urxo-landing button:not(.landing-primary):not(.landing-nav-cta):hover {
   background:#12151A!important;border-color:#2E3642!important;color:#F0F2F5!important;
 }
+
+.urxo-workspace-page .tabular-nums,.urxo-terminal .tabular-nums,.urxo-shell .tabular-nums,.urxo-landing .tabular-nums {
+  font-family:"JetBrains Mono",ui-monospace,monospace!important;font-variant-numeric:tabular-nums!important;
+}
