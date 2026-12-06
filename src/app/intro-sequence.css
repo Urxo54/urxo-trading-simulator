@@ -35,3 +35,59 @@
 .intro-brand button{display:flex;align-items:center;gap:20px;min-height:54px;padding:0 24px;border:1px solid var(--itext);border-radius:2px;background:var(--itext);color:var(--ibg);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.08em;cursor:pointer;transition:transform .15s,background .15s,color .15s}.intro-brand button:hover{background:transparent;color:var(--itext)}.intro-brand button:active{transform:scale(.97)}.intro-brand>small{margin-top:17px;color:#555d67;font:9px 'JetBrains Mono',monospace;letter-spacing:.1em}
 @media(max-width:700px){.intro-topline,.intro-footer{left:16px;right:16px}.intro-footer span:nth-child(2){display:none}.intro-scene{width:90vw}.intro-candles{height:190px;gap:5px}.intro-score-layout{grid-template-columns:1fr;gap:18px}.intro-score-copy h1{font-size:34px}.intro-score-copy p{display:none}.intro-balance{padding:18px;font-size:38px}.intro-trade{padding:10px 12px}.intro-brand-mark{font-size:22vw}}
 @media(prefers-reduced-motion:reduce){.intro-camera,.intro-scene,.intro-candles i,.intro-pointer,.intro-points{animation:none!important}}
+
+
+/* Cinematic camera pass: every chapter is a moving shot, not a static slide. */
+.intro-camera{
+  will-change:transform,filter;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  animation-duration:3s;
+  animation-timing-function:cubic-bezier(.65,0,.25,1);
+}
+.urxo-intro--market .intro-camera{animation-name:camera-market-flight}
+.urxo-intro--history .intro-camera{animation-name:camera-history-dive}
+.urxo-intro--score .intro-camera{animation-name:camera-score-orbit;animation-duration:3.6s}
+.urxo-intro--brand .intro-camera{animation-name:camera-brand-reveal;animation-duration:2.8s}
+.intro-grid{
+  transform-origin:50% 50%;
+  animation:intro-world-drift 12s linear infinite;
+  will-change:transform,background-position;
+}
+.urxo-intro--market .intro-grid{animation-duration:3s}
+.urxo-intro--history .intro-grid{animation-duration:3s;transform:perspective(700px) rotateX(48deg) scale(1.7);transform-origin:50% 80%}
+.urxo-intro--score .intro-grid{animation-duration:3.6s}
+.urxo-intro--brand .intro-grid{animation-duration:2.8s}
+.intro-scene{transform-style:preserve-3d;backface-visibility:hidden}
+@keyframes camera-market-flight{
+  0%{opacity:0;transform:perspective(1100px) translate3d(-9vw,8vh,-720px) rotateX(18deg) rotateY(-24deg) scale(1.72);filter:blur(8px)}
+  24%{opacity:1;transform:perspective(1100px) translate3d(5vw,-2vh,80px) rotateX(-5deg) rotateY(9deg) scale(1.12);filter:blur(0)}
+  62%{transform:perspective(1100px) translate3d(-3vw,1vh,160px) rotateX(2deg) rotateY(-7deg) scale(1.2);filter:blur(.3px)}
+  100%{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);filter:blur(0)}
+}
+@keyframes camera-history-dive{
+  0%{opacity:0;transform:perspective(1000px) translate3d(15vw,-13vh,-850px) rotateX(38deg) rotateY(32deg) scale(1.85);filter:blur(10px)}
+  28%{opacity:1;transform:perspective(1000px) translate3d(-4vw,4vh,120px) rotateX(-9deg) rotateY(-12deg) scale(1.18);filter:blur(0)}
+  68%{transform:perspective(1000px) translate3d(3vw,-2vh,190px) rotateX(4deg) rotateY(7deg) scale(1.23)}
+  100%{opacity:1;transform:perspective(1000px) translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);filter:blur(0)}
+}
+@keyframes camera-score-orbit{
+  0%{opacity:0;transform:perspective(1100px) translate3d(-14vw,10vh,-900px) rotateX(-24deg) rotateY(-35deg) scale(1.9);filter:blur(10px)}
+  25%{opacity:1;transform:perspective(1100px) translate3d(7vw,-3vh,140px) rotateX(8deg) rotateY(16deg) scale(1.2);filter:blur(0)}
+  62%{transform:perspective(1100px) translate3d(-5vw,1vh,220px) rotateX(-3deg) rotateY(-12deg) scale(1.26)}
+  100%{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);filter:blur(0)}
+}
+@keyframes camera-brand-reveal{
+  0%{opacity:0;transform:perspective(1100px) translate3d(0,0,520px) rotateX(-13deg) rotateY(12deg) scale(.48);filter:blur(14px)}
+  34%{opacity:1;transform:perspective(1100px) translate3d(0,0,-100px) rotateX(5deg) rotateY(-5deg) scale(1.18);filter:blur(0)}
+  72%{transform:perspective(1100px) translate3d(0,0,35px) rotateX(-1deg) rotateY(1deg) scale(.96)}
+  100%{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);filter:blur(0)}
+}
+@keyframes intro-world-drift{
+  0%{background-position:0 0,0 0;transform:scale(1.18) translate3d(1.5%,1%,0)}
+  50%{background-position:28px 42px,-28px -42px;transform:scale(1.04) translate3d(-1%,0,0)}
+  100%{background-position:56px 84px,-56px -84px;transform:scale(1.18) translate3d(1.5%,1%,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro-camera,.intro-grid{animation:none!important;transform:none!important;filter:none!important}
+}
