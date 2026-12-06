@@ -7,7 +7,7 @@ import { readPointsAccount } from "@/lib/points-account";
 import UrxoHeaderTools from "@/components/urxo-header-tools";
 
 const navigation = [
-  { label: "Обзор", href: "/", Icon: LayoutDashboard },
+  { label: "Обзор", href: "/dashboard", Icon: LayoutDashboard },
   { label: "Тренировка", href: "/training", Icon: CandlestickChart },
   { label: "Статистика", href: "/statistics", Icon: BarChart3 },
   { label: "История", href: "/history", Icon: Clock3 },
@@ -33,7 +33,7 @@ export default function UrxoPageShell({ active, title, eyebrow = "Рабочее
   return (
     <main className="urxo-workspace">
       <aside className="urxo-workspace-rail">
-        <Link href="/" className="urxo-workspace-brand" aria-label="URXO — обзор"><CandlestickChart size={21}/></Link>
+        <Link href="/dashboard" className="urxo-workspace-brand" aria-label="URXO — обзор"><CandlestickChart size={21}/></Link>
         <nav className="urxo-workspace-nav" aria-label="Основная навигация">
           {navigation.map(({label,href,Icon}) => <Link key={href} href={href} title={label} aria-label={label} aria-current={active===href?"page":undefined} className={active===href?"urxo-workspace-navlink is-active":"urxo-workspace-navlink"}><Icon size={19}/></Link>)}
         </nav>
