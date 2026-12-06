@@ -466,15 +466,15 @@ export default function TrainingPage() {
             const { mark, a, b, active, ghost } = item;
             context.save();
             context.lineWidth = active ? 2.5 : 1.5;
-            context.strokeStyle = active ? "#ffffff" : mark.type === "rectangle" ? "#8A94A6" : mark.type === "long" ? "#00C076" : mark.type === "short" ? "#F6465D" : "#8A94A6";
+            context.strokeStyle = active ? "#F0F2F5" : mark.type === "rectangle" ? "#8A94A6" : mark.type === "long" ? "#00C076" : mark.type === "short" ? "#F6465D" : "#8A94A6";
             if (ghost) context.setLineDash([5, 4]);
             if (mark.type === "text") {
-              context.font = "13px JetBrains Mono, monospace"; context.lineWidth = 3; context.strokeStyle = #0B0D10; context.strokeText(mark.text ?? "", a.x + 7, a.y - 7);
-              context.fillStyle = #F0F2F5; context.fillText(mark.text ?? "", a.x + 7, a.y - 7);
+              context.font = "13px JetBrains Mono, monospace"; context.lineWidth = 3; context.strokeStyle = "#0B0D10"; context.strokeText(mark.text ?? "", a.x + 7, a.y - 7);
+              context.fillStyle = "#F0F2F5"; context.fillText(mark.text ?? "", a.x + 7, a.y - 7);
             } else if (b) {
               context.beginPath();
               if (mark.type === "line") { context.moveTo(a.x, a.y); context.lineTo(b.x, b.y); context.stroke(); }
-              else if (mark.type === "rectangle") { const left = Math.min(a.x, b.x), top = Math.min(a.y, b.y), width = Math.abs(b.x - a.x), height = Math.abs(b.y - a.y); context.fillStyle = "rgba(96,165,250,0.12)"; context.fillRect(left, top, width, height); context.strokeRect(left, top, width, height); }
+              else if (mark.type === "rectangle") { const left = Math.min(a.x, b.x), top = Math.min(a.y, b.y), width = Math.abs(b.x - a.x), height = Math.abs(b.y - a.y); context.fillStyle = "rgba(138,148,166,0.12)"; context.fillRect(left, top, width, height); context.strokeRect(left, top, width, height); }
               else if (mark.type === "long" || mark.type === "short") {
                 const isLong = mark.type === "long";
                 const targetPrice = mark.tpPrice;
@@ -489,7 +489,7 @@ export default function TrainingPage() {
                   context.strokeStyle = (isLong ? "#00C076" : "#F6465D");
                   context.beginPath(); context.moveTo(left, a.y); context.lineTo(right, a.y); context.stroke();
                   context.beginPath(); context.setLineDash([5, 4]); context.moveTo(left, targetY); context.lineTo(right, targetY); context.moveTo(left, stopY); context.lineTo(right, stopY); context.stroke(); context.setLineDash([]);
-                  context.font = "11px JetBrains Mono, monospace"; context.fillStyle = #F0F2F5; context.fillText("orderType" in mark && mark.orderType === "pending" ? (isLong ? "PENDING BUY" : "PENDING SELL") : "orderType" in mark && mark.orderType === "market" ? (isLong ? "LONG · OPEN" : "SHORT · OPEN") : (isLong ? "LONG" : "SHORT"), left + 5, profitTop + 13);
+                  context.font = "11px JetBrains Mono, monospace"; context.fillStyle = "#F0F2F5"; context.fillText("orderType" in mark && mark.orderType === "pending" ? (isLong ? "PENDING BUY" : "PENDING SELL") : "orderType" in mark && mark.orderType === "market" ? (isLong ? "LONG · OPEN" : "SHORT · OPEN") : (isLong ? "LONG" : "SHORT"), left + 5, profitTop + 13);
                   const pointsFor = (price: number) => Math.max(0, Math.floor(Math.abs(price - mark.a.price) * (10 ** drawingStateRef.current.decimals) / 25));
                   const profitPoints = pointsFor(mark.tpPrice);
                   const riskPoints = Math.max(1, pointsFor(mark.b.price));
@@ -514,8 +514,8 @@ export default function TrainingPage() {
               const drawHandle = (point: { x: number; y: number }) => {
                 context.beginPath();
                 context.arc(point.x < 0 ? mediaSize.width - 28 : point.x, point.y, 5, 0, Math.PI * 2);
-                context.fillStyle = #0B0D10; context.fill();
-                context.lineWidth = 2; context.strokeStyle = #F0F2F5; context.stroke();
+                context.fillStyle = "#0B0D10"; context.fill();
+                context.lineWidth = 2; context.strokeStyle = "#F0F2F5"; context.stroke();
               };
               if (item.handles.a) drawHandle(item.handles.a);
               if (item.handles.b) drawHandle(item.handles.b);
