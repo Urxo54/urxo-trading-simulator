@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 type Phase = "history" | "execution" | "analytics" | "brand";
 const candles = [[30,112,96,124,84],[66,96,105,116,88],[102,105,80,113,72],[138,80,88,98,65],[174,88,62,95,54],[210,62,72,83,49],[246,72,48,80,40],[282,48,57,69,34],[318,57,39,67,28],[354,39,48,60,22],[390,48,29,57,17],[426,29,38,51,12],[462,38,20,49,8],[498,20,29,40,5]] as const;
 
-export default function WelcomeOnboarding() {
+export default function IntroSequence() {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("history");
   const [closing, setClosing] = useState(false);
