@@ -10,6 +10,7 @@ export default function WelcomeOnboarding() {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("history");
   const [closing, setClosing] = useState(false);
+  const [transitioning, setTransitioning] = useState(false);
   const closed = useRef(false);
   const timers = useRef<number[]>([]);
   const exitTimer = useRef<number | null>(null);
@@ -28,9 +29,12 @@ export default function WelcomeOnboarding() {
   useEffect(() => {
     // Every mount starts at scene 1. Cleanup makes the sequence StrictMode-safe.
     timers.current = [
-      window.setTimeout(() => setPhase("execution"), 2200),
-      window.setTimeout(() => setPhase("analytics"), 4500),
-      window.setTimeout(() => setPhase("brand"), 6500),
+      window.setTimeout(() => setTransitioning(true), 1850),
+      window.setTimeout(() => { setPhase("execution"); setTransitioning(false); }, 2200),
+      window.setTimeout(() => setTransitioning(true), 4150),
+      window.setTimeout(() => { setPhase("analytics"); setTransitioning(false); }, 4500),
+      window.setTimeout(() => setTransitioning(true), 6150),
+      window.setTimeout(() => { setPhase("brand"); setTransitioning(false); }, 6500),
     ];
     const keydown = (event: KeyboardEvent) => {
       if (event.key === "Escape" || event.key === "Enter") {
@@ -48,7 +52,7 @@ export default function WelcomeOnboarding() {
   }, [enter]);
 
   return (
-    <main className={`urxo-intro-scene phase-${phase}${closing ? " is-closing" : ""}`} aria-label="URXO intro">
+    <main className={`urxo-intro-scene phase-${phase}${transitioning ? " is-transitioning" : ""}${closing ? " is-closing" : ""}`} aria-label="URXO intro">
       <div className="urxo-intro-grid" /><div className="urxo-intro-vignette" /><div className="urxo-intro-spotlight" />
       <button className="urxo-intro-skip" onClick={enter} type="button">ПРОПУСТИТЬ ИНТРО <kbd>ESC</kbd></button>
       <div className="urxo-intro-camera">
