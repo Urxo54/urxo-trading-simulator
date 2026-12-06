@@ -384,33 +384,17 @@ export default function TrainingPage() {
     const container = chartContainerRef.current;
     if (!container) return;
 
-    const getChartPalette = () => {
-      const light = document.documentElement.dataset.theme === "light";
-      return light
-        ? {
-            background: "#F8FAFC",
-            text: "#667386",
-            grid: "rgba(102,115,134,0.12)",
-            crosshair: "rgba(71,84,103,0.34)",
-            border: "#DCE2EA",
-            up: "#009B63",
-            down: "#D9364F",
-            downWick: "#D9364F",
-            priceLine: "rgba(0,155,99,0.88)",
-          }
-        : {
-            background: "#0B0D10",
-            text: "#8A94A6",
-            grid: "rgba(138,148,166,0.10)",
-            crosshair: "rgba(138,148,166,0.38)",
-            border: "#1E232B",
-            up: "#00C076",
-            down: "#F6465D",
-            downWick: "#F6465D",
-            priceLine: "rgba(0,192,118,0.88)",
-          };
+    const palette = {
+      background: "#0B0D10",
+      text: "#8A94A6",
+      grid: "rgba(138,148,166,0.10)",
+      crosshair: "rgba(138,148,166,0.38)",
+      border: "#1E232B",
+      up: "#00C076",
+      down: "#F6465D",
+      downWick: "#F6465D",
+      priceLine: "rgba(0,192,118,0.88)",
     };
-    const palette = getChartPalette();
     const chart = createChart(container, {
       width: Math.max(container.clientWidth, 320),
       height: Math.max(container.clientHeight, 320),
@@ -470,7 +454,6 @@ export default function TrainingPage() {
       return chart.timeScale().logicalToCoordinate(logical as Logical);
     };
     type RenderMark = { mark: ChartMark; a: { x: number; y: number }; b?: { x: number; y: number }; handles?: { a?: { x: number; y: number }; b?: { x: number; y: number }; tp?: { x: number; y: number } }; active: boolean; ghost: boolean };
-    const isLightChart = () => document.documentElement.dataset.theme === "light";
     let renderedMarks: RenderMark[] = [];
     const drawingRenderer = {
       draw: (target: { useMediaCoordinateSpace: (callback: (scope: { context: CanvasRenderingContext2D; mediaSize: { width: number; height: number } }) => void) => void }) => {
@@ -486,8 +469,8 @@ export default function TrainingPage() {
             context.strokeStyle = active ? "#ffffff" : mark.type === "rectangle" ? "#8A94A6" : mark.type === "long" ? "#00C076" : mark.type === "short" ? "#F6465D" : "#8A94A6";
             if (ghost) context.setLineDash([5, 4]);
             if (mark.type === "text") {
-              context.font = "13px Arial"; context.lineWidth = 3; context.strokeStyle = isLightChart() ? "#ffffff" : "#0B0D10"; context.strokeText(mark.text ?? "", a.x + 7, a.y - 7);
-              context.fillStyle = isLightChart() ? "#18202d" : "#ffffff"; context.fillText(mark.text ?? "", a.x + 7, a.y - 7);
+              context.font = "13px JetBrains Mono, monospace"; context.lineWidth = 3; context.strokeStyle = #0B0D10; context.strokeText(mark.text ?? "", a.x + 7, a.y - 7);
+              context.fillStyle = #F0F2F5; context.fillText(mark.text ?? "", a.x + 7, a.y - 7);
             } else if (b) {
               context.beginPath();
               if (mark.type === "line") { context.moveTo(a.x, a.y); context.lineTo(b.x, b.y); context.stroke(); }
@@ -501,23 +484,23 @@ export default function TrainingPage() {
                   const stopY = series.priceToCoordinate(mark.b.price) ?? b.y;
                   const profitTop = Math.min(a.y, targetY), profitBottom = Math.max(a.y, targetY);
                   const riskTop = Math.min(a.y, stopY), riskBottom = Math.max(a.y, stopY);
-                  context.fillStyle = isLightChart() ? "rgba(22,163,74,0.13)" : "rgba(255,255,255,0.10)"; context.fillRect(left, profitTop, width, Math.max(1, profitBottom - profitTop));
-                  context.fillStyle = isLightChart() ? "rgba(220,38,38,0.12)" : "rgba(0,0,0,0.45)"; context.fillRect(left, riskTop, width, Math.max(1, riskBottom - riskTop));
-                  context.strokeStyle = isLightChart() ? (isLong ? "#00C076" : "#F6465D") : (isLong ? "#ffffff" : "#000000");
+                  context.fillStyle = "rgba(0,192,118,0.10)"; context.fillRect(left, profitTop, width, Math.max(1, profitBottom - profitTop));
+                  context.fillStyle = "rgba(246,70,93,0.10)"; context.fillRect(left, riskTop, width, Math.max(1, riskBottom - riskTop));
+                  context.strokeStyle = (isLong ? "#00C076" : "#F6465D");
                   context.beginPath(); context.moveTo(left, a.y); context.lineTo(right, a.y); context.stroke();
                   context.beginPath(); context.setLineDash([5, 4]); context.moveTo(left, targetY); context.lineTo(right, targetY); context.moveTo(left, stopY); context.lineTo(right, stopY); context.stroke(); context.setLineDash([]);
-                  context.font = "11px Arial"; context.fillStyle = isLightChart() ? "#18202d" : "#ffffff"; context.fillText("orderType" in mark && mark.orderType === "pending" ? (isLong ? "PENDING BUY" : "PENDING SELL") : "orderType" in mark && mark.orderType === "market" ? (isLong ? "LONG · OPEN" : "SHORT · OPEN") : (isLong ? "LONG" : "SHORT"), left + 5, profitTop + 13);
+                  context.font = "11px JetBrains Mono, monospace"; context.fillStyle = #F0F2F5; context.fillText("orderType" in mark && mark.orderType === "pending" ? (isLong ? "PENDING BUY" : "PENDING SELL") : "orderType" in mark && mark.orderType === "market" ? (isLong ? "LONG · OPEN" : "SHORT · OPEN") : (isLong ? "LONG" : "SHORT"), left + 5, profitTop + 13);
                   const pointsFor = (price: number) => Math.max(0, Math.floor(Math.abs(price - mark.a.price) * (10 ** drawingStateRef.current.decimals) / 25));
                   const profitPoints = pointsFor(mark.tpPrice);
                   const riskPoints = Math.max(1, pointsFor(mark.b.price));
                   const drawScoreLabel = (label: string, y: number, positive: boolean) => {
-                    context.font = "bold 11px Arial";
+                    context.font = "bold 11px JetBrains Mono, monospace";
                     context.textAlign = "right";
                     const textWidth = context.measureText(label).width;
                     const labelX = mediaSize.width - 10;
-                    context.fillStyle = isLightChart() ? "rgba(255,255,255,0.92)" : "rgba(8,8,8,0.88)";
+                    context.fillStyle = "rgba(11,13,16,0.92)";
                     context.fillRect(labelX - textWidth - 10, y - 11, textWidth + 10, 17);
-                    context.fillStyle = positive ? (isLightChart() ? "#00C076" : "#00C076") : (isLightChart() ? "#647084" : "#d4d4d8");
+                    context.fillStyle = positive ? "#00C076" : "#8A94A6";
                     context.fillText(label, labelX - 5, y + 1);
                     context.textAlign = "left";
                   };
@@ -531,8 +514,8 @@ export default function TrainingPage() {
               const drawHandle = (point: { x: number; y: number }) => {
                 context.beginPath();
                 context.arc(point.x < 0 ? mediaSize.width - 28 : point.x, point.y, 5, 0, Math.PI * 2);
-                context.fillStyle = isLightChart() ? "#ffffff" : "#0B0D10"; context.fill();
-                context.lineWidth = 2; context.strokeStyle = isLightChart() ? "#334155" : "#ffffff"; context.stroke();
+                context.fillStyle = #0B0D10; context.fill();
+                context.lineWidth = 2; context.strokeStyle = #F0F2F5; context.stroke();
               };
               if (item.handles.a) drawHandle(item.handles.a);
               if (item.handles.b) drawHandle(item.handles.b);
