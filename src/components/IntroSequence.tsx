@@ -6,11 +6,13 @@ import { ArrowRight } from "lucide-react";
 
 type Scene = "market" | "history" | "score" | "brand";
 const bars = [38,52,45,68,57,76,61,83,70,91,73,102,88,112,96,124,104,132,115,142,126,150,132,161];
+const historyDates = ["12 MAR 2018", "08 NOV 2020", "14 OCT 2022", "20 MAY 2024", "03 DEC 2025"];
 
 export default function IntroSequence() {
   const router = useRouter();
   const [scene, setScene] = useState<Scene>("market");
   const [balance, setBalance] = useState(5267);
+  const [dateIndex, setDateIndex] = useState(0);
   const [closing, setClosing] = useState(false);
   const [visible, setVisible] = useState(true);
   const timers = useRef<number[]>([]);
@@ -50,6 +52,12 @@ export default function IntroSequence() {
     };
   }, [continueToWelcome]);
 
+  useEffect(() => {
+    if (scene !== "history") return;
+    const interval = window.setInterval(() => setDateIndex((current) => (current + 1) % historyDates.length), 680);
+    return () => window.clearInterval(interval);
+  }, [scene]);
+
   if (!visible) return null;
 
   return (
@@ -73,7 +81,7 @@ export default function IntroSequence() {
             <div className="intro-screen-head"><b>HISTORICAL TIMELINE</b><span>REPLAY CURSOR / ACTIVE</span></div>
             <div className="intro-time-track"><div className="intro-track-line"><i /><b /></div><div className="intro-pointer"><span /><small>CURSOR</small></div></div>
             <div className="intro-years"><b>2018</b><b>2020</b><b>2022</b><b>2024</b><b>2025</b></div>
-            <div className="intro-date-readout"><span>SELECTED HISTORY</span><strong>14 OCT 2022 <i>09:42:00 UTC</i></strong></div>
+            <div className="intro-date-readout"><span>SELECTED HISTORY</span><strong>{historyDates[dateIndex]} <i>09:42:00 UTC</i></strong></div>
           </div>
           <h1>исторические данные<span> / 02</span></h1>
           <p>REPLAY THE MARKET. STUDY THE DECISION. CONTROL THE TIMELINE.</p>
@@ -83,7 +91,7 @@ export default function IntroSequence() {
           <div className="intro-score-layout">
             <div className="intro-score-main">
               <div className="intro-screen-head"><b>ACCOUNT BALANCE</b><span>TRAINING ACCOUNT / 001</span></div>
-              <strong className="intro-balance">{balance.toLocaleString("ru-RU")} <small>ОЧКОВ</small></strong>
+              <strong key={balance} className="intro-balance">{balance.toLocaleString("ru-RU")} <small>ОЧКОВ</small></strong>
               <div className="intro-trades">
                 <div className="intro-trade intro-trade--loss"><span className="intro-trade-type">STOP LOSS <small>SHORT · CLOSED</small></span><b className="intro-points">−12</b><span className="intro-trade-meta">US100 · M15 <small>09:44:12 UTC</small></span></div>
                 <div className="intro-trade intro-trade--profit"><span className="intro-trade-type">TAKE PROFIT <small>LONG · CLOSED</small></span><b className="intro-points">+28</b><span className="intro-trade-meta">EURUSD · H1 <small>09:31:06 UTC</small></span></div>
