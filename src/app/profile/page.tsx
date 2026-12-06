@@ -15,14 +15,17 @@ export default function ProfilePage() {
   const [trades, setTrades] = useState(0);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("urxo-profile-name") || "Мой аккаунт";
-      setName(stored);
-      setDraft(stored);
-    } catch { /* Use the default local profile. */ }
-    const account = readPointsAccount();
-    setBalance(account.balance);
-    setTrades(account.trades.length);
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        const stored = localStorage.getItem("urxo-profile-name") || "Мой аккаунт";
+        setName(stored);
+        setDraft(stored);
+      } catch { /* Use the default local profile. */ }
+      const account = readPointsAccount();
+      setBalance(account.balance);
+      setTrades(account.trades.length);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   function saveProfile(event: FormEvent<HTMLFormElement>) {
