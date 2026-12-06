@@ -18,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("urxo-intro-pending");' }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body><ThemeProvider><div id="urxo-app-content"><RouteTransition>{children}</RouteTransition></div><IntroSequence /></ThemeProvider></body>
