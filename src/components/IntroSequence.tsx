@@ -22,11 +22,11 @@ export default function IntroSequence() {
     timers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current = [];
     setClosing(true);
-    if (previousBodyOverflow.current !== null) {
-      document.body.style.overflow = previousBodyOverflow.current;
-      previousBodyOverflow.current = null;
-    }
     exitTimer.current = window.setTimeout(() => {
+      if (previousBodyOverflow.current !== null) {
+        document.body.style.overflow = previousBodyOverflow.current;
+        previousBodyOverflow.current = null;
+      }
       router.push("/dashboard");
     }, 520);
   }, [router]);
