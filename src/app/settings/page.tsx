@@ -58,7 +58,7 @@ export default function SettingsPage() {
 
       <section className="urxo-panel urxo-settings-panel max-w-4xl p-6 md:p-8">
         <div className="flex items-start gap-3">
-          <div className="rounded-xl bg-[#d2ff24]/10 p-3 text-[#d2ff24]"><Download size={20} /></div>
+          <div className="rounded-xl bg-[#00C076]/10 p-3 text-[#00C076]"><Download size={20} /></div>
           <div>
             <p className="urxo-eyebrow">Исторические котировки</p>
             <h3 className="mt-1 font-semibold">Загрузка данных за 2018–2023</h3>
@@ -74,24 +74,24 @@ export default function SettingsPage() {
             value={importKey}
             onChange={(event) => { setImportKey(event.target.value); setImportState("idle"); setImportMessage(""); }}
             placeholder="Введи ключ, заданный в Layero"
-            className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-[#d2ff24]/50"
+            className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition focus:border-[#00C076]/50"
           />
           <button
             type="button"
             onClick={startHistoricalImport}
             disabled={!importKey.trim() || importState === "loading"}
-            className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#d2ff24] px-5 py-3 text-sm font-semibold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+            className="urxo-accent mt-3 inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           >
             {importState === "loading" ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />}
             {importState === "loading" ? "Отправляем задачу…" : "Скачать 2018–2023"}
           </button>
           {importMessage && (
-            <p role="status" className={`mt-4 text-sm ${importState === "error" ? "text-red-400" : "text-[#d2ff24]"}`}>
+            <p role="status" className={`mt-4 text-sm ${importState === "error" ? "text-red-400" : "text-[#00C076]"}`}>
               {importMessage}
             </p>
           )}
           {workflowUrl && (
-            <a href={workflowUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-[#d2ff24] underline underline-offset-4">
+            <a href={workflowUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-[#00C076] underline underline-offset-4">
               Открыть статус загрузки на GitHub <ExternalLink size={14} />
             </a>
           )}
