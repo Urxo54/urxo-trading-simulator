@@ -91,3 +91,30 @@
 @media(prefers-reduced-motion:reduce){
   .intro-camera,.intro-grid{animation:none!important;transform:none!important;filter:none!important}
 }
+
+
+/* The intro is now one continuous 3D world. The canvas owns camera motion;
+   HTML is reduced to sparse editorial overlays, never a stack of slide cards. */
+.intro-world-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%}
+.urxo-intro>.intro-grid{display:none}
+.urxo-intro .intro-camera{z-index:1;animation:none!important;perspective:none;transform:none!important}
+.urxo-intro .intro-scene{width:min(1100px,86vw);animation:none!important;transform:none!important;transition:opacity .42s ease}
+.urxo-intro .intro-market-screen,.urxo-intro .intro-time-panel,.urxo-intro .intro-score-main{display:none!important}
+.urxo-intro .intro-market,.urxo-intro .intro-history{padding-top:120px}
+.urxo-intro .intro-market h1,.urxo-intro .intro-history h1{font-size:clamp(42px,7vw,88px);text-shadow:0 8px 45px #000}
+.urxo-intro .intro-market>p,.urxo-intro .intro-history>p{color:#a1adb7;text-shadow:0 2px 15px #000}
+.urxo-intro .intro-overline{color:#a1adb7;text-shadow:0 2px 12px #000}
+.urxo-intro .intro-score-layout{display:block}
+.urxo-intro .intro-score-copy{position:absolute;left:0;bottom:-180px;max-width:620px;text-shadow:0 5px 35px #000}
+.urxo-intro .intro-score-copy h1{font-size:clamp(46px,7vw,86px)}
+.urxo-intro .intro-score-copy p{color:#b4bec6}
+.urxo-intro .intro-brand{padding-top:20px;text-shadow:0 5px 45px #000}
+.urxo-intro .intro-brand-mark{font-size:clamp(100px,19vw,230px);text-shadow:0 0 70px #00c87522}
+.urxo-intro .intro-brand-rule{background:#65717a88}
+.urxo-intro .intro-brand p{color:#a1adb7}
+.urxo-intro .intro-topline,.urxo-intro .intro-footer{z-index:5;text-shadow:0 2px 12px #000}
+@media(max-width:700px){
+ .urxo-intro .intro-market,.urxo-intro .intro-history{padding-top:80px}
+ .urxo-intro .intro-score-copy{bottom:-145px}
+ .urxo-intro .intro-score-copy h1{font-size:42px}
+}
