@@ -61,10 +61,10 @@ export default function IntroSequence() {
       window.setTimeout(()=>setBalance(5283),21000),
       window.setTimeout(()=>setScene("brand"),24500),
     ];
-    const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")continueToWelcome();if(e.key==="Enter"&&scene==="brand")continueToWelcome();};
+    const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")continueToWelcome();};
     window.addEventListener("keydown",onKey);
     return()=>{controller.abort();timers.current.forEach(window.clearTimeout);if(closeTimer.current!==null)window.clearTimeout(closeTimer.current);document.body.style.overflow="";window.removeEventListener("keydown",onKey);};
-  },[continueToWelcome,scene]);
+  },[continueToWelcome]);
 
   useEffect(()=>{
     if(scene!=="history")return;
