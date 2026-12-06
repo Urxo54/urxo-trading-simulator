@@ -10,7 +10,7 @@ button { cursor: pointer; }
 ::-webkit-scrollbar-thumb { background:#2E3642; border-radius:4px; }
 ::-webkit-scrollbar-thumb:hover { background:#8A94A6; }
 
-/* URXO visual system — graphite, mineral white and signature lime. */
+/* URXO visual system — graphite, mineral white and functional green/red. */
 :root {
   --urxo-bg:#0B0D10;
   --urxo-surface:#12151A;
@@ -33,20 +33,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--urxo-accent);
   outline-offset: 3px;
 }
-::selection { background: rgba(184, 242, 139, .28); color: #fff; }
-::-webkit-scrollbar-thumb { background: #35433e; }
-::-webkit-scrollbar-thumb:hover { background: #647d69; }
+::selection { background:rgba(0,192,118,.2);color:#F0F2F5; }
+::-webkit-scrollbar-thumb { background:#2E3642; }
+::-webkit-scrollbar-thumb:hover { background:#8A94A6; }
 .urxo-shell { background: var(--urxo-bg); color: var(--urxo-text); }
-.urxo-sidebar { background: #0e1517; border-color: var(--urxo-border); }
+.urxo-sidebar { background:#12151A;border-color:var(--urxo-border); }
 .urxo-topbar { background:#12151A; border-color:var(--urxo-border); backdrop-filter:none; }
-.urxo-panel { background: var(--urxo-surface); border: 1px solid var(--urxo-border); .border-radius: 18px; }
+.urxo-panel { background:var(--urxo-surface);border:1px solid var(--urxo-border);border-radius:6px;box-shadow:none; }
 .urxo-panel-soft { background: rgba(255,255,255,.025); border: 1px solid var(--urxo-border); }
 .urxo-accent { background: var(--urxo-accent); color: var(--urxo-accent-ink); }
-.urxo-accent:hover { background: #c8f7a6; }
+.urxo-accent:hover { background:#DCE1E7;color:#0B0D10; }
 .urxo-eyebrow { color: var(--urxo-accent); font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
 .urxo-muted { color: var(--urxo-muted); }
 .urxo-nav-active { background: rgba(184,242,139,.10); color: var(--urxo-accent); }
-.urxo-stat-card { background: linear-gradient(145deg, #151f22, #11191c); border:1px solid var(--urxo-border);border-radius:6px;box-shadow:none;
+.urxo-stat-card { background:#12151A;border:1px solid var(--urxo-border);border-radius:6px;box-shadow:none; }
 .urxo-hero {
   position: relative; overflow: hidden; border: 1px solid rgba(184,242,139,.18);
   border-radius: 22px; background:
