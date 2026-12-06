@@ -125,3 +125,43 @@ test("returns 422 when the historical CSV has no valid candles", async (t) => {
     error: "The historical file contains no valid candles.",
   });
 });
+
+
+test("loads all six annual archive files from 2018 through 2023", async (t) => {
+  const originalDirectory = process.cwd();
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), "urxo-history-archive-"));
+  const dataDirectory = path.join(temporaryDirectory, "data", "historical");
+  await mkdir(dataDirectory, { recursive: true });
+
+  for (let year = 2018; year <= 2023; year += 1) {
+    const nextYear = year + 1;
+    const timestamp = Date.UTC(year, 0, 1);
+    const name = `eurusd-m1-bid-${year}-01-01-${nextYear}-01-01.csv`;
+    const csv = [
+      "timestamp,open,high,low,close",
+      `${timestamp},1.1000,1.1200,1.0900,1.1100`,
+    ].join("\\n");
+    await writeFile(path.join(dataDirectory, name), csv, "utf8");
+  }
+
+  process.chdir(temporaryDirectory);
+  t.after(async () => {
+    process.chdir(originalDirectory);
+    await rm(temporaryDirectory, { recursive: true, force: true });
+  });
+
+  const response = await GET(request("H1"), params());
+  const body = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(body.dateRange, "2018-01-01 to 2024-01-01");
+  assert.equal(body.count, 6);
+  assert.deepEqual(body.candles.map((candle) => candle.time), [
+    Date.UTC(2018, 0, 1) / 1000,
+    Date.UTC(2019, 0, 1) / 1000,
+    Date.UTC(2020, 0, 1) / 1000,
+    Date.UTC(2021, 0, 1) / 1000,
+    Date.UTC(2022, 0, 1) / 1000,
+    Date.UTC(2023, 0, 1) / 1000,
+  ]);
+});
