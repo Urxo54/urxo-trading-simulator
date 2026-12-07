@@ -103,7 +103,7 @@ export default function IntroSequence() {
         [".c-history", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(18px)"] }, { at: 3.25, duration: 3.05, times: [0, 0.12, 0.8, 1], ease }],
         [".c-history-copy", { opacity: [0, 1], x: [80, 0], filter: ["blur(8px)", "blur(0px)"] }, { at: 4.85, duration: 0.9, ease }],
         [".c-history-cursor", { x: [280, 0, 360, 80], y: [170, 20, -35, 10], rotate: [-18, 0, 9, 0], opacity: [0, 1, 1, 0.9] }, { at: 3.55, duration: 2.15, times: [0, 0.25, 0.7, 1], ease }],
-        [".c-replay-thumb", { x: [0, 150, -90, 0] }, { at: 3.7, duration: 2.2, times: [0, 0.34, 0.72, 1], ease }],
+        [".c-history-thumb", { x: [0, 150, -90, 0] }, { at: 3.7, duration: 2.2, times: [0, 0.34, 0.72, 1], ease }],
         [".c-score", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(18px)"] }, { at: 6.05, duration: 3.5, times: [0, 0.12, 0.82, 1], ease }],
         [".c-score-copy", { opacity: [0, 1], x: [70, 0], filter: ["blur(8px)", "blur(0px)"] }, { at: 7.8, duration: 0.85, ease }],
         [".c-profit", { opacity: [0, 1], y: [-44, 0], scale: [0.94, 1] }, { at: 6.55, duration: 0.48, ease }],
