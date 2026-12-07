@@ -7,7 +7,7 @@
 .intro-topline button{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #1F2329;background:#101215;color:#F2F4F7;font:10px "JetBrains Mono",monospace;letter-spacing:.1em;cursor:pointer;transition:background .15s,color .15s}
 .intro-topline button:hover{background:#F2F4F7;color:#08090A}
 .intro-topline kbd{padding:3px 5px;border:1px solid #343a43;color:#7A828E}
- .intro-camera{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;perspective:1200px;animation:intro-camera-enter .9s cubic-bezier(.16,1,.3,1) both}
+ .intro-camera{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;perspective:1800px;transform-origin:50% 50%;will-change:transform;animation:intro-camera-flight 27s cubic-bezier(.42,0,.58,1) both}
 .intro-scene{position:absolute;inset:0;display:block;width:100%;height:100%;transform-style:preserve-3d}
 .intro-overline{display:flex;align-items:center;gap:20px;color:#00C875;font:10px "JetBrains Mono",monospace;letter-spacing:.16em}
 .intro-overline span{color:#7A828E}
@@ -72,25 +72,20 @@
 .intro-brand button:hover{background:#00C875;border-color:#00C875}
 .intro-brand small{margin-top:14px;font-size:8px}
 .urxo-intro.is-closing{animation:intro-close .52s ease both}
-/* The foreground is part of the camera rig: each scene plane moves as one spatial set,
-   with separate parallax on its foreground objects. */
-.intro-scene{transform-origin:50% 50%;will-change:transform}
-.intro-camera--market .intro-scene{animation:flight-market 7s cubic-bezier(.42,0,.58,1) both}
-.intro-camera--history .intro-scene{animation:flight-history 7s cubic-bezier(.42,0,.58,1) both}
-.intro-camera--score .intro-scene{animation:flight-score 10.5s cubic-bezier(.42,0,.58,1) both}
-.intro-camera--brand .intro-scene{animation:flight-brand 2.2s cubic-bezier(.16,1,.3,1) both}
-.intro-copy,.intro-market-screen,.intro-time-panel,.intro-score-main,.intro-score-copy,.intro-brand{opacity:1}
-.intro-copy,.intro-market-screen,.intro-time-panel,.intro-score-main,.intro-score-copy{will-change:transform}
-.intro-market-screen{animation:panel-parallax-market 7s ease-in-out both}
-.intro-time-panel{animation:panel-parallax-history 7s ease-in-out both}
-.intro-score-main{animation:panel-parallax-score 10.5s ease-in-out both}
-@keyframes flight-market{0%{opacity:1;transform:translate3d(-2.5%,1.5%,0) scale(1.13) rotateY(-2deg)}45%{opacity:1;transform:translate3d(1%,0,0) scale(1.04) rotateY(1deg)}100%{opacity:1;transform:translate3d(3%,-1.5%,0) scale(1.16) rotateY(3deg)}}
-@keyframes flight-history{0%{opacity:1;transform:translate3d(3%,1%,0) scale(1.15) rotateY(3deg)}50%{opacity:1;transform:translate3d(-1%,0,0) scale(1.04) rotateY(-1deg)}100%{opacity:1;transform:translate3d(-3%,-1%,0) scale(1.17) rotateY(-3deg)}}
-@keyframes flight-score{0%{opacity:1;transform:translate3d(-3%,1%,0) scale(1.14) rotateY(-3deg)}50%{opacity:1;transform:translate3d(1%,0,0) scale(1.035) rotateY(1deg)}100%{opacity:1;transform:translate3d(2%,-1%,0) scale(1.13) rotateY(2deg)}}
-@keyframes flight-brand{0%{opacity:1;transform:translate3d(0,2%,0) scale(1.2) rotateX(3deg)}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotateX(0)}}
-@keyframes panel-parallax-market{0%{transform:translate3d(4%,2%,80px) rotateY(-11deg) scale(.94)}50%{transform:translate3d(0,0,45px) rotateY(-4deg) scale(1)}100%{transform:translate3d(-3%,-1%,95px) rotateY(7deg) scale(.96)}}
-@keyframes panel-parallax-history{0%{transform:translate3d(-4%,1%,100px) rotateY(11deg) scale(.94)}50%{transform:translate3d(0,0,55px) rotateY(2deg) scale(1)}100%{transform:translate3d(3%,-1%,100px) rotateY(-9deg) scale(.95)}}
-@keyframes panel-parallax-score{0%{transform:translate3d(5%,1%,95px) rotateY(-10deg) scale(.93)}50%{transform:translate3d(0,0,60px) rotateY(-3deg) scale(1)}100%{transform:translate3d(-4%,-1%,100px) rotateY(7deg) scale(.95)}}
+/* One persistent camera move drives the entire foreground rig for the full 27s.
+   The rig is not remounted when the chapter label changes. */
+.intro-scene{transform-origin:50% 50%;will-change:transform;transform-style:preserve-3d}
+.intro-copy,.intro-market-screen,.intro-time-panel,.intro-score-main,.intro-score-copy,.intro-brand{opacity:1;will-change:transform}
+@keyframes intro-camera-flight{
+  0%{transform:translate3d(-8%,5%,0) scale(.76) rotateX(4deg) rotateY(-11deg)}
+  10%{transform:translate3d(5%,-3%,0) scale(1.08) rotateX(-2deg) rotateY(9deg)}
+  24%{transform:translate3d(-10%,3%,0) scale(.84) rotateX(3deg) rotateY(-14deg)}
+  38%{transform:translate3d(8%,-4%,0) scale(1.16) rotateX(-3deg) rotateY(15deg)}
+  52%{transform:translate3d(-7%,2%,0) scale(.79) rotateX(4deg) rotateY(-12deg)}
+  68%{transform:translate3d(7%,-3%,0) scale(1.12) rotateX(-2deg) rotateY(13deg)}
+  84%{transform:translate3d(-4%,1%,0) scale(.88) rotateX(2deg) rotateY(-8deg)}
+  100%{transform:translate3d(0,0,0) scale(1.12) rotateX(-1deg) rotateY(0deg)}
+}
 .welcome-cylinder{perspective:1200px;transform-style:preserve-3d}
 .welcome-module{transform-origin:50% 50%;backface-visibility:hidden;transform-style:preserve-3d;border-radius:2px!important}
 .welcome-system{overflow:visible}
