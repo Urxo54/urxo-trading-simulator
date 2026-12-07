@@ -257,7 +257,10 @@
 .c-balance i { margin-left: 12px; color: #1F2329; font: 10px "JetBrains Mono", monospace; letter-spacing: .08em; }
 .c-trade-stack { position: relative; min-height: 132px; }
 .c-trade {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
   display: grid;
   grid-template-columns: 1fr auto 112px;
   align-items: center;
