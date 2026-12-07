@@ -108,6 +108,7 @@ export default function IntroSequence() {
         [".c-score-copy", { opacity: [0, 1], x: [70, 0], filter: ["blur(8px)", "blur(0px)"] }, { at: 7.8, duration: 0.85, ease }],
         [".c-profit", { opacity: [0, 1], y: [-44, 0], scale: [0.94, 1] }, { at: 6.55, duration: 0.48, ease }],
         [".c-profit-pop", { opacity: [0, 1, 1, 0], y: [10, -38, -44, -8], scale: [0.7, 1.12, 1, 0.6] }, { at: 6.78, duration: 0.88, times: [0, 0.35, 0.65, 1], ease }],
+        [".c-profit", { y: [0, 64] }, { at: 7.82, duration: 0.48, ease }],
         [".c-loss", { opacity: [0, 1], y: [-44, 0], scale: [0.94, 1] }, { at: 7.82, duration: 0.48, ease }],
         [".c-loss-pop", { opacity: [0, 1, 1, 0], y: [10, -38, -44, -8], scale: [0.7, 1.12, 1, 0.6] }, { at: 8.02, duration: 0.88, times: [0, 0.35, 0.65, 1], ease }],
         [".c-balance", { scale: [1, 1.075, 1, 1.06, 1], y: [0, -8, 0, -6, 0] }, { at: 7.35, duration: 1.45, times: [0, 0.18, 0.43, 0.72, 1], ease }],
@@ -175,8 +176,8 @@ export default function IntroSequence() {
             <small className="c-balance-label">ACCOUNT BALANCE</small>
             <strong className="c-balance">{formattedBalance}<i>ОЧКОВ</i></strong>
             <div className="c-trade-stack">
-              <article className="c-trade c-profit"><div><b>TAKE PROFIT</b><small>EURUSD · H1 · LONG · CLOSED</small></div><strong>+28</strong><time>09:31:06 UTC</time></article>
               <article className="c-trade c-loss"><div><b>STOP LOSS</b><small>US100 · M15 · SHORT · CLOSED</small></div><strong>−12</strong><time>09:44:12 UTC</time></article>
+              <article className="c-trade c-profit"><div><b>TAKE PROFIT</b><small>EURUSD · H1 · LONG · CLOSED</small></div><strong>+28</strong><time>09:31:06 UTC</time></article>
               {!tradeStep && <div className="c-trade-placeholder">AWAITING CLOSED POSITION</div>}
             </div>
             <div className="c-ledger-foot"><span>WIN / LOSS LEDGER</span><span>NO REAL CAPITAL</span></div>
