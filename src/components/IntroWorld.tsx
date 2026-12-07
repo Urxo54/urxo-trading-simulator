@@ -63,9 +63,11 @@ export default function IntroWorld({scene}:{scene:Scene}) {
     catch(error){console.error("[URXO intro] WebGL initialization failed",error);return;}
     gl.useProgram(program);
     const posLoc=gl.getAttribLocation(program,"aPosition"),colorLoc=gl.getAttribLocation(program,"aColor"),matrixLoc=gl.getUniformLocation(program,"uViewProjection");
-    const buffer=gl.createBuffer()!;
+    const triangleBuffer=gl.createBuffer()!;
+    const lineBuffer=gl.createBuffer()!;
     const vertices:Vertex[]=[];
-    const line=(a:V3,b:V3,color:Color)=>{vertices.push({p:a,c:color},{p:b,c:color});};
+    const lineVertices:Vertex[]=[];
+    const line=(a:V3,b:V3,color:Color)=>{lineVertices.push({p:a,c:color},{p:b,c:color});};
     const quad=(a:V3,b:V3,c:V3,d:V3,color:Color)=>{
       vertices.push({p:a,c:color},{p:b,c:color},{p:c,c:color},{p:a,c:color},{p:c,c:color},{p:d,c:color});
     };
@@ -127,9 +129,16 @@ export default function IntroWorld({scene}:{scene:Scene}) {
     for(let i=0;i<18;i++)line([-w/2+60+i*53,-h/2+30,z-22],[-w/2+60+i*53,h/2-30,z-22],GRID);
 
     const upload=()=>{
-      const packed=new Float32Array(vertices.length*6);
-      vertices.forEach((v,i)=>{const o=i*6;packed[o]=v.p[0];packed[o+1]=v.p[1];packed[o+2]=v.p[2];packed[o+3]=v.c[0];packed[o+4]=v.c[1];packed[o+5]=v.c[2];});
-      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,packed,gl.STATIC_DRAW);
+      const pack=(items:Vertex[])=>{
+        const data=new Float32Array(items.length*6);
+        items.forEach((v,i)=>{const o=i*6;data[o]=v.p[0];data[o+1]=v.p[1];data[o+2]=v.p[2];data[o+3]=v.c[0];data[o+4]=v.c[1];data[o+5]=v.c[2];});
+        return data;
+      };
+      gl.bindBuffer(gl.ARRAY_BUFFER,triangleBuffer);gl.bufferData(gl.ARRAY_BUFFER,pack(vertices),gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER,lineBuffer);gl.bufferData(gl.ARRAY_BUFFER,pack(lineVertices),gl.STATIC_DRAW);
+    };
+    const bindAttributes=(target:WebGLBuffer)=>{
+      gl.bindBuffer(gl.ARRAY_BUFFER,target);
       gl.enableVertexAttribArray(posLoc);gl.vertexAttribPointer(posLoc,3,gl.FLOAT,false,24,0);
       gl.enableVertexAttribArray(colorLoc);gl.vertexAttribPointer(colorLoc,3,gl.FLOAT,false,24,12);
     };
@@ -177,18 +186,18 @@ export default function IntroWorld({scene}:{scene:Scene}) {
       const vp=multiply(projection,view);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniformMatrix4fv(matrixLoc,false,vp);
-      // Draw solid candle bodies first, then architectural linework.
-      const triangles=vertices.findIndex(v=>v.p===undefined);
-      void triangles;
+      // Render actual solid prisms and separate structural line geometry.
+      bindAttributes(triangleBuffer);
       gl.drawArrays(gl.TRIANGLES,0,vertices.length);
+      bindAttributes(lineBuffer);
       gl.lineWidth(1);
-      gl.drawArrays(gl.LINES,0,vertices.length);
+      gl.drawArrays(gl.LINES,0,lineVertices.length);
       raf=window.requestAnimationFrame(render);
     };
     raf=window.requestAnimationFrame(render);
     return()=>{
       controller.abort();window.cancelAnimationFrame(raf);window.removeEventListener("resize",resize);
-      gl.deleteBuffer(buffer);gl.deleteProgram(program);
+      gl.deleteBuffer(triangleBuffer);gl.deleteBuffer(lineBuffer);gl.deleteProgram(program);
     };
   },[]);
 
