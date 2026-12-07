@@ -21,12 +21,13 @@ function PriceChart({ data }: { data: Candle[] }) {
       {rows.map((c, i) => {
         const x = 20 + i * 13.55;
         const up = c.close >= c.open;
-        return <g key={c.time} className={up ? "c-up" : "c-down"}>
+        return <g key={c.time} className={`c-candle ${up ? "c-up" : "c-down"}`} style={{ animationDelay: `${i * 7}ms` }}>
           <line x1={x + 4} x2={x + 4} y1={y(c.high)} y2={y(c.low)} stroke="currentColor" strokeWidth="1.5" />
           <rect x={x} y={y(Math.max(c.open, c.close))} width="8" height={Math.max(2, Math.abs(y(c.open) - y(c.close)))} fill="currentColor" />
         </g>;
       })}
       <line x1="0" x2="1180" y1={y(rows[rows.length - 1].close)} y2={y(rows[rows.length - 1].close)} className="c-price-marker" />
+      <line x1="0" x2="0" y1="0" y2="280" className="c-chart-scanline" />
     </svg>
   );
 }
@@ -149,7 +150,10 @@ export default function IntroSequence() {
           <div className="c-market-chart-wrap">
             <div className="c-market-chart-head"><b>EURUSD</b><span>DUKASCOPY · HISTORICAL FEED</span><strong>H1 <i>{candles.length ? candles.length.toLocaleString("ru-RU") + " BARS" : "LOADING"}</i></strong></div>
             <PriceChart data={candles} />
-            <div className="c-tick-tape"><span>HISTORICAL TICK REPLAY</span><b>1.08426</b><i>+0.00018</i><b>1.08428</b><i>−0.00003</i><b>1.08425</b><i>+0.00007</i><b>1.08432</b></div>
+            <div className="c-tick-tape"><div className="c-tick-track" aria-label="Исторический поток цен">
+              <span>HISTORICAL TICK REPLAY</span><b>1.08426</b><i>+0.00018</i><b>1.08428</b><i>−0.00003</i><b>1.08425</b><i>+0.00007</i><b>1.08432</b>
+              <span>HISTORICAL TICK REPLAY</span><b>1.08426</b><i>+0.00018</i><b>1.08428</b><i>−0.00003</i><b>1.08425</b><i>+0.00007</i><b>1.08432</b>
+            </div></div>
             <div className="c-market-chart-foot"><span>OHLC / BID</span><span>SPREAD-AWARE HISTORY</span><span>2018—2025</span></div>
           </div>
           <div className="c-scene-copy c-market-copy"><small>01 / MARKET DATA</small><h1>реальный<br />рынок</h1><p>Исторические котировки. Реальная структура цены.</p></div>
