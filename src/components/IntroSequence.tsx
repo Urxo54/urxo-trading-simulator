@@ -29,6 +29,7 @@ export default function IntroSequence(){
   const [dateIndex,setDateIndex]=useState(0);
   const [timeline,setTimeline]=useState(50);
   const [balance,setBalance]=useState(5267);
+  const balanceValue=useRef(5267);
   const [tradeStep,setTradeStep]=useState(0);
   const [closing,setClosing]=useState(false);
   const [visible,setVisible]=useState(true);
@@ -46,10 +47,10 @@ export default function IntroSequence(){
 
   const countBalance=useCallback((target:number)=>{
     window.cancelAnimationFrame(balanceFrame.current);
-    const from=balance,started=performance.now();
-    const tick=(now:number)=>{const p=Math.min(1,(now-started)/1000),e=1-Math.pow(1-p,3);setBalance(Math.round(from+(target-from)*e));if(p<1)balanceFrame.current=requestAnimationFrame(tick);};
+    const from=balanceValue.current,started=performance.now();
+    const tick=(now:number)=>{const p=Math.min(1,(now-started)/1000),e=1-Math.pow(1-p,3);const next=Math.round(from+(target-from)*e);balanceValue.current=next;setBalance(next);if(p<1)balanceFrame.current=requestAnimationFrame(tick);};
     balanceFrame.current=requestAnimationFrame(tick);
-  },[balance]);
+  },[]);
 
   useEffect(()=>{
     document.body.style.overflow="hidden";
@@ -64,10 +65,10 @@ export default function IntroSequence(){
       window.setTimeout(()=>countBalance(5283),21000),
       window.setTimeout(()=>setChapter("brand"),24500),
     ];
-    const key=(e:KeyboardEvent)=>{if(e.key==="Escape"||e.key==="Enter"&&chapter==="brand")finish();};
+    const key=(e:KeyboardEvent)=>{if(e.key==="Escape")finish();};
     window.addEventListener("keydown",key);
     return()=>{controller.abort();timers.current.forEach(clearTimeout);cancelAnimationFrame(raf.current);cancelAnimationFrame(balanceFrame.current);window.removeEventListener("keydown",key);document.body.style.overflow="";};
-  },[countBalance,finish,chapter]);
+  },[countBalance,finish]);
 
   useEffect(()=>{
     if(chapter!=="history")return;
