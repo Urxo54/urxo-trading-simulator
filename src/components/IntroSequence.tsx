@@ -87,7 +87,7 @@ export default function IntroSequence() {
   return <div className={`urxo-intro urxo-intro--${scene}${closing?" is-closing":""}`} aria-label="URXO introduction">
     <IntroWorld scene={scene}/>
     <div className="intro-topline"><span>URXO / MARKET TRAINING SYSTEM</span><button type="button" onClick={continueToWelcome}>ПРОПУСТИТЬ <kbd>ESC</kbd></button></div>
-    <div key={scene} className={`intro-camera intro-camera--${scene}`}>
+    <div key={scene} className="intro-camera">
       {scene==="market"&&<section className="intro-scene intro-market">
         <div className="intro-copy intro-copy-market"><div className="intro-overline">01 / MARKET DATA <span>EURUSD · HISTORICAL H1</span></div><h1>реальный рынок</h1><p>PRICE ACTION · MARKET STRUCTURE · EXECUTION</p></div>
         <div className="intro-market-screen"><div className="intro-screen-head"><b>EURUSD / BID CHART</b><span>HISTORICAL FEED <i/></span><strong>H1 <em>{candles.length?candles.length.toLocaleString("ru-RU")+" BARS":"DATA LOADING"}</em></strong></div><MarketChart candles={candles}/><div className="intro-axis"><span>OPEN</span><span>HIGH / LOW</span><span>CLOSE</span><span>DUKASCOPY · M1 → H1</span></div></div>
