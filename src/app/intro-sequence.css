@@ -2,8 +2,8 @@
 .urxo-intro *{box-sizing:border-box}
  .intro-world-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block}
 .intro-topline,.intro-footer{position:absolute;z-index:10;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 34px;color:#7A828E;font:10px "JetBrains Mono",monospace;letter-spacing:.13em}
-.intro-topline{top:0;border-bottom:1px solid #1F2329;background:linear-gradient(180deg,#08090Aee,#08090A00)}
-.intro-footer{bottom:0;border-top:1px solid #1F2329;background:linear-gradient(0deg,#08090Aee,#08090A00)}
+.intro-topline{top:0;border-bottom:1px solid #1F2329;background:#08090A}
+.intro-footer{bottom:0;border-top:1px solid #1F2329;background:#08090A}
 .intro-topline button{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #1F2329;background:#101215;color:#F2F4F7;font:10px "JetBrains Mono",monospace;letter-spacing:.1em;cursor:pointer;transition:background .15s,color .15s}
 .intro-topline button:hover{background:#F2F4F7;color:#08090A}
 .intro-topline kbd{padding:3px 5px;border:1px solid #343a43;color:#7A828E}
