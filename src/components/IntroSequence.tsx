@@ -42,7 +42,6 @@ export default function IntroSequence() {
   const [closing, setClosing] = useState(false);
   const [finished, setFinished] = useState(false);
   const closed = useRef(false);
-  const timers = useRef<number[]>([]);
 
   const finish = useCallback(() => {
     if (closed.current) return;
@@ -68,8 +67,9 @@ export default function IntroSequence() {
       })
       .catch(() => undefined);
 
+    const scheduledTimers: number[] = [];
     const schedule = (delay: number, callback: () => void) => {
-      timers.current.push(window.setTimeout(callback, delay));
+      scheduledTimers.push(window.setTimeout(callback, delay));
     };
     schedule(3900, () => setDateIndex(1));
     schedule(5000, () => setDateIndex(2));
@@ -125,7 +125,7 @@ export default function IntroSequence() {
     return () => {
       cancelled = true;
       controller.abort();
-      timers.current.forEach(window.clearTimeout);
+      scheduledTimers.forEach(window.clearTimeout);
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
@@ -152,7 +152,7 @@ export default function IntroSequence() {
             <div className="c-market-chart-foot"><span>OHLC / BID</span><span>SPREAD-AWARE HISTORY</span><span>2018—2025</span></div>
           </div>
           <div className="c-scene-copy c-market-copy"><small>01 / MARKET DATA</small><h1>реальный<br />рынок</h1><p>Исторические котировки. Реальная структура цены.</p></div>
-          <div className="c-scene-coordinate">51°30'26.4"N / HISTORICAL DATA STREAM</div>
+          <div className="c-scene-coordinate">{"51°30'26.4\"N / HISTORICAL DATA STREAM"}</div>
         </section>
 
         <section className="c-scene c-history" style={{ transform: "translate3d(0,0,2700px)" }}>
