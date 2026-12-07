@@ -5,132 +5,192 @@ import { useEffect, useRef } from "react";
 type Scene="market"|"history"|"score"|"brand";
 type Candle={open:number;high:number;low:number;close:number};
 
+type V3=[number,number,number];
+type Color=[number,number,number];
+type Vertex={p:V3;c:Color};
+
+const GREEN:Color=[0,0.78,0.46], RED:Color=[0.94,0.26,0.22], WHITE:Color=[0.72,0.76,0.81], GRID:Color=[0.105,0.125,0.15], AMBER:Color=[0.96,0.62,0.05];
+const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
+const smooth=(t:number)=>t*t*(3-2*t);
+const sub=(a:V3,b:V3):V3=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const dot=(a:V3,b:V3)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a:V3,b:V3):V3=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=(a:V3):V3=>{const n=Math.hypot(...a)||1;return[a[0]/n,a[1]/n,a[2]/n];};
+
+function lookAt(eye:V3,target:V3):Float32Array{
+  const z=norm(sub(eye,target)),x=norm(cross([0,1,0],z)),y=cross(z,x);
+  return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]);
+}
+function perspective(fov:number,aspect:number,near:number,far:number):Float32Array{
+  const f=1/Math.tan(fov/2),nf=1/(near-far);
+  return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]);
+}
+function multiply(a:Float32Array,b:Float32Array):Float32Array{
+  const out=new Float32Array(16);
+  for(let c=0;c<4;c++)for(let r=0;r<4;r++)out[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
+  return out;
+}
+
 export default function IntroWorld({scene}:{scene:Scene}) {
-  const ref=useRef<HTMLCanvasElement>(null);
+  const canvasRef=useRef<HTMLCanvasElement>(null);
   const sceneRef=useRef(scene);
   useEffect(()=>{sceneRef.current=scene;},[scene]);
 
   useEffect(()=>{
-    const canvas=ref.current,ctx=canvas?.getContext("2d");
-    if(!canvas||!ctx)return;
-    let raf=0,w=0,h=0,dpr=1,candles:Candle[]=[];
-    const camera={x:-180,y:35,z:-1480,yaw:-.34,pitch:-.20,roll:-.025};
-    const resize=()=>{
-      dpr=Math.min(window.devicePixelRatio||1,2);
-      w=window.innerWidth;h=window.innerHeight;
-      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-      canvas.style.width=w+"px";canvas.style.height=h+"px";
-      ctx.setTransform(dpr,0,0,dpr,0,0);
+    const canvas=canvasRef.current;
+    const gl=canvas?.getContext("webgl",{alpha:false,antialias:true,powerPreference:"high-performance"});
+    if(!canvas||!gl)return;
+    const vertexShader=`
+      attribute vec3 aPosition;
+      attribute vec3 aColor;
+      uniform mat4 uViewProjection;
+      varying vec3 vColor;
+      void main(){gl_Position=uViewProjection*vec4(aPosition,1.0);vColor=aColor;}
+    `;
+    const fragmentShader=`
+      precision mediump float;
+      varying vec3 vColor;
+      void main(){gl_FragColor=vec4(vColor,1.0);}
+    `;
+    const compile=(type:number,source:string)=>{
+      const shader=gl.createShader(type);if(!shader)throw new Error("WebGL shader allocation failed");
+      gl.shaderSource(shader,source);gl.compileShader(shader);
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader)||"WebGL shader error");
+      return shader;
     };
-    resize();window.addEventListener("resize",resize);
+    let program:WebGLProgram;
+    try{program=gl.createProgram()!;gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexShader));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentShader));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||"WebGL link failed");}
+    catch(error){console.error("[URXO intro] WebGL initialization failed",error);return;}
+    gl.useProgram(program);
+    const posLoc=gl.getAttribLocation(program,"aPosition"),colorLoc=gl.getAttribLocation(program,"aColor"),matrixLoc=gl.getUniformLocation(program,"uViewProjection");
+    const buffer=gl.createBuffer()!;
+    const vertices:Vertex[]=[];
+    const line=(a:V3,b:V3,color:Color)=>{vertices.push({p:a,c:color},{p:b,c:color});};
+    const quad=(a:V3,b:V3,c:V3,d:V3,color:Color)=>{
+      vertices.push({p:a,c:color},{p:b,c:color},{p:c,c:color},{p:a,c:color},{p:c,c:color},{p:d,c:color});
+    };
+    const box=(x:number,y:number,z:number,w:number,h:number,d:number,color:Color)=>{
+      const x0=x-w/2,x1=x+w/2,y0=y-h/2,y1=y+h/2,z0=z-d/2,z1=z+d/2;
+      quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],color);
+      quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],color);
+      quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],color);
+      quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],color);
+      quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],color);
+      quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],color);
+    };
+
+    // Continuous architectural environment: a physical floor grid and structural ribs.
+    for(let z=-1250;z<4700;z+=110)line([-1900,-190,z],[1900,-190,z],GRID);
+    for(let x=-1900;x<=1900;x+=110)line([x,-190,-1250],[x,-190,4700],GRID);
+    for(let i=0;i<34;i++){
+      const z=-900+i*165;
+      line([-1550,520,z],[-1550,-180,z],GRID);
+      line([1550,520,z],[1550,-180,z],GRID);
+      line([-1550,520,z],[1550,520,z],GRID);
+    }
+
+    // Market installation: real historical OHLC bars arranged as a large 3D price wall.
+    const buildCandles=(data:Candle[])=>{
+      const visible=data.slice(-112);if(!visible.length)return;
+      const lo=Math.min(...visible.map(c=>c.low)),hi=Math.max(...visible.map(c=>c.high)),range=hi-lo||1;
+      visible.forEach((c,i)=>{
+        const x=(i-(visible.length-1)/2)*23,z=-360+(i%7)*7;
+        const y=(v:number)=>-35+(v-lo)/range*520;
+        const open=y(c.open),close=y(c.close),high=y(c.high),low=y(c.low),color=c.close>=c.open?GREEN:RED;
+        line([x,low,z],[x,high,z],color);
+        box(x,(open+close)/2,z,12,Math.max(4,Math.abs(close-open)),12,color);
+      });
+    };
+
+    // Timeline is a separate suspended technical instrument, not a floating decorative card.
+    const timelineZ=1120;
+    line([-900,110,timelineZ],[900,110,timelineZ],WHITE);
+    for(let i=0;i<=24;i++){
+      const x=-900+i*75;
+      line([x,70,timelineZ],[x,150,timelineZ],i%4===0?WHITE:GRID);
+      if(i%4===0)box(x,110,timelineZ,3,3,3,AMBER);
+    }
+    for(let z=timelineZ-150;z<timelineZ+170;z+=35)line([-900,35,z],[900,35,z],GRID);
+
+    // Score scene: ledger columns and a precise equity curve.
+    const scoreZ=2600;
+    line([-820,-120,scoreZ],[820,-120,scoreZ],WHITE);
+    for(let i=0;i<30;i++){
+      const x=-720+i*49,base=-120,height=65+Math.sin(i*.48)*105;
+      box(x,base+height/2,scoreZ,15,height,20,i%7===0?RED:GREEN);
+      line([x,base-25,scoreZ+18],[x,base+height+25,scoreZ+18],GRID);
+    }
+    // A large framed terminal plane at the end of the camera path.
+    const z=4050,w=1020,h=590;
+    line([-w/2,-h/2,z],[w/2,-h/2,z],WHITE);line([w/2,-h/2,z],[w/2,h/2,z],WHITE);
+    line([w/2,h/2,z],[-w/2,h/2,z],WHITE);line([-w/2,h/2,z],[-w/2,-h/2,z],WHITE);
+    for(let i=0;i<18;i++)line([-w/2+60+i*53,-h/2+30,z-22],[-w/2+60+i*53,h/2-30,z-22],GRID);
+
+    const upload=()=>{
+      const packed=new Float32Array(vertices.length*6);
+      vertices.forEach((v,i)=>{const o=i*6;packed[o]=v.p[0];packed[o+1]=v.p[1];packed[o+2]=v.p[2];packed[o+3]=v.c[0];packed[o+4]=v.c[1];packed[o+5]=v.c[2];});
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,packed,gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(posLoc);gl.vertexAttribPointer(posLoc,3,gl.FLOAT,false,24,0);
+      gl.enableVertexAttribArray(colorLoc);gl.vertexAttribPointer(colorLoc,3,gl.FLOAT,false,24,12);
+    };
+    upload();
+
     const controller=new AbortController();
     fetch("/api/historical/eurusd?timeframe=H1",{signal:controller.signal})
-      .then(r=>r.ok?r.json():null)
-      .then(data=>{if(Array.isArray(data?.candles))candles=data.candles.slice(-110);})
-      .catch(()=>{});
+      .then(r=>r.ok?r.json():null).then(data=>{
+        if(!Array.isArray(data?.candles))return;
+        buildCandles(data.candles);upload();
+      }).catch(()=>{});
 
-    const project=(x:number,y:number,z:number)=>{
-      const dx=x-camera.x,dy=y-camera.y,dz=z-camera.z;
-      const rx=dx*Math.cos(camera.yaw)-dz*Math.sin(camera.yaw);
-      const rz=dx*Math.sin(camera.yaw)+dz*Math.cos(camera.yaw);
-      const ry=dy*Math.cos(camera.pitch)-rz*Math.sin(camera.pitch);
-      const depth=1450+rz*Math.cos(camera.pitch)+dy*Math.sin(camera.pitch);
-      const scale=1450/Math.max(90,depth);
-      const sx=rx*scale,sy=-ry*scale;
-      const cr=Math.cos(camera.roll),sr=Math.sin(camera.roll);
-      return {x:w*.5+sx*cr-sy*sr,y:h*.51+sx*sr+sy*cr,scale};
+    let width=0,height=0,raf=0;
+    const resize=()=>{
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      width=window.innerWidth;height=window.innerHeight;
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      canvas.style.width=width+"px";canvas.style.height=height+"px";
+      gl.viewport(0,0,canvas.width,canvas.height);
     };
-    const segment=(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number},color:string,width=1)=>{
-      const p=project(a.x,a.y,a.z),q=project(b.x,b.y,b.z);
-      if(p.scale<=0||q.scale<=0)return;
-      ctx.strokeStyle=color;ctx.lineWidth=Math.max(.45,width*(p.scale+q.scale)*.5);
-      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
-    };
+    resize();window.addEventListener("resize",resize);
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0.031,0.035,0.039,1);
+
+    // Camera dolly path. The path is time-based and continuous across all four chapters.
+    const path=[
+      {t:0,p:[-260,105,-1500] as V3,target:[0,80,-250] as V3},
+      {t:3.2,p:[-120,35,-700] as V3,target:[0,100,-250] as V3},
+      {t:7,p:[80,30,360] as V3,target:[0,90,1120] as V3},
+      {t:10.5,p:[-180,120,870] as V3,target:[0,100,1120] as V3},
+      {t:14,p:[-80,55,1780] as V3,target:[0,70,2600] as V3},
+      {t:18.5,p:[180,90,2240] as V3,target:[0,60,2600] as V3},
+      {t:24.5,p:[0,0,3220] as V3,target:[0,0,4050] as V3},
+      {t:27,p:[0,0,3540] as V3,target:[0,0,4050] as V3},
+    ];
+    const started=performance.now();
     const render=(now:number)=>{
-      const active=sceneRef.current;
-      const targets:Record<Scene,{x:number;y:number;z:number;yaw:number;pitch:number;roll:number}>={
-        market:{x:0,y:0,z:-620,yaw:-.12,pitch:-.13,roll:0},
-        history:{x:95,y:45,z:650,yaw:.16,pitch:-.08,roll:.018},
-        score:{x:-90,y:-35,z:1900,yaw:-.13,pitch:-.11,roll:-.012},
-        brand:{x:0,y:0,z:3150,yaw:0,pitch:0,roll:0}
-      };
-      const target=targets[active];
-      const ease=.026;
-      camera.x+=(target.x-camera.x)*ease;
-      camera.y+=(target.y-camera.y)*ease;
-      camera.z+=(target.z-camera.z)*ease;
-      camera.yaw+=(target.yaw-camera.yaw)*ease;
-      camera.pitch+=(target.pitch-camera.pitch)*ease;
-      camera.roll+=(target.roll-camera.roll)*ease;
-      // Subtle handheld crane drift continues even while the camera is travelling.
-      camera.x+=Math.sin(now*.00042)*.34;
-      camera.y+=Math.sin(now*.00031)*.22;
-      ctx.fillStyle="#08090A";ctx.fillRect(0,0,w,h);
-
-      // Perspective floor and long vanishing-point rails make forward travel legible.
-      for(let z=-900;z<4300;z+=105)segment({x:-1650,y:-250,z},{x:1650,y:-250,z},"#242a32",.9);
-      for(let x=-1650;x<=1650;x+=115)segment({x,y:-250,z:-900},{x,y:-250,z:4300},"#1b222a",.8);
-      segment({x:-1650,y:-250,z:-900},{x:0,y:-250,z:4300},"#343d48",1.3);
-      segment({x:1650,y:-250,z:-900},{x:0,y:-250,z:4300},"#343d48",1.3);
-
-      // A spatial field of real EURUSD OHLC candles.
-      const data=candles.slice(-100);
-      if(data.length){
-        const lo=Math.min(...data.map(c=>c.low)),hi=Math.max(...data.map(c=>c.high)),range=hi-lo||1;
-        data.forEach((c,i)=>{
-          const x=(i-data.length/2)*25,z=(i-data.length/2)*11;
-          const yy=(v:number)=>-15+(v-lo)/range*470;
-          const high=project(x,yy(c.high),z),low=project(x,yy(c.low),z);
-          const open=project(x,yy(c.open),z),close=project(x,yy(c.close),z);
-          const color=c.close>=c.open?"#00C875":"#F04438";
-          ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.1,2.1*open.scale);
-          ctx.beginPath();ctx.moveTo(high.x,high.y);ctx.lineTo(low.x,low.y);ctx.stroke();
-          const bw=Math.max(2.5,13*open.scale),top=Math.min(open.y,close.y),bh=Math.max(2,Math.abs(close.y-open.y));
-          ctx.fillStyle=color;ctx.fillRect(open.x-bw/2,top,bw,bh);
-        });
-      }
-
-      // Historical replay control plane.
-      const tz=1350,ty=80;
-      segment({x:-760,y:ty,z:tz},{x:760,y:ty,z:tz},"#7A828E",2);
-      for(let i=0;i<11;i++){const x=-760+i*152;segment({x,y:ty-42,z:tz},{x,y:ty+42,z:tz},"#7A828E",1.4);}
-      const cursorX=Math.sin(now/850)*590;
-      segment({x:cursorX,y:ty-190,z:tz},{x:cursorX,y:ty+190,z:tz},"#F59E0B",3);
-
-      // Performance ledger and equity path.
-      const sz=2600;
-      segment({x:-700,y:180,z:sz},{x:700,y:180,z:sz},"#59636E",1.8);
-      for(let i=0;i<20;i++){
-        const x=-640+i*67,y=80+Math.sin(i*.8)*105;
-        segment({x,y:-250,z:sz},{x,y,z:sz},"#26313A",1.1);
-        segment({x,y,z:sz},{x:x+34,y:y+Math.sin((i+1)*.8)*105,z:sz+8},i%4===0?"#F04438":"#00C875",2.5);
-      }
-
-      // Final monolithic frame.
-      const bz=3850,bw=900,bh=510;
-      segment({x:-bw/2,y:-bh/2,z:bz},{x:bw/2,y:-bh/2,z:bz},"#7A828E",2.2);
-      segment({x:bw/2,y:-bh/2,z:bz},{x:bw/2,y:bh/2,z:bz},"#7A828E",2.2);
-      segment({x:bw/2,y:bh/2,z:bz},{x:-bw/2,y:bh/2,z:bz},"#7A828E",2.2);
-      segment({x:-bw/2,y:bh/2,z:bz},{x:-bw/2,y:-bh/2,z:bz},"#7A828E",2.2);
-      for(let i=0;i<20;i++)segment({x:-700+i*73,y:-bh/2,z:bz-65},{x:-700+i*73,y:bh/2,z:bz-65},"#26313A",.8);
-
-      // Motion streaks intensify with camera travel and recede at the final mark.
-      const travel=Math.abs(target.z-camera.z);
-      ctx.globalAlpha=Math.min(.24,.06+travel/9000);
-      ctx.strokeStyle="#AAB3BE";ctx.lineWidth=1;
-      for(let i=0;i<28;i++){
-        const x=(i*137+now*(.035+travel*.000008))%w;
-        ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+(x-w/2)*.07,h);ctx.stroke();
-      }
-      ctx.globalAlpha=1;
+      const elapsed=Math.min(27,(now-started)/1000);
+      let index=0;while(index<path.length-2&&elapsed>path[index+1].t)index++;
+      const a=path[index],b=path[index+1],raw=Math.max(0,Math.min(1,(elapsed-a.t)/(b.t-a.t))),e=smooth(raw);
+      const camera:V3=[mix(a.p[0],b.p[0],e),mix(a.p[1],b.p[1],e),mix(a.p[2],b.p[2],e)];
+      const target:V3=[mix(a.target[0],b.target[0],e),mix(a.target[1],b.target[1],e),mix(a.target[2],b.target[2],e)];
+      const drift=Math.sin(now*.00032)*7;
+      camera[0]+=drift;camera[1]+=Math.sin(now*.00024)*3.5;
+      const view=lookAt(camera,target),projection=perspective(Math.PI/3,Math.max(.5,width/Math.max(1,height)),1,9000);
+      const vp=multiply(projection,view);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(matrixLoc,false,vp);
+      // Draw solid candle bodies first, then architectural linework.
+      const triangles=vertices.findIndex(v=>v.p===undefined);
+      void triangles;
+      gl.drawArrays(gl.TRIANGLES,0,vertices.length);
+      gl.lineWidth(1);
+      gl.drawArrays(gl.LINES,0,vertices.length);
       raf=window.requestAnimationFrame(render);
     };
     raf=window.requestAnimationFrame(render);
     return()=>{
-      controller.abort();window.cancelAnimationFrame(raf);
-      window.removeEventListener("resize",resize);
+      controller.abort();window.cancelAnimationFrame(raf);window.removeEventListener("resize",resize);
+      gl.deleteBuffer(buffer);gl.deleteProgram(program);
     };
   },[]);
 
-  return <canvas ref={ref} className="intro-world-canvas" aria-hidden="true"/>;
+  return <canvas ref={canvasRef} className="intro-world-canvas" aria-hidden="true" data-scene={scene}/>;
 }
