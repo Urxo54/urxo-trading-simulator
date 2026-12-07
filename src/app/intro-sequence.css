@@ -1,7 +1,7 @@
 .urxo-cinematic{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#08090A;color:#F2F4F7;perspective:1150px;perspective-origin:50% 48%;font-family:Inter,"Space Grotesk",Arial,sans-serif;font-variant-numeric:tabular-nums;isolation:isolate}
 .urxo-cinematic *{box-sizing:border-box}
 .urxo-cinematic-world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.c-scene{position:absolute;inset:0;width:100vw;height:100vh;min-height:620px;transform-style:preserve-3d;backface-visibility:hidden;opacity:.13;transition:opacity .7s ease}
+.c-scene{position:absolute;inset:0;width:100vw;height:100vh;min-height:620px;transform-style:preserve-3d;backface-visibility:hidden;opacity:0;transition:opacity .7s ease}
 .c-scene.is-current{opacity:1}
 .c-copy{position:absolute;left:9vw;top:24%;width:min(38vw,600px);transform:translateZ(100px)}
 .c-copy>small,.c-coordinate{font:11px "JetBrains Mono",monospace;letter-spacing:.13em;color:#7A828E}
