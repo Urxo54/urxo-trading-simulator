@@ -90,14 +90,14 @@ export default function IntroSequence() {
       const ease = [0.16, 1, 0.3, 1] as const;
       const controls = animate([
         [".urxo-cinematic-world", {
-          x: [0, -180, 260, -320, 180, 0, -120, 0],
-          y: [0, 90, -60, 110, -80, 35, -20, 0],
-          z: [-200, 1250, 2700, 4100, 5600, 7200, 9000, 11200],
-          rotateX: [0, 10, -5, 8, -8, 4, -3, 0],
-          rotateY: [0, -18, 22, -14, 18, -12, 8, 0],
-          rotateZ: [0, -2, 3, -2, 2, -1, 1, 0],
-          scale: [1, 1.28, 1.52, 1.72, 1.34, 1.62, 1.18, 1],
-        }, { at: 0, duration: 30, times: [0, .1, .24, .39, .53, .68, .84, 1], ease: "linear" }],
+          x: [0, -18, 16, -14, 10, -12, 10, 0],
+          y: [0, 8, -7, 9, -6, 6, -5, 0],
+          z: [0, -1050, -2450, -3850, -6950, -8750, -10150, -11000],
+          rotateX: [0, 3, -2, 3, -2, 2, -2, 0],
+          rotateY: [0, -5, 6, -5, 4, -4, 3, 0],
+          rotateZ: [0, -.7, .8, -.7, .5, -.5, .4, 0],
+          scale: [1, 1.08, 1.1, 1.08, 1.06, 1.04, 1.03, 1],
+        }, { at: 0, duration: 30, times: [0, .1, .24, .39, .6, .69, .81, .9], ease: "linear" }],
         [".c-intro-title", { opacity: [0, 1, 1, 0], filter: ["blur(16px)", "blur(0px)", "blur(0px)", "blur(16px)"], scale: [.72, 1, 1, 1.35], letterSpacing: [".12em", "-.075em", "-.075em", ".2em"] }, { at: 0, duration: 3.2, times: [0, .18, .7, 1], ease }],
         [".c-intertitle-orbit", { opacity: [0, 1, 1, 0], rotate: [0, 110, 270, 420], scale: [.4, 1, 1.15, 1.8] }, { at: .2, duration: 2.8, ease }],
         [".c-market", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(20px)"] }, { at: 2.7, duration: 5.2, times: [0, .12, .82, 1], ease }],
