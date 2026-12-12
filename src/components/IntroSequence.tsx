@@ -90,14 +90,15 @@ export default function IntroSequence() {
       const ease = [0.16, 1, 0.3, 1] as const;
       const controls = animate([
         [".urxo-cinematic-world", {
-          x: [0, -18, 16, -14, 10, -12, 10, 0],
-          y: [0, 8, -7, 9, -6, 6, -5, 0],
-          z: [0, -1300, -2700, -4100, -7200, -9000, -10400, -11200],
-          rotateX: [0, 3, -2, 3, -2, 2, -2, 0],
-          rotateY: [0, -5, 6, -5, 4, -4, 3, 0],
-          rotateZ: [0, -.7, .8, -.7, .5, -.5, .4, 0],
-          scale: [1, 1.08, 1.1, 1.08, 1.06, 1.04, 1.03, 1],
+          x: [0, -12, 10, -8, 8, -6, 5, 0],
+          y: [0, 5, -4, 5, -4, 3, -2, 0],
+          z: [0, 0, 0, 0, 0, 0, 0, 0],
+          rotateX: [0, 1.2, -.8, 1, -.7, .6, -.4, 0],
+          rotateY: [0, -1.5, 1.8, -1.2, 1, -.8, .5, 0],
+          rotateZ: [0, -.25, .3, -.25, .2, -.15, .1, 0],
+          scale: [1, 1.025, 1.035, 1.025, 1.03, 1.02, 1.015, 1],
         }, { at: 0, duration: 30, times: [0, .1, .24, .39, .6, .69, .81, .9], ease: "linear" }],
+        [".c-intertitle", { opacity: [1, 1, 0, 0] }, { at: 0, duration: 3.2, times: [0, .42, .92, 1], ease }],
         [".c-intro-title", { opacity: [0, 1, 1, 0], filter: ["blur(16px)", "blur(0px)", "blur(0px)", "blur(16px)"], scale: [.72, 1, 1, 1.35], letterSpacing: [".12em", "-.075em", "-.075em", ".2em"] }, { at: 0, duration: 3.2, times: [0, .18, .7, 1], ease }],
         [".c-intertitle-orbit", { opacity: [0, 1, 1, 0], rotate: [0, 110, 270, 420], scale: [.4, 1, 1.15, 1.8] }, { at: .2, duration: 2.8, ease }],
         [".c-market", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(20px)"] }, { at: 2.7, duration: 5.2, times: [0, .12, .82, 1], ease }],
@@ -154,7 +155,7 @@ export default function IntroSequence() {
           <div className="c-intertitle-index">URXO / MARKET TRAINING SYSTEM</div>
         </section>
 
-        <section className="c-scene c-market" style={{ transform: "translate3d(0,0,1300px)" }}>
+        <section className="c-scene c-market" style={{ transform: "translate3d(0,0,0px)" }}>
           <div className="c-market-meta"><span>EURUSD / H1</span><span>HISTORICAL PRICE ACTION</span><span>01 — MARKET</span></div>
           <div className="c-market-chart-wrap">
             <div className="c-market-chart-head"><b>EURUSD</b><span>DUKASCOPY · HISTORICAL FEED</span><strong>H1 <i>{candles.length ? candles.length.toLocaleString("ru-RU") + " BARS" : "LOADING"}</i></strong></div>
@@ -169,7 +170,7 @@ export default function IntroSequence() {
           <div className="c-scene-coordinate">{"51°30'26.4\"N / HISTORICAL DATA STREAM"}</div>
         </section>
 
-        <section className="c-scene c-history" style={{ transform: "translate3d(0,0,2700px)" }}>
+        <section className="c-scene c-history" style={{ transform: "translate3d(0,0,0px)" }}>
           <div className="c-history-meta">02 / HISTORICAL REPLAY · TIME CONTROL</div>
           <div className="c-history-panel">
             <div className="c-history-panel-head"><span>HISTORICAL REPLAY</span><b>EURUSD · M15 / UTC</b><i>2018—2025</i></div>
@@ -183,7 +184,7 @@ export default function IntroSequence() {
           <div className="c-scene-coordinate">TIME INDEX / REPLAY CONTROL</div>
         </section>
 
-        <section className="c-scene c-score" style={{ transform: "translate3d(0,0,4100px)" }}>
+        <section className="c-scene c-score" style={{ transform: "translate3d(0,0,0px)" }}>
           <div className="c-ledger">
             <div className="c-ledger-head"><span>TRAINING ACCOUNT / 001</span><b>SIMULATED EXECUTION</b></div>
             <small className="c-balance-label">ACCOUNT BALANCE</small>
@@ -200,10 +201,10 @@ export default function IntroSequence() {
           <div className="c-scene-coordinate">P&amp;L / ACCOUNT LEDGER</div>
         </section>
 
-        <section className="c-scene c-network-scene" style={{ transform: "translate3d(0,0,7200px)" }}><div className="c-network"><i /><i /><i /><i /><i /><i /><i /><i /><b /></div><div className="c-network-label">MARKET STRUCTURE / LIVE CONNECTIONS</div></section>
-        <section className="c-scene c-metrics-scene" style={{ transform: "translate3d(0,0,9000px)" }}><div className="c-metric-wall"><div className="c-metric-heading">Результат считается. Не предполагается.</div><div className="c-metric"><small>WIN RATE</small><strong>68.4<span>%</span></strong><i>+4.2% / SAMPLE</i></div><div className="c-metric"><small>RISK / REWARD</small><strong>1:2.4</strong><i>AVERAGE R MULTIPLE</i></div><div className="c-metric"><small>TRADES</small><strong>1 284</strong><i>HISTORICAL SESSIONS</i></div><div className="c-metric"><small>MAX DRAWDOWN</small><strong>−6.8<span>%</span></strong><i>SIMULATED EQUITY</i></div></div></section>
-        <section className="c-scene c-motion-scene" style={{ transform: "translate3d(0,0,10400px)" }}><div className="c-motion-board"><div className="c-pattern" /><div className="c-motion-title">КОНТРОЛЬ<br /><span>КАЖДОГО</span><br />ДВИЖЕНИЯ</div><div className="c-motion-eases"><i /><i /><i /><i /><i /><i /></div><small>PRICE ACTION / TIME / EXECUTION</small></div></section>
-        <section className="c-scene c-brand" style={{ transform: "translate3d(0,0,11200px)" }}>
+        <section className="c-scene c-network-scene" style={{ transform: "translate3d(0,0,0px)" }}><div className="c-network"><i /><i /><i /><i /><i /><i /><i /><i /><b /></div><div className="c-network-label">MARKET STRUCTURE / LIVE CONNECTIONS</div></section>
+        <section className="c-scene c-metrics-scene" style={{ transform: "translate3d(0,0,0px)" }}><div className="c-metric-wall"><div className="c-metric-heading">Результат считается. Не предполагается.</div><div className="c-metric"><small>WIN RATE</small><strong>68.4<span>%</span></strong><i>+4.2% / SAMPLE</i></div><div className="c-metric"><small>RISK / REWARD</small><strong>1:2.4</strong><i>AVERAGE R MULTIPLE</i></div><div className="c-metric"><small>TRADES</small><strong>1 284</strong><i>HISTORICAL SESSIONS</i></div><div className="c-metric"><small>MAX DRAWDOWN</small><strong>−6.8<span>%</span></strong><i>SIMULATED EQUITY</i></div></div></section>
+        <section className="c-scene c-motion-scene" style={{ transform: "translate3d(0,0,0px)" }}><div className="c-motion-board"><div className="c-pattern" /><div className="c-motion-title">КОНТРОЛЬ<br /><span>КАЖДОГО</span><br />ДВИЖЕНИЯ</div><div className="c-motion-eases"><i /><i /><i /><i /><i /><i /></div><small>PRICE ACTION / TIME / EXECUTION</small></div></section>
+        <section className="c-scene c-brand" style={{ transform: "translate3d(0,0,0px)" }}>
           <div className="c-brand-lockup">
             <div className="c-brand-line" />
             <strong>URXO</strong>
