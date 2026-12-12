@@ -72,13 +72,13 @@ export default function IntroSequence() {
     const schedule = (delay: number, callback: () => void) => {
       scheduledTimers.push(window.setTimeout(callback, delay));
     };
-    schedule(3900, () => setDateIndex(1));
-    schedule(5000, () => setDateIndex(2));
-    schedule(6650, () => setTradeStep(1));
-    schedule(7450, () => setBalance(5295));
-    schedule(7900, () => setTradeStep(2));
-    schedule(8650, () => setBalance(5283));
-    schedule(10150, () => setFinished(true));
+    schedule(9200, () => setDateIndex(1));
+    schedule(10800, () => setDateIndex(2));
+    schedule(14800, () => setTradeStep(1));
+    schedule(15800, () => setBalance(5295));
+    schedule(16600, () => setTradeStep(2));
+    schedule(17600, () => setBalance(5283));
+    schedule(29800, () => setFinished(true));
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") finish();
@@ -90,34 +90,40 @@ export default function IntroSequence() {
       const ease = [0.16, 1, 0.3, 1] as const;
       const controls = animate([
         [".urxo-cinematic-world", {
-          x: [520, 0, -180, 480, -360, 0],
-          y: [100, 0, -30, 80, -40, 0],
-          z: [-800, 0, 1300, 2700, 4100, 5500],
-          rotateX: [0, 14, 3, -5, 4, 0],
-          rotateY: [0, -28, -8, 24, -12, 0],
-          rotateZ: [0, 0, -2, 3, -2, 0],
-          scale: [1, 1.6, 1.22, 1.85, 1.18, 1],
-        }, { at: 0, duration: 11, times: [0, 0.073, 0.309, 0.564, 0.855, 1], ease: "linear" }],
-        [".c-intro-title", { opacity: [0, 1, 1, 0], filter: ["blur(14px)", "blur(0px)", "blur(0px)", "blur(18px)"], scale: [0.86, 1, 1, 1.22], z: [0, 0, 0, 260] }, { at: 0, duration: 0.95, times: [0, 0.18, 0.72, 1], ease }],
-        [".c-market", { opacity: [0, 1, 1, 0], filter: ["blur(16px)", "blur(0px)", "blur(0px)", "blur(16px)"] }, { at: 0.65, duration: 3.05, times: [0, 0.13, 0.75, 1], ease }],
-        [".c-market-copy", { opacity: [0, 1], x: [90, 0], filter: ["blur(8px)", "blur(0px)"] }, { at: 1.65, duration: 1.05, ease }],
-        [".c-history", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(18px)"] }, { at: 3.25, duration: 3.05, times: [0, 0.12, 0.8, 1], ease }],
-        [".c-history-copy", { opacity: [0, 1], x: [80, 0], filter: ["blur(8px)", "blur(0px)"] }, { at: 4.85, duration: 0.9, ease }],
-        [".c-history-cursor", { x: [280, 0, 360, 80], y: [170, 20, -35, 10], rotate: [-18, 0, 9, 0], opacity: [0, 1, 1, 0.9] }, { at: 3.55, duration: 2.15, times: [0, 0.25, 0.7, 1], ease }],
-        [".c-history-thumb", { x: [0, 150, -90, 0] }, { at: 3.7, duration: 2.2, times: [0, 0.34, 0.72, 1], ease }],
-        [".c-score", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(18px)"] }, { at: 6.05, duration: 3.5, times: [0, 0.12, 0.82, 1], ease }],
-        [".c-score-copy", { opacity: [0, 1], x: [70, 0], filter: ["blur(8px)", "blur(0px)"] }, { at: 7.8, duration: 0.85, ease }],
-        [".c-profit", { opacity: [0, 1], y: [-44, 0], scale: [0.94, 1] }, { at: 6.55, duration: 0.48, ease }],
-        [".c-profit-pop", { opacity: [0, 1, 1, 0], y: [10, -38, -44, -8], scale: [0.7, 1.12, 1, 0.6] }, { at: 6.78, duration: 0.88, times: [0, 0.35, 0.65, 1], ease }],
-        [".c-profit", { y: [0, 64] }, { at: 7.82, duration: 0.48, ease }],
-        [".c-loss", { opacity: [0, 1], y: [-44, 0], scale: [0.94, 1] }, { at: 7.82, duration: 0.48, ease }],
-        [".c-loss-pop", { opacity: [0, 1, 1, 0], y: [10, -38, -44, -8], scale: [0.7, 1.12, 1, 0.6] }, { at: 8.02, duration: 0.88, times: [0, 0.35, 0.65, 1], ease }],
-        [".c-balance", { scale: [1, 1.075, 1, 1.06, 1], y: [0, -8, 0, -6, 0] }, { at: 7.35, duration: 1.45, times: [0, 0.18, 0.43, 0.72, 1], ease }],
-        [".c-brand", { opacity: [0, 1], filter: ["blur(16px)", "blur(0px)"] }, { at: 9.15, duration: 1.25, ease }],
-        [".c-brand-line", { scaleX: [0, 1], opacity: [0, 1] }, { at: 9.38, duration: 0.55, ease }],
-        [".c-brand-lockup", { opacity: [0, 1], scale: [0.72, 1], filter: ["blur(10px)", "blur(0px)"] }, { at: 9.55, duration: 0.95, ease }],
-        [".c-continue", { opacity: [0, 1], y: [12, 0] }, { at: 10.05, duration: 0.65, ease }],
-        [".c-hud", { opacity: [0, 1] }, { at: 0, duration: 0.25, ease }],
+          x: [0, -180, 260, -320, 180, 0, -120, 0],
+          y: [0, 90, -60, 110, -80, 35, -20, 0],
+          z: [-200, 1250, 2700, 4100, 5600, 7200, 9000, 11200],
+          rotateX: [0, 10, -5, 8, -8, 4, -3, 0],
+          rotateY: [0, -18, 22, -14, 18, -12, 8, 0],
+          rotateZ: [0, -2, 3, -2, 2, -1, 1, 0],
+          scale: [1, 1.28, 1.52, 1.72, 1.34, 1.62, 1.18, 1],
+        }, { at: 0, duration: 30, times: [0, .1, .24, .39, .53, .68, .84, 1], ease: "linear" }],
+        [".c-intro-title", { opacity: [0, 1, 1, 0], filter: ["blur(16px)", "blur(0px)", "blur(0px)", "blur(16px)"], scale: [.72, 1, 1, 1.35], letterSpacing: [".12em", "-.075em", "-.075em", ".2em"] }, { at: 0, duration: 3.2, times: [0, .18, .7, 1], ease }],
+        [".c-intertitle-orbit", { opacity: [0, 1, 1, 0], rotate: [0, 110, 270, 420], scale: [.4, 1, 1.15, 1.8] }, { at: .2, duration: 2.8, ease }],
+        [".c-market", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(20px)"] }, { at: 2.7, duration: 5.2, times: [0, .12, .82, 1], ease }],
+        [".c-market-copy", { opacity: [0, 1], x: [120, 0], filter: ["blur(12px)", "blur(0px)"] }, { at: 5.1, duration: 1.2, ease }],
+        [".c-history", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(18px)"] }, { at: 7.3, duration: 5.1, times: [0, .12, .82, 1], ease }],
+        [".c-history-copy", { opacity: [0, 1], x: [100, 0], filter: ["blur(10px)", "blur(0px)"] }, { at: 10.1, duration: 1, ease }],
+        [".c-history-cursor", { x: [300, 0, 340, 70], y: [190, 10, -42, 4], rotate: [-24, 0, 12, 0], opacity: [0, 1, 1, .9] }, { at: 8, duration: 3.5, times: [0, .25, .7, 1], ease }],
+        [".c-history-thumb", { x: [0, 180, -110, 0] }, { at: 8.1, duration: 3.5, times: [0, .34, .72, 1], ease }],
+        [".c-score", { opacity: [0, 1, 1, 0], filter: ["blur(18px)", "blur(0px)", "blur(0px)", "blur(18px)"] }, { at: 12, duration: 6.5, times: [0, .1, .85, 1], ease }],
+        [".c-score-copy", { opacity: [0, 1], x: [90, 0], filter: ["blur(10px)", "blur(0px)"] }, { at: 15.4, duration: 1, ease }],
+        [".c-profit", { opacity: [0, 1], y: [-44, 0], scale: [.9, 1] }, { at: 14.3, duration: .55, ease }],
+        [".c-profit-pop", { opacity: [0, 1, 1, 0], y: [10, -48, -54, -10], scale: [.6, 1.18, 1, .5] }, { at: 14.65, duration: 1.1, times: [0, .35, .65, 1], ease }],
+        [".c-profit", { y: [0, 64] }, { at: 16.3, duration: .5, ease }],
+        [".c-loss", { opacity: [0, 1], y: [-44, 0], scale: [.9, 1] }, { at: 16.3, duration: .55, ease }],
+        [".c-loss-pop", { opacity: [0, 1, 1, 0], y: [10, -48, -54, -10], scale: [.6, 1.18, 1, .5] }, { at: 16.55, duration: 1.1, times: [0, .35, .65, 1], ease }],
+        [".c-balance", { scale: [1, 1.09, 1, 1.07, 1], y: [0, -10, 0, -8, 0] }, { at: 15, duration: 2.2, times: [0, .18, .43, .72, 1], ease }],
+        [".c-network", { opacity: [0, 1, 1, 0], scale: [.4, 1, 1.15, .7], rotate: [-40, 0, 130, 220] }, { at: 18.2, duration: 3.3, ease }],
+        [".c-metric-wall", { opacity: [0, 1, 1, 0], y: [100, 0, 0, -90], filter: ["blur(12px)", "blur(0px)", "blur(0px)", "blur(12px)"] }, { at: 20.7, duration: 4.2, times: [0, .2, .78, 1], ease }],
+        [".c-metric", { opacity: [0, 1], y: [34, 0], scale: [.9, 1] }, { at: 21, duration: .75, delay: .12, ease }],
+        [".c-motion-board", { opacity: [0, 1, 1, 0], scale: [.82, 1, 1, 1.2], filter: ["blur(14px)", "blur(0px)", "blur(0px)", "blur(14px)"] }, { at: 24.5, duration: 3.4, ease }],
+        [".c-pattern", { backgroundPosition: ["0px 0px", "180px 120px"] }, { at: 24.7, duration: 3.1, ease: "linear" }],
+        [".c-brand", { opacity: [0, 1], filter: ["blur(18px)", "blur(0px)"] }, { at: 27.1, duration: 2.8, ease }],
+        [".c-brand-line", { scaleX: [0, 1], opacity: [0, 1] }, { at: 27.4, duration: .8, ease }],
+        [".c-brand-lockup", { opacity: [0, 1], scale: [.64, 1], filter: ["blur(14px)", "blur(0px)"] }, { at: 27.7, duration: 1.7, ease }],
+        [".c-continue", { opacity: [0, 1], y: [18, 0] }, { at: 28.7, duration: .9, ease }],
+        [".c-hud", { opacity: [0, 1] }, { at: 0, duration: .3, ease }],
       ], { defaultTransition: { ease } });
       await controls;
       if (!cancelled) setFinished(true);
@@ -140,7 +146,7 @@ export default function IntroSequence() {
     <main ref={scope} className={`urxo-cinematic ${closing ? "is-closing" : ""}`} aria-label="URXO cinematic introduction">
       <div className="urxo-cinematic-world">
         <section className="c-scene c-intertitle" style={{ transform: "translate3d(0,0,0)" }}>
-          <div className="c-intro-grid" />
+          <div className="c-intro-grid" /><div className="c-intertitle-orbit"><i /><i /><i /><i /><b /></div>
           <div className="c-intro-title">Не угадывай.<br /><span>Отрабатывай.</span></div>
           <div className="c-intertitle-index">URXO / MARKET TRAINING SYSTEM</div>
         </section>
@@ -191,7 +197,10 @@ export default function IntroSequence() {
           <div className="c-scene-coordinate">P&amp;L / ACCOUNT LEDGER</div>
         </section>
 
-        <section className="c-scene c-brand" style={{ transform: "translate3d(0,0,5500px)" }}>
+        <section className="c-scene c-network-scene" style={{ transform: "translate3d(0,0,7200px)" }}><div className="c-network"><i /><i /><i /><i /><i /><i /><i /><i /><b /></div><div className="c-network-label">MARKET STRUCTURE / LIVE CONNECTIONS</div></section>
+        <section className="c-scene c-metrics-scene" style={{ transform: "translate3d(0,0,9000px)" }}><div className="c-metric-wall"><div className="c-metric-heading">Результат считается. Не предполагается.</div><div className="c-metric"><small>WIN RATE</small><strong>68.4<span>%</span></strong><i>+4.2% / SAMPLE</i></div><div className="c-metric"><small>RISK / REWARD</small><strong>1:2.4</strong><i>AVERAGE R MULTIPLE</i></div><div className="c-metric"><small>TRADES</small><strong>1 284</strong><i>HISTORICAL SESSIONS</i></div><div className="c-metric"><small>MAX DRAWDOWN</small><strong>−6.8<span>%</span></strong><i>SIMULATED EQUITY</i></div></div></section>
+        <section className="c-scene c-motion-scene" style={{ transform: "translate3d(0,0,10400px)" }}><div className="c-motion-board"><div className="c-pattern" /><div className="c-motion-title">КОНТРОЛЬ<br /><span>КАЖДОГО</span><br />ДВИЖЕНИЯ</div><div className="c-motion-eases"><i /><i /><i /><i /><i /><i /></div><small>PRICE ACTION / TIME / EXECUTION</small></div></section>
+        <section className="c-scene c-brand" style={{ transform: "translate3d(0,0,11200px)" }}>
           <div className="c-brand-lockup">
             <div className="c-brand-line" />
             <strong>URXO</strong>
@@ -204,7 +213,7 @@ export default function IntroSequence() {
         <span>URXO / MARKET TRAINING SYSTEM</span>
         <button type="button" onClick={finish}>ПРОПУСТИТЬ <kbd>ESC</kbd></button>
       </div>
-      <div className="c-frame-index"><span>HISTORICAL DATA · SIMULATED EXECUTION</span><span>{finished ? "READY" : "INTRO / 00:11"}</span></div>
+      <div className="c-frame-index"><span>HISTORICAL DATA · SIMULATED EXECUTION</span><span>{finished ? "READY" : "INTRO / 00:30"}</span></div>
     </main>
   );
 }
