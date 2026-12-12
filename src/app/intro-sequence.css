@@ -571,3 +571,99 @@
   .c-balance { font-size: clamp(46px, 5vw, 66px); }
   .c-scene-copy { top: 28%; }
 }
+
+/* Screen-space composition: no off-screen 3D scene coordinates or extreme perspective. */
+.urxo-cinematic-world {
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+.c-scene {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #08090A;
+  transform-style: preserve-3d;
+}
+.c-intertitle { z-index: 1; background: #08090A; }
+.c-market, .c-history, .c-score, .c-network-scene,
+.c-metrics-scene, .c-motion-scene, .c-brand { background: #08090A; }
+.c-market-chart-wrap {
+  left: 5%;
+  top: 27%;
+  width: 56%;
+  max-width: 1040px;
+  padding: 0 16px 10px;
+  transform: none;
+  box-shadow: none;
+}
+.c-price-chart {
+  height: clamp(190px, 29vh, 310px);
+  min-height: 0;
+}
+.c-scene-copy {
+  transform: none;
+  max-width: none;
+  overflow: visible;
+}
+.c-market-copy {
+  right: 6%;
+  left: auto;
+  top: 34%;
+  width: 30%;
+}
+.c-scene-copy h1 {
+  font-size: clamp(34px, 3.5vw, 64px);
+  line-height: 1.02;
+  overflow-wrap: normal;
+}
+.c-scene-copy p { font-size: 11px; line-height: 1.65; }
+.c-market-meta, .c-history-meta { transform: none; }
+.c-scene-coordinate { transform: none; }
+.c-history-panel {
+  left: 5%;
+  top: 34%;
+  width: 57%;
+  max-width: 980px;
+  transform: none;
+  box-shadow: none;
+}
+.c-history-copy {
+  right: 6%;
+  top: 36%;
+  width: 30%;
+}
+.c-history-cursor { transform: none; }
+.c-ledger {
+  left: 5%;
+  top: 21%;
+  width: 55%;
+  max-width: 980px;
+  transform: none;
+  box-shadow: none;
+}
+.c-score-copy { right: 6%; top: 34%; width: 31%; }
+.c-brand-lockup { transform: none; }
+.c-network, .c-network-label { transform-style: flat; }
+.c-metric-wall { left: 5%; right: 5%; max-width: 1500px; }
+.c-motion-board { inset: 14% 7%; }
+@media (max-width: 900px) {
+  .c-market-chart-wrap { left: 5%; top: 34%; width: 90%; }
+  .c-market-copy { left: 8%; right: auto; top: 13%; width: 84%; }
+  .c-market-copy h1 { font-size: clamp(32px, 7vw, 48px); }
+  .c-history-panel { left: 5%; top: 39%; width: 90%; }
+  .c-history-copy { left: 8%; right: auto; top: 13%; width: 84%; }
+  .c-ledger { left: 5%; top: 23%; width: 90%; }
+  .c-score-copy { left: 8%; right: auto; top: 70%; width: 84%; }
+  .c-scene-copy h1 { font-size: clamp(30px, 7vw, 44px); }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .c-market-chart-wrap { top: 25%; }
+  .c-price-chart { height: 25vh; }
+  .c-market-copy { top: 32%; }
+  .c-history-panel { top: 31%; padding-bottom: 16px; }
+  .c-history-track { margin-top: 54px; }
+  .c-history-years { margin-bottom: 28px; }
+  .c-ledger { top: 17%; }
+  .c-balance { font-size: clamp(48px, 5vw, 68px); }
+}
